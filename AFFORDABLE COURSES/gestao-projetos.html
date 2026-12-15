@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Projetos | Affordable Courses</title>
+    <style>
+        :root {
+            --bg: #081426;
+            --panel: #10243e;
+            --panel2: #142d4b;
+            --orange: #ff9d42;
+            --text: #f2f6fc;
+            --muted: #a9bad0;
+            --green: #4bd6a0
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif
+        }
+
+        header {
+            padding: 30px 7%;
+            background: linear-gradient(120deg, #102b4d, #173e62);
+            border-bottom: 3px solid var(--orange)
+        }
+
+        header a {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: bold
+        }
+
+        header h1 {
+            font-size: clamp(27px, 5vw, 42px);
+            margin: 22px 0 8px
+        }
+
+        header p {
+            color: var(--muted);
+            max-width: 700px;
+            line-height: 1.6
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 25px auto
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #173e62, #a65320);
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 22px
+        }
+
+        .hero h2 {
+            margin-top: 0
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px
+        }
+
+        .stat {
+            background: #08142666;
+            padding: 15px;
+            border-radius: 12px
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 23px;
+            color: #fff
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: #e2e9f1
+        }
+
+        .progress {
+            height: 10px;
+            background: #263c55;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px
+        }
+
+        .progress div {
+            height: 100%;
+            width: 0;
+            background: var(--orange);
+            transition: .3s
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 20px;
+            align-items: start
+        }
+
+        .sidebar,
+        .lesson {
+            background: var(--panel);
+            border: 1px solid #25415e;
+            border-radius: 16px;
+            padding: 20px
+        }
+
+        .sidebar h3 {
+            margin-top: 0
+        }
+
+        .module {
+            margin: 15px 0
+        }
+
+        .module h4 {
+            color: var(--orange);
+            font-size: 14px;
+            margin: 10px 0
+        }
+
+        .lesson-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            color: var(--muted);
+            border: 0;
+            border-radius: 8px;
+            padding: 9px;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        .lesson-link:hover,
+        .lesson-link.active {
+            background: var(--panel2);
+            color: white
+        }
+
+        .lesson-link:disabled {
+            opacity: .35;
+            cursor: not-allowed
+        }
+
+        .lesson h2 {
+            margin-top: 0;
+            font-size: 25px
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ff9d4220;
+            color: var(--orange);
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold
+        }
+
+        .lesson-text {
+            line-height: 1.8;
+            color: #d5e0ee;
+            font-size: 15px
+        }
+
+        .lesson-text h3 {
+            color: var(--orange)
+        }
+
+        .lesson-text ul {
+            padding-left: 22px
+        }
+
+        .diagram {
+            background: #081426;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            line-height: 2;
+            color: #ffcf9e
+        }
+
+        .timer-box {
+            background: #081426;
+            border: 1px solid #344d68;
+            border-radius: 13px;
+            padding: 17px;
+            margin: 20px 0
+        }
+
+        .timer {
+            font-size: 30px;
+            color: var(--orange);
+            font-weight: bold
+        }
+
+        .timer-note {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .quiz {
+            background: #142d4b;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 20px
+        }
+
+        .quiz h3 {
+            margin-top: 0
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            margin: 8px 0;
+            background: #081426;
+            color: white;
+            border: 1px solid #38536f;
+            border-radius: 9px;
+            cursor: pointer
+        }
+
+        .option:hover {
+            border-color: var(--orange)
+        }
+
+        .option.selected {
+            border: 2px solid var(--orange)
+        }
+
+        .feedback {
+            min-height: 24px;
+            font-size: 13px;
+            margin-top: 10px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px
+        }
+
+        button.primary,
+        button.secondary {
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer
+        }
+
+        .primary {
+            background: var(--orange);
+            color: #1b2633
+        }
+
+        .secondary {
+            background: #263e59;
+            color: white
+        }
+
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .certificate {
+            display: none;
+            text-align: center;
+            background: #fff;
+            color: #17283d;
+            padding: 35px;
+            border: 10px double #d18a3b;
+            border-radius: 12px;
+            margin-top: 25px
+        }
+
+        .certificate h2 {
+            color: #a65320;
+            font-size: 30px
+        }
+
+        .certificate input {
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 7px;
+            max-width: 300px;
+            width: 100%
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        @media(max-width:750px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .sidebar {
+                order: 2
+            }
+
+            .lesson {
+                order: 1
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .no-print,
+            header,
+            .hero,
+            .layout {
+                display: none !important
+            }
+
+            .certificate {
+                display: block !important;
+                border: 8px double #bd823b !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="cursos.html">← VOLTAR AOS CURSOS</a>
+        <h1>Gestão de Projetos</h1>
+        <p>Aprenda a transformar ideias em projetos organizados, definir objetivos, administrar recursos, trabalhar em
+            equipe e entregar resultados.</p>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="tag">AFFORDABLE COURSES • FORMAÇÃO INTRODUTÓRIA</span>
+            <h2>Da ideia à realização.</h2>
+            <p>Um bom projeto não depende apenas de uma boa ideia. Ele precisa de planejamento, organização, comunicação
+                e acompanhamento.</p>
+            <div class="stats">
+                <div class="stat"><strong>6</strong><span>Módulos</span></div>
+                <div class="stat"><strong>24</strong><span>Aulas</span></div>
+                <div class="stat"><strong>5 min</strong><span>Mínimo por aula</span></div>
+            </div>
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+            <p id="progressText" class="small">0 de 24 aulas concluídas</p>
+        </section>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <h3>Conteúdo do curso</h3>
+                <div id="lessonList"></div>
+                <p class="small">As próximas aulas são liberadas conforme você conclui cada etapa.</p>
+            </aside>
+
+            <section class="lesson">
+                <div id="lessonArea"></div>
+            </section>
+        </div>
+
+        <section class="certificate" id="certificate">
+            <h2>Certificado de Conclusão</h2>
+            <p>A Affordable Courses certifica que</p>
+            <input id="studentName" placeholder="Digite seu nome completo">
+            <h3 id="certName"></h3>
+            <p>concluiu o curso introdutório de</p>
+            <h2>Gestão de Projetos</h2>
+            <p>Com estudos sobre planejamento, escopo, cronogramas, custos, equipes, riscos e entrega de projetos.</p>
+            <p id="certDate"></p>
+            <p id="certCode"></p>
+            <p>Affordable Courses</p>
+            <button class="primary no-print" onclick="printCertificate()">Imprimir / Salvar PDF</button>
+        </section>
+    </main>
+
+    <script>
+        const modules = [
+            {
+                name: "Fundamentos da Gestão de Projetos",
+                lessons: [
+                    ["O que é um projeto?", "Um projeto é um esforço organizado para alcançar um resultado específico. Ele possui começo, desenvolvimento e encerramento. Criar um site, organizar um evento e desenvolver um aplicativo são exemplos de projetos. Diferentemente de atividades repetitivas, um projeto tem um objetivo definido e uma entrega própria.", "Qual característica define um projeto?", ["É uma atividade sem objetivo", "Possui objetivo e resultado definido", "Nunca tem prazo"], 1],
+                    ["Projeto, processo e rotina", "Projeto é temporário e busca uma entrega específica. Processo é um conjunto de atividades que se repetem para produzir um resultado. Rotina é aquilo que fazemos regularmente. Uma empresa pode ter um projeto para criar um sistema e um processo diário para atender clientes.", "Qual exemplo representa um projeto?", ["Atender clientes todos os dias", "Registrar vendas diariamente", "Desenvolver um novo aplicativo"], 2],
+                    ["O papel do gerente de projetos", "O gerente de projetos organiza o trabalho, acompanha prazos, facilita a comunicação e ajuda a equipe a resolver problemas. Ele não precisa executar todas as tarefas sozinho. Sua função é garantir que as pessoas trabalhem em direção ao mesmo objetivo.", "Qual é uma responsabilidade do gerente?", ["Organizar e acompanhar o projeto", "Fazer tudo sozinho", "Ignorar os prazos"], 0],
+                    ["O ciclo de vida de um projeto", "Um projeto geralmente passa por iniciação, planejamento, execução, monitoramento e encerramento. Essas etapas ajudam a organizar o trabalho. Dependendo do método utilizado, algumas atividades podem acontecer simultaneamente ou ser repetidas.", "Qual etapa vem depois do planejamento?", ["Encerramento imediato", "Execução", "Abandono"], 1]
+                ]
+            },
+            {
+                name: "Planejamento e Escopo",
+                lessons: [
+                    ["Definindo objetivos", "Um objetivo claro explica o que o projeto pretende alcançar. Uma boa prática é utilizar metas específicas, mensuráveis, alcançáveis, relevantes e com prazo. Isso reduz interpretações diferentes e facilita avaliar o resultado.", "Qual objetivo é mais claro?", ["Melhorar bastante o site", "Aumentar a velocidade do site em 20% até junho", "Fazer algo melhor"], 1],
+                    ["Entendendo o escopo", "Escopo define o que está incluído e o que não está incluído no projeto. Ele evita que novas tarefas sejam adicionadas sem avaliação. Uma mudança aparentemente pequena pode exigir mais tempo, dinheiro e pessoas.", "Para que serve o escopo?", ["Definir limites e entregas", "Eliminar toda comunicação", "Aumentar tarefas sem controle"], 0],
+                    ["Levantamento de requisitos", "Requisitos são necessidades e condições que a entrega precisa atender. Podem ser funcionais, como permitir cadastro, ou não funcionais, como funcionar com rapidez e segurança. Conversar com usuários ajuda a identificar necessidades reais.", "Qual é um requisito funcional de um site?", ["Ter boa reputação", "Permitir que usuários façam cadastro", "Ser agradável visualmente"], 1],
+                    ["Estrutura de divisão do trabalho", "A estrutura analítica do projeto, conhecida como EAP, divide uma entrega grande em partes menores e administráveis. Isso facilita estimar tarefas, distribuir responsabilidades e acompanhar o que falta.", "Qual é a principal utilidade da EAP?", ["Dividir o projeto em partes menores", "Substituir o objetivo", "Eliminar o planejamento"], 0]
+                ]
+            },
+            {
+                name: "Cronogramas e Recursos",
+                lessons: [
+                    ["Organizando tarefas", "Uma tarefa precisa ter uma descrição clara, responsável e resultado esperado. Dividir atividades grandes em pequenas etapas torna o trabalho mais fácil de acompanhar e ajuda a identificar atrasos.", "O que ajuda a acompanhar uma tarefa?", ["Deixar tudo apenas na memória", "Definir responsável e resultado esperado", "Não registrar nada"], 1],
+                    ["Prazos e dependências", "Algumas tarefas dependem da conclusão de outras. Por exemplo, não é possível testar uma página antes de ela existir. Identificar dependências ajuda a construir uma sequência realista e evitar bloqueios.", "O que é uma dependência?", ["Uma tarefa sem responsável", "Uma relação em que uma tarefa depende de outra", "Uma despesa do projeto"], 1],
+                    ["Estimando recursos e custos", "Projetos utilizam pessoas, equipamentos, ferramentas, materiais e dinheiro. Estimar recursos significa identificar o que será necessário e quanto poderá custar. As estimativas devem considerar possíveis imprevistos.", "O que deve entrar no planejamento de recursos?", ["Somente o nome do projeto", "Pessoas, ferramentas, materiais e custos", "Apenas a data final"], 1],
+                    ["Cronograma e acompanhamento", "Um cronograma apresenta atividades e prazos. Ele pode ser representado por uma lista organizada ou por um gráfico de Gantt, que mostra tarefas distribuídas ao longo do tempo. O cronograma deve ser atualizado quando mudanças forem aprovadas.", "Para que serve o gráfico de Gantt?", ["Visualizar tarefas e seus períodos", "Criar senhas", "Substituir o orçamento"], 0]
+                ]
+            },
+            {
+                name: "Equipes e Comunicação",
+                lessons: [
+                    ["Montando uma equipe", "Uma equipe eficiente reúne pessoas com competências adequadas às necessidades do projeto. É importante definir papéis, responsabilidades e formas de colaboração. Cada pessoa precisa entender sua contribuição para o resultado coletivo.", "O que ajuda uma equipe a funcionar?", ["Papéis e responsabilidades claros", "Competição constante", "Falta de comunicação"], 0],
+                    ["Comunicação no projeto", "A comunicação deve ser objetiva, frequente e adequada a cada público. Reuniões, mensagens, relatórios e ferramentas de acompanhamento podem ser usados. Nem toda informação precisa chegar a todas as pessoas, mas quem depende dela deve recebê-la.", "Qual é uma boa prática de comunicação?", ["Compartilhar informações relevantes com clareza", "Esconder problemas", "Enviar mensagens confusas"], 0],
+                    ["Liderança e colaboração", "Liderar envolve orientar, ouvir, tomar decisões e criar condições para que a equipe trabalhe bem. Uma liderança saudável reconhece contribuições e trata divergências com respeito, sem transformar diferenças em conflitos pessoais.", "Qual atitude demonstra boa liderança?", ["Ignorar sugestões", "Ouvir a equipe e orientar o trabalho", "Centralizar todas as decisões sem diálogo"], 1],
+                    ["Conflitos e negociação", "Conflitos podem surgir por diferenças de opinião, prioridades ou recursos. O primeiro passo é compreender os pontos de vista envolvidos. Depois, a equipe pode buscar alternativas que respeitem os objetivos e os limites do projeto.", "Qual é uma forma construtiva de lidar com conflitos?", ["Ouvir as partes e buscar uma solução", "Aumentar a discussão", "Ignorar o problema para sempre"], 0]
+                ]
+            },
+            {
+                name: "Riscos, Qualidade e Métodos",
+                lessons: [
+                    ["Identificando riscos", "Risco é um acontecimento incerto que pode afetar o projeto positiva ou negativamente. Identificar riscos significa pensar no que pode acontecer, qual seria o impacto e como a equipe poderia responder.", "O que é um risco em um projeto?", ["Um evento incerto que pode afetar os resultados", "Uma tarefa já concluída", "O nome de um funcionário"], 0],
+                    ["Análise e resposta aos riscos", "Depois de identificar um risco, a equipe avalia sua probabilidade e seu impacto. Pode planejar ações para evitar, reduzir, transferir ou aceitar determinadas ameaças. O acompanhamento deve continuar durante o projeto.", "Por que analisar a probabilidade e o impacto?", ["Para escolher respostas proporcionais ao risco", "Para eliminar todos os prazos", "Para dispensar a equipe"], 0],
+                    ["Qualidade e melhoria contínua", "Qualidade significa atender aos requisitos e às necessidades combinadas. Revisões, testes e feedback ajudam a encontrar falhas. Melhorar continuamente significa aprender com os resultados e ajustar o trabalho quando necessário.", "O que ajuda a verificar a qualidade?", ["Evitar testes", "Realizar revisões e testes", "Entregar sem conferir"], 1],
+                    ["Métodos tradicionais e ágeis", "Métodos tradicionais costumam organizar etapas e planos com antecedência. Métodos ágeis trabalham com ciclos curtos, colaboração e adaptação frequente. A escolha depende do tipo de projeto, das necessidades e do grau de incerteza.", "Qual é uma característica de métodos ágeis?", ["Adaptação e entregas em ciclos curtos", "Proibição de feedback", "Nenhuma revisão durante o projeto"], 0]
+                ]
+            },
+            {
+                name: "Execução e Encerramento",
+                lessons: [
+                    ["Acompanhando resultados", "Durante a execução, a equipe compara o que foi planejado com o que realmente aconteceu. Indicadores ajudam a perceber atrasos, custos acima do esperado e entregas pendentes. Acompanhar não significa vigiar pessoas, mas entender o andamento do trabalho.", "Por que acompanhar indicadores?", ["Para identificar desvios e tomar decisões", "Para esconder atrasos", "Para evitar qualquer planejamento"], 0],
+                    ["Mudanças e tomada de decisão", "Mudanças podem ser necessárias, mas precisam ser avaliadas. Antes de aprovar uma alteração, é importante entender como ela afeta escopo, prazo, custo, qualidade e equipe. Decisões registradas reduzem confusões futuras.", "O que fazer antes de aprovar uma mudança?", ["Avaliar seus impactos", "Aceitar qualquer pedido imediatamente", "Apagar o cronograma"], 0],
+                    ["Entrega e encerramento", "Encerrar um projeto envolve verificar as entregas, obter aprovação, organizar documentos e registrar aprendizados. Também é importante comunicar a conclusão às pessoas envolvidas e resolver pendências administrativas.", "O que faz parte do encerramento?", ["Registrar aprendizados e confirmar entregas", "Começar sem revisar nada", "Ignorar os resultados"], 0],
+                    ["Estudo de caso: um projeto completo", "Imagine que uma equipe precisa criar um site para uma pequena empresa. Primeiro define o objetivo e o público. Depois organiza requisitos, divide tarefas, estima prazos e custos, distribui responsabilidades, testa as páginas e acompanha resultados. Por fim, entrega o site e registra aprendizados. Esse exemplo reúne os principais conceitos do curso.", "Qual sequência representa uma boa gestão?", ["Executar sem planejar e encerrar", "Definir objetivo, planejar, executar, acompanhar e encerrar", "Criar tarefas aleatórias e ignorar resultados"], 1]
+                ]
+            }
+        ];
+
+        const lessons = modules.flatMap((m, mi) => m.lessons.map((l, li) => ({
+            module: mi, title: l[0], text: l[1], question: l[2], options: l[3], answer: l[4]
+        })));
+
+        const KEY = "ac_gestao_projetos_v1";
+        let saved = { done: [], seconds: {} };
+        try { saved = JSON.parse(localStorage.getItem(KEY)) || saved } catch (e) { }
+        if (!Array.isArray(saved.done)) saved.done = [];
+        if (!saved.seconds) saved.seconds = {};
+
+        let current = 0;
+        let selected = null;
+        let correct = false;
+        let timer = null;
+
+        function save() { localStorage.setItem(KEY, JSON.stringify(saved)) }
+        function unlocked() { return Math.min(saved.done.length, 23) }
+        function formatTime(s) { let m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0") }
+        function updateProgress() {
+            let n = saved.done.length;
+            document.getElementById("progressBar").style.width = (n / 24 * 100) + "%";
+            document.getElementById("progressText").textContent = n + " de 24 aulas concluídas";
+        }
+        function renderList() {
+            let html = "";
+            modules.forEach((m, mi) => {
+                html += `<div class="module"><h4>MÓDULO ${mi + 1} — ${m.name}</h4>`;
+                m.lessons.forEach((l, li) => {
+                    let idx = mi * 4 + li, locked = idx > unlocked() && !saved.done.includes(idx);
+                    html += `<button class="lesson-link ${idx === current ? "active" : ""}" ${locked ? "disabled" : ""} onclick="openLesson(${idx})">${saved.done.includes(idx) ? "✓" : locked ? "🔒" : "○"} ${li + 1}. ${l[0]}</button>`;
+                });
+                html += "</div>";
+            });
+            document.getElementById("lessonList").innerHTML = html;
+        }
+        function openLesson(index) {
+            if (index > unlocked() && !saved.done.includes(index)) return;
+            current = index; selected = null; correct = false;
+            renderList(); renderLesson();
+        }
+        function renderLesson() {
+            let l = lessons[current], done = saved.done.includes(current);
+            let seconds = Math.min(300, saved.seconds[current] || 0);
+            document.getElementById("lessonArea").innerHTML = `
+<span class="tag">MÓDULO ${l.module + 1} • AULA ${(current % 4) + 1} DE 4</span>
+<h2>${l.title}</h2>
+<div class="lesson-text"><p>${l.text}</p>
+<div class="diagram">OBJETIVO → PLANEJAMENTO → EXECUÇÃO → ACOMPANHAMENTO → ENTREGA</div>
+<h3>O que você precisa guardar?</h3>
+<p>Na gestão de projetos, cada decisão precisa estar conectada ao objetivo. Organização, comunicação e acompanhamento ajudam a transformar planos em resultados concretos.</p>
+<ul><li>Entenda o objetivo antes de começar.</li><li>Organize tarefas, prazos e responsabilidades.</li><li>Acompanhe o andamento e aprenda com os resultados.</li></ul>
+</div>
+<div class="timer-box">
+<strong>Tempo obrigatório de estudo</strong>
+<div class="timer" id="timer">${formatTime(done ? 300 : seconds)}</div>
+<p class="timer-note" id="timerNote">${done ? "Aula concluída." : seconds >= 300 ? "Tempo concluído." : "O relógio conta somente enquanto esta página está aberta e visível."}</p>
+</div>
+<div class="quiz">
+<h3>Teste seus conhecimentos</h3>
+<p>${l.question}</p>
+${l.options.map((o, i) => `<button class="option" id="opt${i}" onclick="choose(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}
+<div class="feedback" id="feedback"></div>
+</div>
+<div class="actions">
+<button class="primary" id="finishBtn" onclick="finishLesson()" ${done ? "disabled" : ""}>${done ? "Aula concluída ✓" : "Concluir aula"}</button>
+<button class="secondary" onclick="nextLesson()" id="nextBtn" ${current === 23 || (!saved.done.includes(current) && !done) ? "disabled" : ""}>Próxima aula →</button>
+</div>
+<p class="small">Para concluir: aguarde os 5 minutos e acerte a questão. Não é possível pular aulas.</p>
+`;
+            startTimer();
+        }
+        function startTimer() {
+            clearInterval(timer);
+            if (saved.done.includes(current)) return;
+            timer = setInterval(() => {
+                if (document.hidden) return;
+                let s = Math.min(300, (saved.seconds[current] || 0) + 1);
+                saved.seconds[current] = s; save();
+                let el = document.getElementById("timer");
+                if (el) el.textContent = formatTime(s);
+                let note = document.getElementById("timerNote");
+                if (s >= 300 && note) note.textContent = "Tempo concluído. Responda corretamente ao teste para liberar a conclusão.";
+            }, 1000);
+        }
+        function choose(i) {
+            selected = i;
+            lessons[current].options.forEach((_, n) => {
+                let b = document.getElementById("opt" + n);
+                b.classList.toggle("selected", n === i);
+            });
+            correct = i === lessons[current].answer;
+            document.getElementById("feedback").textContent = correct ? "Resposta correta! Agora confira o tempo de estudo." : "Ainda não. Revise o conteúdo e tente novamente.";
+            document.getElementById("feedback").style.color = correct ? "#4bd6a0" : "#ff9d42";
+        }
+        function finishLesson() {
+            if (saved.done.includes(current)) return;
+            if ((saved.seconds[current] || 0) < 300) {
+                alert("Você precisa completar os 5 minutos de estudo antes de concluir esta aula."); return;
+            }
+            if (!correct) {
+                alert("Responda corretamente à questão antes de concluir a aula."); return;
+            }
+            saved.done.push(current); saved.done = [...new Set(saved.done)].sort((a, b) => a - b); save();
+            updateProgress(); renderList();
+            document.getElementById("finishBtn").disabled = true;
+            document.getElementById("finishBtn").textContent = "Aula concluída ✓";
+            document.getElementById("nextBtn").disabled = current === 23;
+            document.getElementById("timerNote").textContent = "Aula concluída com sucesso!";
+            if (saved.done.length === 24) showCertificate();
+        }
+        function nextLesson() {
+            if (!saved.done.includes(current)) return;
+            if (current < 23) openLesson(current + 1);
+        }
+        function showCertificate() {
+            document.getElementById("certificate").style.display = "block";
+            document.getElementById("certDate").textContent = "Concluído em " + new Date().toLocaleDateString("pt-BR");
+            document.getElementById("certCode").textContent = "Código de conclusão: AC-GP-" + Date.now().toString().slice(-8);
+        }
+        function printCertificate() {
+            let name = document.getElementById("studentName").value.trim();
+            if (!name) { alert("Digite seu nome para gerar o certificado."); return; }
+            document.getElementById("certName").textContent = name;
+            window.print();
+        }
+        document.addEventListener("visibilitychange", () => { });
+        updateProgress();
+        renderList();
+        openLesson(unlocked());
+        if (saved.done.length === 24) showCertificate();
+    </script>
+</body>
+
+</html>

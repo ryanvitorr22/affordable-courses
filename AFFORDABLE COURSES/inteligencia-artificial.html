@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligência Artificial | Affordable Courses</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #172033
+        }
+
+        header {
+            background: #101a35;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px
+        }
+
+        header a {
+            color: white;
+            text-decoration: none
+        }
+
+        .hero {
+            padding: 65px 7%;
+            background: linear-gradient(120deg, #101a35, #2563eb);
+            color: white
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 54px);
+            margin: 15px 0
+        }
+
+        .hero p {
+            line-height: 1.8;
+            max-width: 700px
+        }
+
+        .tag {
+            background: #ffffff20;
+            padding: 9px 14px;
+            border-radius: 30px
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 30px 18px
+        }
+
+        .box,
+        .lesson,
+        .certificate {
+            background: white;
+            padding: 23px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 22px #1720330c
+        }
+
+        .progress {
+            height: 12px;
+            background: #e5eaf4;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0
+        }
+
+        #progressFill {
+            height: 100%;
+            width: 0;
+            background: #16a34a;
+            transition: .3s
+        }
+
+        .visual {
+            background: linear-gradient(120deg, #101a35, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 16px;
+            margin: 22px 0
+        }
+
+        .visual .emoji {
+            font-size: 55px
+        }
+
+        .module {
+            margin-top: 30px;
+            padding: 16px;
+            background: #e4edff;
+            color: #17469c;
+            border-radius: 12px
+        }
+
+        .lesson {
+            border: 1px solid #e6eaf1
+        }
+
+        .lesson.locked {
+            opacity: .55
+        }
+
+        button {
+            border: 0;
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold
+        }
+
+        button:disabled {
+            background: #aab4c5;
+            cursor: not-allowed
+        }
+
+        .secondary {
+            background: #64748b
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        #lessonPanel {
+            position: fixed;
+            inset: 0;
+            background: #101a35dd;
+            z-index: 10;
+            overflow: auto;
+            padding: 20px
+        }
+
+        .panelContent {
+            max-width: 850px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 18px;
+            padding: 28px
+        }
+
+        .panelContent h1,
+        .panelContent h2 {
+            color: #17469c
+        }
+
+        .panelContent p {
+            line-height: 1.85
+        }
+
+        .panelContent li {
+            line-height: 1.8;
+            margin: 8px 0
+        }
+
+        .diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0
+        }
+
+        .diagram span {
+            background: #e4edff;
+            color: #17469c;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold
+        }
+
+        .question {
+            background: #f3f6fc;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0
+        }
+
+        .question label {
+            display: block;
+            margin: 14px 0;
+            line-height: 1.5;
+            cursor: pointer
+        }
+
+        #feedback {
+            font-weight: bold
+        }
+
+        .certificate {
+            text-align: center;
+            border: 5px double #2563eb;
+            padding: 35px
+        }
+
+        .certificate h2 {
+            color: #17469c
+        }
+
+        input[type=text] {
+            padding: 13px;
+            border: 1px solid #ccd4e3;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            margin: 10px 0
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b
+        }
+
+        @media print {
+            body * {
+                visibility: hidden
+            }
+
+            #certificateArea,
+            #certificateArea * {
+                visibility: visible
+            }
+
+            #certificateArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none
+            }
+
+            .no-print {
+                display: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <strong>AFFORDABLE COURSES</strong>
+        <a href="cursos.html">← Voltar aos cursos</a>
+    </header>
+
+    <section class="hero">
+        <span class="tag">CURSO INTRODUTÓRIO • TECNOLOGIA</span>
+        <h1>Inteligência Artificial</h1>
+        <p>Explore o universo da inteligência artificial, descubra como as máquinas aprendem e conheça aplicações que
+            estão transformando o mundo.</p>
+        <p>📚 6 módulos | 24 aulas | 💻 Nível iniciante</p>
+    </section>
+
+    <main class="container">
+        <section class="box">
+            <h2>Seu progresso</h2>
+            <div class="progress">
+                <div id="progressFill"></div>
+            </div>
+            <strong id="progressText">0 de 24 aulas concluídas</strong>
+            <p>Conclua as aulas e atividades para avançar no curso.</p>
+        </section>
+
+        <div class="visual">
+            <div class="emoji">🤖</div>
+            <h2>Bem-vindo ao universo da IA!</h2>
+            <p>Aprenderemos desde os conceitos fundamentais até aplicações reais e responsabilidade no uso da
+                tecnologia.</p>
+        </div>
+
+        <div id="courseContent"></div>
+
+        <section class="certificate hidden" id="certificateArea">
+            <h2>🏆 CERTIFICADO DE CONCLUSÃO</h2>
+            <p>A Affordable Courses certifica que</p>
+            <input type="text" id="studentName" placeholder="Digite seu nome completo">
+            <h2 id="printedName"></h2>
+            <p>concluiu o curso introdutório de</p>
+            <h2>INTELIGÊNCIA ARTIFICIAL</h2>
+            <p>Estudando fundamentos, aprendizado de máquina, redes neurais, ferramentas, aplicações e ética em
+                inteligência artificial.</p>
+            <p id="certificateDate"></p>
+            <strong>Affordable Courses</strong>
+            <p><small>Curso introdutório livre. Este certificado não equivale a diploma acadêmico ou habilitação
+                    profissional.</small></p>
+            <button class="no-print" onclick="printCertificate()">Imprimir / Salvar em PDF</button>
+        </section>
+    </main>
+
+    <div id="lessonPanel" class="hidden">
+        <div class="panelContent">
+            <button class="secondary" onclick="closeLesson()">← Voltar ao curso</button>
+            <p>AFFORDABLE COURSES • INTELIGÊNCIA ARTIFICIAL</p>
+            <h1 id="lessonTitle"></h1>
+            <div class="visual">
+                <div class="emoji">💡</div>
+                <h2 style="color:white">Hora de aprender!</h2>
+                <p>Leia, explore os exemplos e teste seus conhecimentos.</p>
+            </div>
+            <h2>📘 Conceito fundamental</h2>
+            <p id="lessonText1"></p>
+            <h2>🔍 Entendendo melhor</h2>
+            <p id="lessonText2"></p>
+            <h2>💡 Aplicação prática</h2>
+            <p id="lessonText3"></p>
+            <h2>🌎 Exemplo no mundo real</h2>
+            <p id="lessonText4"></p>
+            <div class="diagram" id="lessonDiagram"></div>
+            <div class="question">
+                <h2>🧠 Quiz da aula</h2>
+                <p id="questionText"></p>
+                <div id="answers"></div>
+                <p id="feedback"></p>
+                <button onclick="checkAnswer()">Verificar resposta</button>
+            </div>
+            <div class="box">
+                <h3>Tempo de estudo</h3>
+                <strong id="timer">00:00 / 05:00</strong>
+                <div class="progress">
+                    <div id="timerFill"></div>
+                </div>
+                <p>O tempo conta enquanto esta aula está aberta e visível. Você pode sair da aula quando quiser.</p>
+                <button id="finishButton" disabled onclick="finishLesson()">Concluir aula</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 Affordable Courses • Aprender transforma possibilidades.</footer>
+
+    <script>
+        const modules = [
+            {
+                title: "MÓDULO 1 — Fundamentos da Inteligência Artificial",
+                lessons: [
+                    {
+                        title: "O que é Inteligência Artificial?",
+                        text: [
+                            "A inteligência artificial (IA) é uma área da computação que desenvolve sistemas capazes de executar tarefas que normalmente exigiriam capacidades humanas, como reconhecer imagens, compreender textos e identificar padrões.",
+                            "Esses sistemas processam informações usando modelos matemáticos, regras e dados. Alguns seguem instruções definidas, enquanto outros aprendem padrões durante o treinamento.",
+                            "Um exemplo é um aplicativo capaz de reconhecer objetos em uma fotografia. Ele compara características da imagem com padrões que aprendeu anteriormente.",
+                            "A IA está presente em tradutores, assistentes virtuais, mecanismos de busca e sistemas de recomendação. Ela não precisa ter aparência de robô para ser considerada inteligência artificial."
+                        ],
+                        question: "Qual alternativa descreve melhor a inteligência artificial?",
+                        answers: ["Uma área que desenvolve sistemas capazes de realizar tarefas inteligentes.", "Um tipo de computador que sempre pensa como um ser humano.", "Uma máquina que funciona sem dados ou programação."],
+                        correct: 0
+                    },
+                    {
+                        title: "História da Inteligência Artificial",
+                        text: [
+                            "A ideia de criar máquinas capazes de resolver problemas acompanha o desenvolvimento da lógica, da matemática e da computação.",
+                            "O campo da inteligência artificial ganhou destaque como área de pesquisa em meados do século XX. Os primeiros projetos trabalhavam principalmente com lógica, jogos e resolução de problemas.",
+                            "Com computadores mais rápidos, internet e maior disponibilidade de dados, os pesquisadores conseguiram desenvolver técnicas mais avançadas de aprendizagem.",
+                            "Atualmente, a IA participa de pesquisas científicas, educação, indústria, comunicação e diversas atividades do cotidiano."
+                        ],
+                        question: "O desenvolvimento da IA foi impulsionado principalmente por:",
+                        answers: ["A ausência de computadores.", "Avanços na computação, disponibilidade de dados e pesquisa.", "A substituição completa da ciência."],
+                        correct: 1
+                    },
+                    {
+                        title: "Tipos de Inteligência Artificial",
+                        text: [
+                            "Uma classificação comum diferencia a IA estreita, desenvolvida para tarefas específicas, de uma possível IA geral, que teria capacidades amplas e flexíveis.",
+                            "Tradutores automáticos, sistemas de recomendação e reconhecimento de voz são exemplos de IA estreita.",
+                            "A IA geral é um conceito de pesquisa e discussão. Não devemos confundir ferramentas avançadas atuais com uma inteligência humana completa.",
+                            "Também existem diferentes técnicas, como sistemas baseados em regras, aprendizado de máquina, aprendizado profundo e modelos generativos."
+                        ],
+                        question: "Um tradutor automático é um exemplo de:",
+                        answers: ["IA estreita, voltada a uma tarefa específica.", "Inteligência humana artificial completa.", "Um sistema que não utiliza tecnologia."],
+                        correct: 0
+                    },
+                    {
+                        title: "IA no cotidiano",
+                        text: [
+                            "A inteligência artificial aparece em aplicativos de mapas, filtros de spam, reconhecimento de voz e mecanismos de busca.",
+                            "Plataformas digitais podem analisar sinais de interesse para recomendar vídeos, músicas e outros conteúdos.",
+                            "Na acessibilidade, ferramentas de reconhecimento de voz e descrição de imagens podem facilitar o acesso à informação.",
+                            "Reconhecer esses exemplos mostra que a IA não está apenas em robôs: muitas vezes ela funciona discretamente dentro de aplicativos."
+                        ],
+                        question: "Qual é um exemplo de IA no cotidiano?",
+                        answers: ["Um filtro que identifica mensagens indesejadas.", "Uma cadeira sem componentes eletrônicos.", "Um caderno de papel comum."],
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 2 — Dados e Aprendizado de Máquina",
+                lessons: [
+                    {
+                        title: "O que são dados?",
+                        text: [
+                            "Dados são registros que representam informações. Podem ser números, textos, imagens, sons e acontecimentos.",
+                            "Uma tabela de temperaturas é um exemplo de dados estruturados. Fotografias e gravações de voz são dados que exigem outros métodos de processamento.",
+                            "A qualidade dos dados é importante. Informações incorretas ou pouco representativas podem prejudicar o resultado de um sistema.",
+                            "Dados pessoais exigem cuidado: não devemos compartilhar informações privadas sem necessidade ou autorização."
+                        ],
+                        question: "Qual alternativa pode representar um dado?",
+                        answers: ["Uma fotografia digital.", "Somente uma opinião sem registro.", "A ausência completa de informação."],
+                        correct: 0
+                    },
+                    {
+                        title: "O que é aprendizado de máquina?",
+                        text: [
+                            "Aprendizado de máquina, ou machine learning, é uma área da IA em que algoritmos identificam padrões a partir de dados.",
+                            "Em vez de programar manualmente todas as possibilidades, fornecemos exemplos para que um modelo aprenda relações entre informações.",
+                            "Um sistema pode aprender a classificar mensagens como desejadas ou indesejadas usando exemplos previamente identificados.",
+                            "O resultado depende dos dados, do método escolhido e da avaliação do modelo."
+                        ],
+                        question: "O aprendizado de máquina permite que sistemas:",
+                        answers: ["Identifiquem padrões a partir de dados.", "Funcionem sem qualquer informação.", "Produzam sempre resultados perfeitos."],
+                        correct: 0
+                    },
+                    {
+                        title: "Aprendizado supervisionado e não supervisionado",
+                        text: [
+                            "No aprendizado supervisionado, o modelo recebe exemplos acompanhados das respostas corretas.",
+                            "Na classificação, o modelo escolhe uma categoria. Na regressão, estima um valor numérico, como uma previsão de temperatura.",
+                            "No aprendizado não supervisionado, os dados não possuem respostas previamente fornecidas. O algoritmo procura estruturas e agrupamentos.",
+                            "Cada abordagem atende a diferentes tipos de problemas e precisa ser escolhida conforme o objetivo."
+                        ],
+                        question: "No aprendizado supervisionado, os exemplos possuem:",
+                        answers: ["Respostas ou rótulos conhecidos.", "Nenhuma informação.", "Somente imagens sem contexto."],
+                        correct: 0
+                    },
+                    {
+                        title: "Treinamento e teste de modelos",
+                        text: [
+                            "Treinar um modelo significa ajustar seus parâmetros para identificar padrões nos dados disponíveis.",
+                            "Depois do treinamento, é importante avaliar o sistema com dados que não foram usados nessa etapa.",
+                            "Sobreajuste acontece quando o modelo se adapta demais aos exemplos de treinamento e apresenta resultados ruins em situações novas.",
+                            "Uma boa avaliação utiliza métricas adequadas e dados que representem as condições reais de uso."
+                        ],
+                        question: "Por que separar dados de treinamento e teste?",
+                        answers: ["Para avaliar se o modelo funciona em dados novos.", "Para esconder os erros do modelo.", "Para impedir qualquer avaliação."],
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 3 — Redes Neurais e IA Generativa",
+                lessons: [
+                    {
+                        title: "O que são redes neurais?",
+                        text: [
+                            "Redes neurais artificiais são modelos computacionais inspirados de maneira simplificada em algumas ideias sobre neurônios biológicos.",
+                            "Elas possuem unidades matemáticas organizadas em camadas, conectadas por parâmetros que são ajustados durante o treinamento.",
+                            "As camadas transformam informações gradualmente e podem aprender relações complexas em imagens, textos e sons.",
+                            "Apesar da inspiração biológica, redes neurais artificiais não são cérebros humanos e não possuem automaticamente consciência."
+                        ],
+                        question: "Redes neurais artificiais são:",
+                        answers: ["Modelos computacionais organizados em camadas.", "Cópias exatas de cérebros humanos.", "Máquinas sem cálculos."],
+                        correct: 0
+                    },
+                    {
+                        title: "Aprendizado profundo",
+                        text: [
+                            "Deep learning, ou aprendizado profundo, utiliza redes neurais com várias camadas para aprender representações complexas.",
+                            "É utilizado em reconhecimento de imagens, processamento de linguagem, tradução automática e análise de áudio.",
+                            "O treinamento pode exigir grandes conjuntos de dados e recursos computacionais.",
+                            "Como qualquer técnica, precisa ser avaliado e testado para identificar limitações e possíveis erros."
+                        ],
+                        question: "Deep learning utiliza principalmente:",
+                        answers: ["Redes neurais com várias camadas.", "Apenas regras escritas à mão.", "Somente cálculos feitos sem dados."],
+                        correct: 0
+                    },
+                    {
+                        title: "O que é IA generativa?",
+                        text: [
+                            "IA generativa é uma categoria de sistemas capazes de produzir conteúdos como textos, imagens, sons, vídeos e códigos.",
+                            "Esses sistemas aprendem padrões a partir de dados e geram resultados de acordo com instruções e contexto.",
+                            "Uma resposta pode parecer convincente mesmo quando contém erros. Por isso, fatos e referências devem ser conferidos.",
+                            "A IA generativa pode apoiar a criatividade e a produtividade, mas não substitui automaticamente a avaliação humana."
+                        ],
+                        question: "O que caracteriza uma IA generativa?",
+                        answers: ["A capacidade de produzir novos conteúdos.", "A obrigação de repetir apenas uma frase.", "A ausência de qualquer treinamento."],
+                        correct: 0
+                    },
+                    {
+                        title: "Modelos de linguagem",
+                        text: [
+                            "Modelos de linguagem são treinados para reconhecer padrões em sequências de texto e estimar quais elementos podem aparecer em determinado contexto.",
+                            "Muitos modelos modernos utilizam arquiteturas chamadas transformers, capazes de relacionar diferentes partes de uma sequência.",
+                            "Quando uma pergunta é enviada, o modelo processa o contexto e gera uma resposta gradualmente.",
+                            "Isso não significa que ele sempre compreenda o mundo como uma pessoa ou que todas as suas respostas sejam verdadeiras."
+                        ],
+                        question: "Modelos de linguagem trabalham principalmente com:",
+                        answers: ["Padrões em sequências de linguagem.", "Movimentos físicos de robôs.", "Somente imagens estáticas."],
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 4 — Ferramentas e Aplicações",
+                lessons: [
+                    {
+                        title: "Assistentes virtuais e chatbots",
+                        text: [
+                            "Chatbots são programas que conversam com usuários por texto ou voz.",
+                            "Alguns seguem regras fixas, enquanto outros utilizam modelos de linguagem e técnicas de inteligência artificial.",
+                            "Eles podem responder dúvidas frequentes, orientar a navegação e ajudar a organizar informações.",
+                            "Não compartilhe senhas, documentos ou dados bancários em ferramentas que você não conhece."
+                        ],
+                        question: "Um chatbot é:",
+                        answers: ["Um programa que interage com usuários.", "Um componente exclusivamente mecânico.", "Um documento impresso."],
+                        correct: 0
+                    },
+                    {
+                        title: "IA na educação",
+                        text: [
+                            "Ferramentas de IA podem explicar conceitos, sugerir exercícios e ajudar na organização dos estudos.",
+                            "Um estudante pode pedir explicações em diferentes níveis de dificuldade e comparar exemplos.",
+                            "Copiar respostas sem compreender prejudica o aprendizado. A tecnologia deve funcionar como apoio.",
+                            "Professores continuam importantes para orientar, avaliar e desenvolver o pensamento crítico."
+                        ],
+                        question: "Qual é uma utilização responsável da IA na educação?",
+                        answers: ["Usá-la para apoiar a compreensão e revisar informações.", "Copiar tudo sem estudar.", "Aceitar qualquer resposta como verdade."],
+                        correct: 0
+                    },
+                    {
+                        title: "IA na saúde e na ciência",
+                        text: [
+                            "Na saúde, sistemas de IA podem auxiliar na organização de informações e na análise de imagens médicas.",
+                            "Na ciência, algoritmos ajudam a analisar grandes conjuntos de dados e encontrar padrões.",
+                            "Essas ferramentas precisam de validação, supervisão profissional e proteção da privacidade.",
+                            "Uma previsão automatizada não deve ser confundida com um diagnóstico definitivo."
+                        ],
+                        question: "Na saúde, a IA deve:",
+                        answers: ["Apoiar profissionais com validação e supervisão.", "Substituir toda avaliação profissional.", "Ignorar a privacidade dos pacientes."],
+                        correct: 0
+                    },
+                    {
+                        title: "IA nos negócios e na indústria",
+                        text: [
+                            "Empresas utilizam IA para apoiar previsões de demanda, controle de qualidade e atendimento.",
+                            "Na indústria, sistemas podem identificar padrões no funcionamento de equipamentos e auxiliar na manutenção.",
+                            "Na administração, ferramentas automatizadas podem resumir documentos e apoiar tarefas repetitivas.",
+                            "A implementação precisa considerar custos, segurança, treinamento e impactos sobre trabalhadores."
+                        ],
+                        question: "Uma aplicação de IA na indústria é:",
+                        answers: ["Apoiar o controle de qualidade.", "Eliminar a necessidade de segurança.", "Garantir que máquinas nunca falhem."],
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 5 — Criatividade, Prompts e Programação",
+                lessons: [
+                    {
+                        title: "Como escrever bons prompts",
+                        text: [
+                            "Prompt é a instrução fornecida a uma ferramenta de IA.",
+                            "Uma instrução clara pode indicar contexto, objetivo, público, formato e limitações.",
+                            "É útil dividir tarefas grandes em etapas e pedir esclarecimentos quando faltar contexto.",
+                            "Mesmo prompts detalhados não garantem respostas corretas. Sempre revise o resultado."
+                        ],
+                        question: "O que ajuda a criar um bom prompt?",
+                        answers: ["Objetivo e contexto claros.", "Uma instrução confusa e incompleta.", "A ausência de qualquer finalidade."],
+                        correct: 0
+                    },
+                    {
+                        title: "IA para imagens e criatividade",
+                        text: [
+                            "Ferramentas generativas podem criar imagens a partir de descrições textuais.",
+                            "Uma descrição pode especificar assunto, ambiente, composição, iluminação e estilo.",
+                            "É importante respeitar direitos autorais, privacidade e consentimento ao trabalhar com imagens.",
+                            "A criatividade humana continua essencial para escolher objetivos e avaliar resultados."
+                        ],
+                        question: "Uma ferramenta generativa de imagens pode:",
+                        answers: ["Criar imagens a partir de descrições.", "Garantir que toda imagem seja verdadeira.", "Eliminar a necessidade de avaliação."],
+                        correct: 0
+                    },
+                    {
+                        title: "Introdução à programação com IA",
+                        text: [
+                            "Programação é o processo de criar instruções para computadores.",
+                            "HTML organiza o conteúdo de páginas, CSS define a apresentação visual e JavaScript permite interações.",
+                            "Ferramentas de IA podem explicar códigos, sugerir soluções e ajudar a identificar erros.",
+                            "Nunca execute códigos desconhecidos sem entender sua finalidade. Revise e teste antes de utilizar projetos importantes."
+                        ],
+                        question: "Qual tecnologia organiza o conteúdo de uma página web?",
+                        answers: ["HTML.", "Somente CSS.", "Um editor de imagens."],
+                        correct: 0
+                    },
+                    {
+                        title: "Limites e erros das ferramentas",
+                        text: [
+                            "Ferramentas de IA podem apresentar informações incorretas, inventar referências ou interpretar mal uma instrução.",
+                            "Uma resposta bem escrita não é necessariamente verdadeira.",
+                            "É importante conferir informações importantes em fontes confiáveis e independentes.",
+                            "O uso consciente combina a rapidez da automação com verificação e julgamento humano."
+                        ],
+                        question: "Por que devemos verificar respostas da IA?",
+                        answers: ["Porque sistemas podem cometer erros.", "Porque a IA nunca aprende padrões.", "Porque toda resposta é necessariamente falsa."],
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 6 — Ética, Segurança e Futuro",
+                lessons: [
+                    {
+                        title: "Privacidade e proteção de dados",
+                        text: [
+                            "Privacidade envolve controlar como informações pessoais são coletadas, utilizadas e compartilhadas.",
+                            "Antes de inserir informações em uma ferramenta, verifique suas políticas e evite enviar dados desnecessários.",
+                            "Organizações devem adotar medidas de segurança, transparência e respeito às leis aplicáveis.",
+                            "Proteger dados é uma responsabilidade compartilhada entre desenvolvedores, empresas e usuários."
+                        ],
+                        question: "Qual atitude ajuda a proteger sua privacidade?",
+                        answers: ["Evitar compartilhar senhas e dados pessoais sem necessidade.", "Enviar documentos privados para qualquer ferramenta.", "Usar a mesma senha em todos os serviços."],
+                        correct: 0
+                    },
+                    {
+                        title: "Preconceitos e vieses algorítmicos",
+                        text: [
+                            "Um viés pode surgir quando dados ou decisões refletem desigualdades e padrões inadequados.",
+                            "Se um conjunto de treinamento representa mal determinados grupos, o modelo pode apresentar resultados injustos.",
+                            "Avaliações precisam verificar diferentes grupos e contextos.",
+                            "Tecnologia responsável exige diversidade, testes, transparência e correção contínua."
+                        ],
+                        question: "Um viés algorítmico pode causar:",
+                        answers: ["Resultados injustos para determinados grupos.", "Precisão perfeita em todos os casos.", "A eliminação automática de erros."],
+                        correct: 0
+                    },
+                    {
+                        title: "Segurança e uso responsável",
+                        text: [
+                            "Sistemas de IA podem ser utilizados de formas úteis ou prejudiciais. Segurança deve fazer parte do desenvolvimento.",
+                            "É importante reduzir riscos de fraude, desinformação e exposição de dados.",
+                            "Usuários devem desconfiar de conteúdos sensacionalistas e conferir fontes.",
+                            "A responsabilidade inclui considerar quem pode ser afetado por cada aplicação."
+                        ],
+                        question: "Qual é uma atitude responsável ao receber conteúdo criado por IA?",
+                        answers: ["Verificar a origem e conferir as informações.", "Compartilhar imediatamente sem ler.", "Tratar todo conteúdo como comprovado."],
+                        correct: 0
+                    },
+                    {
+                        title: "O futuro da inteligência artificial",
+                        text: [
+                            "A IA continuará evoluindo em áreas como educação, pesquisa, acessibilidade, indústria e comunicação.",
+                            "O futuro dependerá não apenas de avanços técnicos, mas também de decisões humanas sobre segurança e transparência.",
+                            "Aprender sobre IA significa desenvolver curiosidade, capacidade de avaliação e disposição para continuar estudando.",
+                            "A tecnologia é uma ferramenta. O conhecimento e as escolhas humanas influenciam como ela será utilizada."
+                        ],
+                        question: "O uso responsável da IA depende:",
+                        answers: ["De decisões humanas, conhecimento e cuidados.", "Somente da velocidade dos computadores.", "Da ausência de regras e avaliações."],
+                        correct: 0
+                    }
+                ]
+            }
+        ];
+
+        const TOTAL = 24;
+        const STORAGE = "ac_ai_progress_v2";
+        let progress = JSON.parse(localStorage.getItem(STORAGE) || "{}");
+        let activeIndex = -1;
+        let elapsed = 0;
+        let timerId = null;
+        let answerCorrect = false;
+
+        function allLessons() {
+            return modules.flatMap(m => m.lessons);
+        }
+        function countDone() {
+            return Object.values(progress).filter(Boolean).length;
+        }
+        function updateProgress() {
+            const count = countDone();
+            document.getElementById("progressFill").style.width = (count / TOTAL * 100) + "%";
+            document.getElementById("progressText").textContent = count + " de " + TOTAL + " aulas concluídas";
+            document.getElementById("certificateArea").classList.toggle("hidden", count !== TOTAL);
+        }
+        function renderCourse() {
+            const area = document.getElementById("courseContent");
+            area.innerHTML = "";
+            let index = 0;
+            modules.forEach(module => {
+                const heading = document.createElement("h2");
+                heading.className = "module";
+                heading.textContent = module.title;
+                area.appendChild(heading);
+                module.lessons.forEach(lesson => {
+                    const i = index++;
+                    const unlocked = i === 0 || !!progress[i - 1];
+                    const done = !!progress[i];
+                    const card = document.createElement("article");
+                    card.className = "lesson" + (unlocked ? "" : " locked");
+                    const title = document.createElement("h3");
+                    title.textContent = (i + 1) + ". " + lesson.title + (done ? " ✓" : "");
+                    const description = document.createElement("p");
+                    description.textContent = unlocked ? lesson.text[0] : "🔒 Conclua a aula anterior para desbloquear esta aula.";
+                    card.append(title, description);
+                    if (unlocked) {
+                        const button = document.createElement("button");
+                        button.textContent = done ? "Aula concluída ✓" : "Estudar esta aula";
+                        button.disabled = done;
+                        button.onclick = () => openLesson(i);
+                        card.appendChild(button);
+                    }
+                    area.appendChild(card);
+                });
+            });
+            updateProgress();
+        }
+        function openLesson(index) {
+            activeIndex = index;
+            elapsed = 0;
+            answerCorrect = false;
+            const lesson = allLessons()[index];
+            document.getElementById("lessonTitle").textContent = lesson.title;
+            document.getElementById("lessonText1").textContent = lesson.text[0];
+            document.getElementById("lessonText2").textContent = lesson.text[1];
+            document.getElementById("lessonText3").textContent = lesson.text[2];
+            document.getElementById("lessonText4").textContent = lesson.text[3];
+            document.getElementById("questionText").textContent = lesson.question;
+            document.getElementById("feedback").textContent = "";
+            document.getElementById("finishButton").disabled = true;
+            document.getElementById("timer").textContent = "00:00 / 05:00";
+            document.getElementById("timerFill").style.width = "0%";
+            const answers = document.getElementById("answers");
+            answers.innerHTML = "";
+            lesson.answers.forEach((answer, i) => {
+                const label = document.createElement("label");
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = "lessonAnswer";
+                radio.value = i;
+                label.append(radio, document.createTextNode(" " + answer));
+                answers.appendChild(label);
+            });
+            const diagram = document.getElementById("lessonDiagram");
+            diagram.innerHTML = "";
+            ["DADOS", "PROCESSAMENTO", "RESULTADO"].forEach(word => {
+                const item = document.createElement("span");
+                item.textContent = word;
+                diagram.appendChild(item);
+            });
+            document.getElementById("lessonPanel").classList.remove("hidden");
+            clearInterval(timerId);
+            timerId = setInterval(() => {
+                if (!document.hidden) {
+                    elapsed++;
+                    const min = String(Math.floor(elapsed / 60)).padStart(2, "0");
+                    const sec = String(elapsed % 60).padStart(2, "0");
+                    document.getElementById("timer").textContent = min + ":" + sec + " / 05:00";
+                    document.getElementById("timerFill").style.width = Math.min(elapsed / 300 * 100, 100) + "%";
+                }
+                updateFinishButton();
+            }, 1000);
+        }
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="lessonAnswer"]:checked');
+            const feedback = document.getElementById("feedback");
+            if (!selected) {
+                feedback.textContent = "Escolha uma alternativa primeiro.";
+                feedback.style.color = "#b91c1c";
+                return;
+            }
+            const lesson = allLessons()[activeIndex];
+            answerCorrect = Number(selected.value) === lesson.correct;
+            feedback.textContent = answerCorrect ? "Resposta correta! Muito bem." : "Resposta incorreta. Revise o conteúdo e tente novamente.";
+            feedback.style.color = answerCorrect ? "#15803d" : "#b91c1c";
+            updateFinishButton();
+        }
+        function updateFinishButton() {
+            document.getElementById("finishButton").disabled = !(answerCorrect && elapsed >= 300);
+        }
+        function closeLesson() {
+            clearInterval(timerId);
+            document.getElementById("lessonPanel").classList.add("hidden");
+        }
+        function finishLesson() {
+            if (!answerCorrect || elapsed < 300) return;
+            progress[activeIndex] = true;
+            localStorage.setItem(STORAGE, JSON.stringify(progress));
+            closeLesson();
+            renderCourse();
+            alert("Parabéns! Aula concluída. A próxima aula foi liberada.");
+        }
+        function printCertificate() {
+            const name = document.getElementById("studentName").value.trim();
+            if (!name) { alert("Digite seu nome completo."); return; }
+            document.getElementById("printedName").textContent = name;
+            document.getElementById("certificateDate").textContent = "Concluído em " + new Date().toLocaleDateString("pt-BR");
+            window.print();
+        }
+        renderCourse();
+    </script>
+</body>
+
+</html>

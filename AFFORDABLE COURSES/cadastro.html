@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | Affordable Courses</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7fa;
+            color: #173b55;
+            padding: 30px 15px 100px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000010;
+        }
+
+        h1 {
+            color: #087eaa;
+            margin-bottom: 10px;
+        }
+
+        .descricao {
+            color: #718096;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8e1e8;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #087eaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: #087eaa;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #063b62;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #mensagem {
+            margin-top: 18px;
+            line-height: 1.5;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 17px 5px;
+            background: linear-gradient(90deg, #20b7a5, #087eaa);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Criar minha conta</h1>
+
+        <p class="descricao">
+            Preencha seus dados para começar.
+        </p>
+
+        <form id="formCadastro">
+
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" required placeholder="Seu nome completo">
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" required placeholder="Seu e-mail">
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" required minlength="8" placeholder="Mínimo de 8 caracteres">
+
+            <label for="confirmarSenha">Confirmar senha</label>
+            <input type="password" id="confirmarSenha" required minlength="8" placeholder="Digite a senha novamente">
+
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" placeholder="Seu CPF">
+
+            <label for="nascimento">Data de nascimento</label>
+            <input type="date" id="nascimento">
+
+            <label for="genero">Gênero</label>
+            <select id="genero">
+                <option value="">Selecione</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+                <option value="Outro">Outro</option>
+                <option value="Prefiro não informar">
+                    Prefiro não informar
+                </option>
+            </select>
+
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" placeholder="00000-000">
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" placeholder="(00) 00000-0000">
+
+            <label for="profissao">Profissão</label>
+            <input type="text" id="profissao" placeholder="Sua profissão">
+
+            <button type="submit" id="botaoCadastro">
+                Criar conta
+            </button>
+
+            <p id="mensagem" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </main>
+
+    <nav>
+        <a href="index.html">⌂ Início</a>
+        <a href="cursos.html">▤ Cursos</a>
+        <a href="conta.html">♙ Conta</a>
+    </nav>
+
+    <script type="module">
+
+        import { supabase } from "./supabase.js";
+
+        const formulario = document.getElementById("formCadastro");
+        const botao = document.getElementById("botaoCadastro");
+        const mensagem = document.getElementById("mensagem");
+
+        formulario.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const nome = document.getElementById("nome").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const senha = document.getElementById("senha").value;
+            const confirmarSenha =
+                document.getElementById("confirmarSenha").value;
+
+            if (senha.length < 8) {
+                mensagem.textContent =
+                    "A senha precisa ter pelo menos 8 caracteres.";
+                return;
+            }
+
+            if (senha !== confirmarSenha) {
+                mensagem.textContent = "As senhas não coincidem.";
+                return;
+            }
+
+            const dados = {
+                full_name: nome,
+                cpf: document.getElementById("cpf").value.trim(),
+                birth_date: document.getElementById("nascimento").value,
+                gender: document.getElementById("genero").value,
+                cep: document.getElementById("cep").value.trim(),
+                phone: document.getElementById("telefone").value.trim(),
+                profession: document.getElementById("profissao").value.trim()
+            };
+
+            botao.disabled = true;
+            botao.textContent = "Criando conta...";
+            mensagem.textContent = "";
+
+            try {
+
+                const { data, error } = await supabase.auth.signUp({
+                    email: email,
+                    password: senha,
+                    options: {
+                        data: dados
+                    }
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+                if (data.session) {
+                    mensagem.textContent = "Conta criada com sucesso!";
+                    window.location.href = "conta.html";
+                    return;
+                }
+
+                mensagem.textContent =
+                    "Cadastro realizado! Confira seu e-mail para confirmar a conta antes de entrar.";
+
+                formulario.reset();
+
+            } catch (erro) {
+
+                mensagem.textContent =
+                    "Não foi possível criar a conta: " + erro.message;
+
+            } finally {
+
+                botao.disabled = false;
+                botao.textContent = "Criar conta";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha conta | Affordable Courses</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7fa;
+            color: #263746;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(90deg, #087eaa, #20b7a5);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 6px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px #00000012;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            color: #087eaa;
+            margin-bottom: 18px;
+        }
+
+        .campo {
+            padding: 14px 0;
+            border-bottom: 1px solid #e5edf1;
+            overflow-wrap: anywhere;
+        }
+
+        .campo strong {
+            display: block;
+            color: #087eaa;
+            margin-bottom: 5px;
+        }
+
+        .curso {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border: 1px solid #e5edf1;
+            padding: 17px;
+            border-radius: 10px;
+            margin-top: 13px;
+        }
+
+        .curso h3 {
+            color: #263746;
+            margin-bottom: 6px;
+        }
+
+        .status {
+            color: #15966c;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        button,
+        .link {
+            display: inline-block;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            background: #087eaa;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover,
+        .link:hover {
+            background: #20b7a5;
+        }
+
+        #mensagem {
+            margin-bottom: 18px;
+            color: #087eaa;
+        }
+
+        .aviso {
+            color: #71818b;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #71818b;
+        }
+
+        @media (max-width: 500px) {
+            .card {
+                padding: 20px;
+            }
+
+            .curso {
+                align-items: flex-start;
+            }
+
+            .curso .link {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Affordable Courses</h1>
+        <p>Minha conta</p>
+    </header>
+
+    <main>
+
+        <div class="card">
+            <h2>Bem-vindo(a)!</h2>
+            <p id="mensagem">Carregando seus dados...</p>
+            <div id="dados"></div>
+        </div>
+
+        <div class="card">
+            <h2>Área do aluno</h2>
+            <p class="aviso">
+                Aqui aparecem os cursos nos quais você possui acesso liberado.
+            </p>
+
+            <div id="listaCursos">
+                Carregando seus cursos...
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Segurança</h2>
+            <p class="aviso">
+                Encerre sua sessão neste dispositivo.
+            </p>
+
+            <button id="sair">Sair da conta</button>
+        </div>
+
+    </main>
+
+    <footer>
+        Affordable Courses © 2026
+    </footer>
+
+    <script type="module">
+
+        import { supabase } from "./supabase.js";
+
+        const mensagem = document.getElementById("mensagem");
+        const dados = document.getElementById("dados");
+        const listaCursos = document.getElementById("listaCursos");
+        const botaoSair = document.getElementById("sair");
+
+        const cursosDisponiveis = {
+            "psicologia": {
+                nome: "Psicologia",
+                arquivo: "psicologia.html"
+            },
+
+            "programacao": {
+                nome: "Programação",
+                arquivo: "programação.html"
+            },
+
+            "ingles": {
+                nome: "Inglês",
+                arquivo: "inglês.html"
+            },
+
+            "marketing-digital": {
+                nome: "Marketing Digital",
+                arquivo: "marketing digital.html"
+            },
+
+            "inteligencia-artificial": {
+                nome: "Inteligência Artificial",
+                arquivo: "inteligência artificial.html"
+            },
+
+            "design-grafico": {
+                nome: "Design Gráfico",
+                arquivo: "design gráfico.html"
+            },
+
+            "comunicacao": {
+                nome: "Comunicação",
+                arquivo: "comunicação.html"
+            },
+
+            "ciberseguranca": {
+                nome: "Cibersegurança",
+                arquivo: "cibersegurança.html"
+            },
+
+            "analise-de-dados": {
+                nome: "Análise de Dados",
+                arquivo: "análise de dados.html"
+            },
+
+            "saude-e-bem-estar": {
+                nome: "Saúde e Bem-estar",
+                arquivo: "saúde e bem-estar.html"
+            },
+
+            "computacao-em-nuvem": {
+                nome: "Computação em Nuvem",
+                arquivo: "computação nuvem.html"
+            },
+
+            "gestao-de-projetos": {
+                nome: "Gestão de Projetos",
+                arquivo: "gestão projetos.html"
+            },
+
+            "empreendedorismo": {
+                nome: "Empreendedorismo",
+                arquivo: "empreendedorismo.html"
+            },
+
+            "educacao-financeira": {
+                nome: "Educação Financeira",
+                arquivo: "educação financeira.html"
+            }
+        };
+
+        async function carregarConta() {
+
+            try {
+
+                const { data: resultado, error: erroAuth } =
+                    await supabase.auth.getUser();
+
+                if (erroAuth || !resultado.user) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                const usuario = resultado.user;
+
+                // CARREGAR DADOS PESSOAIS
+
+                const { data: perfil, error } = await supabase
+                    .from("profiles")
+                    .select("*")
+                    .eq("id", usuario.id)
+                    .maybeSingle();
+
+                if (error) {
+                    mensagem.textContent =
+                        "Erro ao carregar dados: " + error.message;
+                    console.error(error);
+                    return;
+                }
+
+                mensagem.textContent =
+                    "Sua conta está conectada com sucesso!";
+
+                const campos = [
+                    ["Nome completo", perfil?.full_name],
+                    ["E-mail", usuario.email],
+                    ["CPF", perfil?.cpf],
+                    ["Data de nascimento", perfil?.birth_date],
+                    ["Gênero", perfil?.gender],
+                    ["CEP", perfil?.cep],
+                    ["Telefone", perfil?.phone],
+                    ["Profissão", perfil?.profession]
+                ];
+
+                dados.innerHTML = "";
+
+                campos.forEach(([titulo, valor]) => {
+
+                    const linha = document.createElement("div");
+                    linha.className = "campo";
+
+                    const nome = document.createElement("strong");
+                    nome.textContent = titulo;
+
+                    const conteudo = document.createElement("span");
+                    conteudo.textContent = valor || "Não informado";
+
+                    linha.appendChild(nome);
+                    linha.appendChild(conteudo);
+
+                    dados.appendChild(linha);
+
+                });
+
+                // CARREGAR CURSOS DO ALUNO
+
+                const { data: matriculas, error: erroCursos } =
+                    await supabase
+                        .from("enrollments")
+                        .select("course_slug, status")
+                        .eq("user_id", usuario.id)
+                        .eq("status", "active");
+
+                if (erroCursos) {
+                    listaCursos.textContent =
+                        "Erro ao carregar cursos: " + erroCursos.message;
+
+                    console.error(erroCursos);
+                    return;
+                }
+
+                listaCursos.innerHTML = "";
+
+                if (!matriculas || matriculas.length === 0) {
+
+                    listaCursos.textContent =
+                        "Você ainda não possui cursos com acesso liberado.";
+
+                    return;
+                }
+
+                matriculas.forEach(matricula => {
+
+                    const curso = cursosDisponiveis[matricula.course_slug];
+
+                    if (!curso) return;
+
+                    const caixa = document.createElement("div");
+                    caixa.className = "curso";
+
+                    const informacoes = document.createElement("div");
+
+                    const titulo = document.createElement("h3");
+                    titulo.textContent = curso.nome;
+
+                    const status = document.createElement("p");
+                    status.className = "status";
+                    status.textContent = "Acesso liberado";
+
+                    const acesso = document.createElement("a");
+                    acesso.className = "link";
+                    acesso.href = curso.arquivo;
+                    acesso.textContent = "Acessar curso";
+
+                    informacoes.appendChild(titulo);
+                    informacoes.appendChild(status);
+
+                    caixa.appendChild(informacoes);
+                    caixa.appendChild(acesso);
+
+                    listaCursos.appendChild(caixa);
+
+                });
+
+                if (!listaCursos.children.length) {
+                    listaCursos.textContent =
+                        "Nenhum curso reconhecido.";
+                }
+
+            } catch (erro) {
+
+                mensagem.textContent =
+                    "Ocorreu um erro ao carregar sua conta.";
+
+                listaCursos.textContent =
+                    "Não foi possível carregar os cursos.";
+
+                console.error(erro);
+
+            }
+
+        }
+
+        // SAIR DA CONTA
+
+        botaoSair.addEventListener("click", async () => {
+
+            botaoSair.disabled = true;
+            botaoSair.textContent = "Saindo...";
+
+            const { error } = await supabase.auth.signOut();
+
+            if (error) {
+
+                alert("Não foi possível sair da conta.");
+
+                botaoSair.disabled = false;
+                botaoSair.textContent = "Sair da conta";
+
+                return;
+            }
+
+            window.location.href = "login.html";
+
+        });
+
+        carregarConta();
+
+    </script>
+
+</body>
+
+</html>

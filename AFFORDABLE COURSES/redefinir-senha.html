@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar senha | Affordable Courses</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7fa;
+            color: #173b55;
+            padding: 30px 15px 100px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000010;
+        }
+
+        h1 {
+            color: #087eaa;
+            margin-bottom: 10px;
+        }
+
+        .descricao {
+            color: #718096;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8e1e8;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: #087eaa;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #063b62;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #mensagem {
+            margin-top: 18px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #087eaa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 17px 5px;
+            background: linear-gradient(90deg, #20b7a5, #087eaa);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Esqueceu sua senha?</h1>
+
+        <p class="descricao">
+            Digite seu e-mail. Enviaremos um link para você criar uma nova senha.
+        </p>
+
+        <form id="formRecuperacao">
+
+            <label for="email">E-mail cadastrado</label>
+
+            <input type="email" id="email" required placeholder="Digite seu e-mail">
+
+            <button type="submit" id="botaoEnviar">
+                Enviar link de recuperação
+            </button>
+
+            <p id="mensagem" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <a href="login.html">Voltar para o login</a>
+
+    </main>
+
+    <nav>
+        <a href="index.html">⌂ Início</a>
+        <a href="cursos.html">▤ Cursos</a>
+        <a href="conta.html">♙ Conta</a>
+    </nav>
+
+    <script type="module">
+
+        import { supabase } from "./supabase.js";
+
+        const formulario = document.getElementById("formRecuperacao");
+        const botao = document.getElementById("botaoEnviar");
+        const mensagem = document.getElementById("mensagem");
+
+        formulario.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+
+            botao.disabled = true;
+            botao.textContent = "Enviando...";
+            mensagem.textContent = "";
+
+            try {
+
+                const { error } = await supabase.auth.resetPasswordForEmail(
+                    email,
+                    {
+                        redirectTo: window.location.origin + "/nova-senha.html"
+                    }
+                );
+
+                if (error) {
+                    throw error;
+                }
+
+                mensagem.textContent =
+                    "Se esse e-mail estiver cadastrado, você receberá um link para redefinir sua senha.";
+
+            } catch (erro) {
+
+                mensagem.textContent =
+                    "Não foi possível enviar o e-mail: " + erro.message;
+
+            } finally {
+
+                botao.disabled = false;
+                botao.textContent = "Enviar link de recuperação";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

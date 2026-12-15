@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Gráfico | Affordable Courses</title>
+    <style>
+        :root {
+            --bg: #160e27;
+            --panel: #24163b;
+            --panel2: #35204f;
+            --pink: #ff77bd;
+            --purple: #b28aff;
+            --text: #f8f3ff;
+            --muted: #c1b3d5;
+            --green: #60e0b1
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif
+        }
+
+        header {
+            padding: 30px 7%;
+            background: linear-gradient(120deg, #38205c, #8c347e);
+            border-bottom: 3px solid var(--pink)
+        }
+
+        header a {
+            color: #ffd2ed;
+            text-decoration: none;
+            font-weight: bold
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 43px);
+            margin: 22px 0 8px
+        }
+
+        header p {
+            color: #f1dff1;
+            max-width: 720px;
+            line-height: 1.7
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 25px auto
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #42246a, #a83c87);
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 22px
+        }
+
+        .hero h2 {
+            margin-top: 0
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px
+        }
+
+        .stat {
+            background: #160e2766;
+            padding: 15px;
+            border-radius: 12px
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 24px
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: #ead9f5
+        }
+
+        .progress {
+            height: 10px;
+            background: #49345d;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px
+        }
+
+        .progress div {
+            height: 100%;
+            width: 0;
+            background: var(--pink);
+            transition: .3s
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 20px;
+            align-items: start
+        }
+
+        .sidebar,
+        .lesson {
+            background: var(--panel);
+            border: 1px solid #49345e;
+            border-radius: 16px;
+            padding: 20px
+        }
+
+        .sidebar h3 {
+            margin-top: 0
+        }
+
+        .module {
+            margin: 15px 0
+        }
+
+        .module h4 {
+            color: var(--pink);
+            font-size: 13px;
+            margin: 10px 0
+        }
+
+        .lesson-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            color: var(--muted);
+            border: 0;
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        .lesson-link:hover,
+        .lesson-link.active {
+            background: var(--panel2);
+            color: white
+        }
+
+        .lesson-link:disabled {
+            opacity: .35;
+            cursor: not-allowed
+        }
+
+        .lesson h2 {
+            margin-top: 12px;
+            font-size: 26px
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ff77bd20;
+            color: var(--pink);
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold
+        }
+
+        .lesson-text {
+            line-height: 1.8;
+            color: #e4d9f1;
+            font-size: 15px
+        }
+
+        .lesson-text h3 {
+            color: var(--pink)
+        }
+
+        .lesson-text ul {
+            padding-left: 22px
+        }
+
+        .visual {
+            background: #160e27;
+            border: 1px solid #49345e;
+            padding: 18px;
+            border-radius: 13px;
+            margin: 20px 0;
+            text-align: center
+        }
+
+        .swatches {
+            display: flex;
+            justify-content: center;
+            gap: 9px;
+            margin: 12px
+        }
+
+        .swatch {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px
+        }
+
+        .timer-box {
+            background: #160e27;
+            border: 1px solid #49345e;
+            border-radius: 13px;
+            padding: 17px;
+            margin: 20px 0
+        }
+
+        .timer {
+            font-size: 30px;
+            color: var(--pink);
+            font-weight: bold
+        }
+
+        .timer-note {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .quiz {
+            background: #35204f;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 20px
+        }
+
+        .quiz h3 {
+            margin-top: 0;
+            color: #ffc4e3
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            margin: 8px 0;
+            background: #160e27;
+            color: white;
+            border: 1px solid #59436e;
+            border-radius: 9px;
+            cursor: pointer
+        }
+
+        .option:hover {
+            border-color: var(--pink)
+        }
+
+        .option.selected {
+            border: 2px solid var(--pink)
+        }
+
+        .feedback {
+            min-height: 24px;
+            font-size: 13px;
+            margin-top: 10px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px
+        }
+
+        button.primary,
+        button.secondary {
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer
+        }
+
+        .primary {
+            background: var(--pink);
+            color: #30142b
+        }
+
+        .secondary {
+            background: #49345e;
+            color: white
+        }
+
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .certificate {
+            display: none;
+            text-align: center;
+            background: #fff;
+            color: #30213d;
+            padding: 35px;
+            border: 10px double #a64e9b;
+            border-radius: 12px;
+            margin-top: 25px
+        }
+
+        .certificate h2 {
+            color: #873d8b;
+            font-size: 30px
+        }
+
+        .certificate input {
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 7px;
+            max-width: 300px;
+            width: 100%
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        @media(max-width:750px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .no-print,
+            header,
+            .hero,
+            .layout {
+                display: none !important
+            }
+
+            .certificate {
+                display: block !important;
+                border: 8px double #a64e9b !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="cursos.html">← VOLTAR AOS CURSOS</a>
+        <h1>Design Gráfico</h1>
+        <p>Descubra como transformar ideias em imagens, criar identidades visuais, trabalhar com cores, tipografia e
+            composição e desenvolver projetos de comunicação visual.</p>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="tag">AFFORDABLE COURSES • FORMAÇÃO INTRODUTÓRIA</span>
+            <h2>Ideias que ganham forma.</h2>
+            <p>Design gráfico é a arte e a prática de comunicar mensagens visualmente. Cada cor, forma, letra e espaço
+                pode contribuir para transmitir uma ideia.</p>
+            <div class="stats">
+                <div class="stat"><strong>6</strong><span>Módulos</span></div>
+                <div class="stat"><strong>24</strong><span>Aulas</span></div>
+                <div class="stat"><strong>5 min</strong><span>Por aula</span></div>
+            </div>
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+            <p id="progressText" class="small">0 de 24 aulas concluídas</p>
+        </section>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <h3>Conteúdo do curso</h3>
+                <div id="lessonList"></div>
+                <p class="small">As aulas são liberadas em sequência. Conclua cada etapa para avançar.</p>
+            </aside>
+            <section class="lesson">
+                <div id="lessonArea"></div>
+            </section>
+        </div>
+
+        <section class="certificate" id="certificate">
+            <h2>Certificado de Conclusão</h2>
+            <p>A Affordable Courses certifica que</p>
+            <input id="studentName" placeholder="Digite seu nome completo">
+            <h3 id="certName"></h3>
+            <p>concluiu o curso introdutório de</p>
+            <h2>Design Gráfico</h2>
+            <p>Com estudos sobre fundamentos visuais, cores, tipografia, composição, ferramentas e desenvolvimento de
+                projetos.</p>
+            <p id="certDate"></p>
+            <p id="certCode"></p>
+            <p>Affordable Courses</p>
+            <button class="primary no-print" onclick="printCertificate()">Imprimir / Salvar PDF</button>
+        </section>
+    </main>
+
+    <script>
+        const modules = [
+            {
+                name: "Fundamentos do Design",
+                lessons: [
+                    ["O que é design gráfico?", "Design gráfico é uma área da comunicação visual que organiza textos, imagens, cores e formas para transmitir mensagens. Ele aparece em cartazes, embalagens, marcas, revistas, aplicativos e redes sociais. Um bom projeto não é apenas bonito: ele precisa comunicar algo com clareza e atender a uma finalidade.", "Qual é o principal objetivo do design gráfico?", ["Decorar sem transmitir mensagem", "Comunicar ideias visualmente", "Usar o máximo de cores possível"], 1],
+                    ["Elementos visuais", "Os principais elementos visuais incluem ponto, linha, forma, textura, espaço, cor e volume. Cada um contribui de maneira diferente para a composição. Linhas podem direcionar o olhar, formas organizam informações e texturas criam sensações visuais.", "Qual elemento pode ajudar a direcionar o olhar?", ["Linha", "Senha", "Arquivo"], 0],
+                    ["Princípios do design", "Os princípios do design ajudam a organizar os elementos. Contraste destaca diferenças, alinhamento cria organização, repetição estabelece consistência e proximidade aproxima informações relacionadas. Esses princípios facilitam a leitura e tornam a composição mais compreensível.", "Qual princípio ajuda a manter elementos organizados visualmente?", ["Aleatoriedade", "Alinhamento", "Excesso de informação"], 1],
+                    ["Design e comunicação", "Antes de criar, o designer precisa compreender a mensagem, o público e o contexto. Um cartaz de evento infantil, por exemplo, pode utilizar uma linguagem visual diferente de um relatório empresarial. O estilo deve ajudar a mensagem a chegar ao público.", "O que deve ser considerado antes de criar uma peça?", ["Somente a preferência do designer", "Mensagem, público e objetivo", "Apenas a quantidade de imagens"], 1]
+                ]
+            },
+            {
+                name: "Teoria das Cores",
+                lessons: [
+                    ["O círculo cromático", "O círculo cromático organiza as cores e ajuda a compreender suas relações. Cores primárias são a base de misturas em modelos tradicionais de ensino. Cores secundárias surgem da combinação de duas primárias. O círculo facilita a criação de paletas equilibradas.", "O que o círculo cromático ajuda a compreender?", ["Relações entre cores", "Tamanho de arquivos", "Velocidade da internet"], 0],
+                    ["Cores quentes e frias", "Cores quentes, como vermelho, laranja e amarelo, podem transmitir energia e proximidade. Cores frias, como azul, verde e violeta, podem sugerir tranquilidade ou distância. Essas associações variam conforme o contexto cultural e visual.", "Qual grupo costuma ser classificado como cores quentes?", ["Azul, verde e violeta", "Vermelho, laranja e amarelo", "Preto, branco e cinza"], 1],
+                    ["Harmonia e contraste", "Harmonia acontece quando as cores funcionam bem juntas. Contraste cria diferenças perceptíveis, ajudando a destacar elementos. Uma combinação pode usar cores complementares, análogas ou monocromáticas. A escolha deve considerar legibilidade e intenção.", "O que o contraste pode proporcionar?", ["Destacar elementos importantes", "Eliminar a leitura", "Impedir a comunicação"], 0],
+                    ["Psicologia das cores", "As cores podem despertar associações e sensações, mas não existe uma interpretação universal. O vermelho pode representar energia em um contexto e alerta em outro. A cultura, o público, a experiência e o contexto influenciam a interpretação.", "As associações de cores são:", ["Sempre iguais para todas as pessoas", "Influenciadas pelo contexto e pela cultura", "Independentes da mensagem"], 1]
+                ]
+            },
+            {
+                name: "Tipografia e Composição",
+                lessons: [
+                    ["Conhecendo a tipografia", "Tipografia é o estudo e o uso das letras na comunicação visual. A escolha de uma fonte influencia personalidade, legibilidade e hierarquia. Uma fonte decorativa pode funcionar em um título, mas ser difícil de ler em textos longos.", "O que é tipografia?", ["Organização e uso visual das letras", "Edição de vídeos", "Criação de planilhas"], 0],
+                    ["Famílias tipográficas", "Fontes serifadas possuem pequenos traços nas extremidades das letras. Fontes sem serifa têm aparência mais limpa e direta. Fontes manuscritas imitam escrita manual e fontes display são mais expressivas. A escolha depende do uso e da leitura.", "Qual característica define uma fonte sem serifa?", ["Possui pequenos traços nas extremidades", "Não possui serifas nas extremidades", "É obrigatoriamente manuscrita"], 1],
+                    ["Hierarquia visual", "Hierarquia visual organiza a importância das informações. Títulos maiores, subtítulos destacados e textos complementares ajudam o público a entender por onde começar a leitura. Tamanho, peso, cor e posicionamento podem criar essa hierarquia.", "Para que serve a hierarquia visual?", ["Indicar a ordem de importância das informações", "Deixar tudo com o mesmo destaque", "Esconder informações principais"], 0],
+                    ["Composição e espaço", "Composição é a organização dos elementos dentro de uma área. O espaço em branco não é espaço desperdiçado: ele separa informações, melhora a leitura e permite que elementos importantes respirem. Equilíbrio e alinhamento ajudam a criar uma estrutura clara.", "Qual é uma função do espaço em branco?", ["Atrapalhar a leitura", "Separar elementos e melhorar a organização", "Obrigar o uso de mais imagens"], 1]
+                ]
+            },
+            {
+                name: "Identidade Visual e Branding",
+                lessons: [
+                    ["O que é identidade visual?", "Identidade visual é o conjunto de elementos gráficos que ajuda a reconhecer uma marca. Pode incluir logotipo, cores, tipografia, formas, ícones e padrões. A identidade precisa manter coerência nos diferentes materiais em que aparece.", "O que compõe uma identidade visual?", ["Somente o nome da empresa", "Conjunto de elementos gráficos da marca", "Apenas uma fotografia"], 1],
+                    ["Criando logotipos", "Um logotipo precisa representar a marca e funcionar em diferentes tamanhos e aplicações. Simplicidade, legibilidade e originalidade são importantes. É necessário pesquisar referências e evitar copiar marcas existentes. O símbolo deve fazer sentido para a proposta.", "Qual característica é importante em um logotipo?", ["Ser reconhecível e legível", "Ter muitos detalhes obrigatoriamente", "Copiar uma marca famosa"], 0],
+                    ["Manual de identidade visual", "Um manual de identidade visual registra regras de uso da marca. Pode apresentar versões do logotipo, cores oficiais, fontes, espaçamentos e exemplos de aplicações corretas e incorretas. Ele ajuda diferentes profissionais a manterem a consistência visual.", "Para que serve um manual de identidade?", ["Definir regras de aplicação da marca", "Substituir o produto da empresa", "Criar senhas para funcionários"], 0],
+                    ["Branding e percepção", "Branding envolve a construção e a gestão da percepção de uma marca. A identidade visual é uma parte dessa construção, mas a experiência do cliente, o atendimento, a comunicação e a qualidade também influenciam como a marca é percebida.", "Branding envolve:", ["Apenas desenhar um símbolo", "Construir e administrar a percepção da marca", "Somente escolher uma fonte"], 1]
+                ]
+            },
+            {
+                name: "Ferramentas e Produção",
+                lessons: [
+                    ["Conhecendo ferramentas de design", "Existem ferramentas para diferentes necessidades. Editores vetoriais trabalham com formas escaláveis; editores de imagem manipulam fotografias e pixels; ferramentas de layout organizam páginas e documentos. Conhecer o objetivo do projeto ajuda a escolher o programa adequado.", "Qual ferramenta é mais indicada para trabalhar com ilustrações vetoriais?", ["Editor de áudio", "Editor vetorial", "Calculadora"], 1],
+                    ["Imagem vetorial e bitmap", "Imagens vetoriais são construídas com formas e caminhos matemáticos, podendo ser ampliadas sem perder nitidez. Imagens bitmap são formadas por pixels e podem perder qualidade quando ampliadas demais. Fotografias normalmente são imagens bitmap.", "Qual vantagem uma imagem vetorial oferece?", ["Pode ser ampliada sem perder nitidez", "Sempre possui mais pixels", "Não pode ser editada"], 0],
+                    ["Resolução e formatos", "Resolução está relacionada à quantidade de detalhes de uma imagem. PNG pode preservar transparência, JPEG é comum em fotografias e SVG é um formato vetorial. PDF é muito utilizado para compartilhar documentos e materiais prontos para impressão.", "Qual formato é vetorial?", ["JPEG", "SVG", "MP3"], 1],
+                    ["Preparação para impressão e digital", "Um material impresso precisa considerar tamanho físico, resolução adequada, margens e modo de cor apropriado. Materiais para telas geralmente utilizam RGB, enquanto impressão profissional costuma utilizar CMYK. Conferir o arquivo antes de entregar evita problemas.", "Qual modelo de cor é normalmente utilizado em telas?", ["RGB", "CMYK", "Escala de cinza obrigatoriamente"], 0]
+                ]
+            },
+            {
+                name: "Projetos Práticos e Portfólio",
+                lessons: [
+                    ["Briefing e pesquisa", "Briefing é um documento ou conversa que reúne informações essenciais sobre o projeto: objetivo, público, mensagem, formato, prazo e referências. A pesquisa ajuda a compreender o problema e conhecer o contexto antes de começar a criação.", "Qual é a função do briefing?", ["Reunir informações e necessidades do projeto", "Escolher aleatoriamente uma cor", "Finalizar o projeto sem planejamento"], 0],
+                    ["Do esboço ao projeto final", "Esboços permitem testar ideias rapidamente antes de investir tempo no acabamento. Depois da seleção de uma direção visual, o designer desenvolve a composição, revisa detalhes e prepara a versão final. Testar alternativas pode melhorar a solução.", "Por que fazer esboços?", ["Para explorar ideias antes do acabamento", "Para evitar pensar no projeto", "Para substituir toda revisão"], 0],
+                    ["Feedback e revisão", "Feedback é uma avaliação que ajuda a melhorar um trabalho. Ele deve ser específico, respeitoso e relacionado aos objetivos do projeto. O designer analisa as sugestões e decide quais mudanças fazem sentido para a comunicação e para o público.", "Qual feedback é mais útil?", ["Está ruim, faça tudo de novo", "Aumente o contraste do título para melhorar a leitura", "Não gostei, sem explicar por quê"], 1],
+                    ["Portfólio e carreira", "Portfólio é uma seleção organizada de trabalhos que demonstra habilidades, estilo e capacidade de resolver problemas visuais. É importante apresentar projetos próprios ou autorizados, explicar o objetivo de cada trabalho e mostrar o processo de criação. Um portfólio pode ser atualizado conforme a experiência aumenta.", "O que um bom portfólio deve demonstrar?", ["Somente imagens aleatórias", "Trabalhos e capacidade de resolver problemas visuais", "Projetos copiados sem identificação"], 1]
+                ]
+            }
+        ];
+
+        const lessons = modules.flatMap((m, mi) => m.lessons.map((l, li) => ({
+            module: mi, title: l[0], text: l[1], question: l[2], options: l[3], answer: l[4]
+        })));
+
+        const KEY = "ac_design_grafico_v1";
+        let saved = { done: [], seconds: {} };
+        try { saved = JSON.parse(localStorage.getItem(KEY)) || saved } catch (e) { }
+        if (!Array.isArray(saved.done)) saved.done = [];
+        if (!saved.seconds) saved.seconds = {};
+
+        let current = 0, selected = null, correct = false, timer = null;
+
+        function save() { localStorage.setItem(KEY, JSON.stringify(saved)) }
+        function unlocked() { return Math.min(saved.done.length, 23) }
+        function formatTime(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0") }
+
+        function updateProgress() {
+            let n = saved.done.length;
+            document.getElementById("progressBar").style.width = (n / 24 * 100) + "%";
+            document.getElementById("progressText").textContent = n + " de 24 aulas concluídas";
+        }
+
+        function renderList() {
+            let html = "";
+            modules.forEach((m, mi) => {
+                html += `<div class="module"><h4>MÓDULO ${mi + 1} — ${m.name}</h4>`;
+                m.lessons.forEach((l, li) => {
+                    let idx = mi * 4 + li;
+                    let locked = idx > unlocked() && !saved.done.includes(idx);
+                    html += `<button class="lesson-link ${idx === current ? "active" : ""}" ${locked ? "disabled" : ""} onclick="openLesson(${idx})">${saved.done.includes(idx) ? "✓" : locked ? "🔒" : "○"} ${li + 1}. ${l[0]}</button>`;
+                });
+                html += "</div>";
+            });
+            document.getElementById("lessonList").innerHTML = html;
+        }
+
+        function openLesson(index) {
+            if (index > unlocked() && !saved.done.includes(index)) return;
+            clearInterval(timer);
+            current = index; selected = null; correct = false;
+            renderList(); renderLesson();
+        }
+
+        function renderLesson() {
+            let l = lessons[current], done = saved.done.includes(current);
+            let seconds = Math.min(300, saved.seconds[current] || 0);
+            document.getElementById("lessonArea").innerHTML = `
+<span class="tag">MÓDULO ${l.module + 1} • AULA ${(current % 4) + 1} DE 4</span>
+<h2>${l.title}</h2>
+<div class="lesson-text">
+<p>${l.text}</p>
+<div class="visual">
+<strong>LINGUAGEM VISUAL</strong>
+<div class="swatches">
+<div class="swatch" style="background:#ff77bd"></div>
+<div class="swatch" style="background:#b28aff"></div>
+<div class="swatch" style="background:#f7e9ff"></div>
+<div class="swatch" style="background:#57347d"></div>
+</div>
+<p>FORMA + COR + TIPOGRAFIA + COMPOSIÇÃO</p>
+</div>
+<h3>Na prática</h3>
+<p>Observe como os elementos visuais trabalham juntos em uma peça gráfica. Pense no público que receberá a mensagem, na informação que deve chamar atenção e na melhor maneira de organizar os elementos.</p>
+<ul>
+<li>Defina o objetivo da comunicação.</li>
+<li>Escolha elementos visuais coerentes com a mensagem.</li>
+<li>Organize as informações para facilitar a leitura.</li>
+</ul>
+</div>
+<div class="timer-box">
+<strong>Tempo obrigatório de estudo</strong>
+<div class="timer" id="timer">${formatTime(done ? 300 : seconds)}</div>
+<p class="timer-note" id="timerNote">${done ? "Aula concluída." : seconds >= 300 ? "Tempo concluído." : "O relógio conta somente enquanto esta página está aberta e visível."}</p>
+</div>
+<div class="quiz">
+<h3>Teste seus conhecimentos</h3>
+<p>${l.question}</p>
+${l.options.map((o, i) => `<button class="option" id="opt${i}" onclick="choose(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}
+<div class="feedback" id="feedback"></div>
+</div>
+<div class="actions">
+<button class="primary" id="finishBtn" onclick="finishLesson()" ${done ? "disabled" : ""}>${done ? "Aula concluída ✓" : "Concluir aula"}</button>
+<button class="secondary" id="nextBtn" onclick="nextLesson()" ${current === 23 || !done ? "disabled" : ""}>Próxima aula →</button>
+</div>
+<p class="small">Para concluir: aguarde os 5 minutos e acerte a questão. Não é possível pular aulas.</p>
+`;
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            if (saved.done.includes(current)) return;
+            timer = setInterval(() => {
+                if (document.hidden) return;
+                let s = Math.min(300, (saved.seconds[current] || 0) + 1);
+                saved.seconds[current] = s; save();
+                let el = document.getElementById("timer");
+                if (el) el.textContent = formatTime(s);
+                let note = document.getElementById("timerNote");
+                if (s >= 300 && note) note.textContent = "Tempo concluído. Responda corretamente ao teste para liberar a conclusão.";
+            }, 1000);
+        }
+
+        function choose(i) {
+            selected = i;
+            lessons[current].options.forEach((_, n) => {
+                document.getElementById("opt" + n).classList.toggle("selected", n === i);
+            });
+            correct = i === lessons[current].answer;
+            let feedback = document.getElementById("feedback");
+            feedback.textContent = correct ? "Resposta correta! Confira o tempo para concluir a aula." : "Ainda não. Revise o conteúdo e tente novamente.";
+            feedback.style.color = correct ? "#60e0b1" : "#ff77bd";
+        }
+
+        function finishLesson() {
+            if (saved.done.includes(current)) return;
+            if ((saved.seconds[current] || 0) < 300) {
+                alert("Você precisa completar os 5 minutos de estudo antes de concluir esta aula."); return;
+            }
+            if (!correct) {
+                alert("Responda corretamente à questão antes de concluir a aula."); return;
+            }
+            saved.done.push(current);
+            saved.done = [...new Set(saved.done)].sort((a, b) => a - b);
+            save(); updateProgress(); renderList();
+            document.getElementById("finishBtn").disabled = true;
+            document.getElementById("finishBtn").textContent = "Aula concluída ✓";
+            document.getElementById("nextBtn").disabled = current === 23;
+            document.getElementById("timerNote").textContent = "Aula concluída com sucesso!";
+            if (saved.done.length === 24) showCertificate();
+        }
+
+        function nextLesson() {
+            if (!saved.done.includes(current)) return;
+            if (current < 23) openLesson(current + 1);
+        }
+
+        function showCertificate() {
+            document.getElementById("certificate").style.display = "block";
+            document.getElementById("certDate").textContent = "Concluído em " + new Date().toLocaleDateString("pt-BR");
+            document.getElementById("certCode").textContent = "Código de conclusão: AC-DG-" + Date.now().toString().slice(-8);
+        }
+
+        function printCertificate() {
+            let name = document.getElementById("studentName").value.trim();
+            if (!name) { alert("Digite seu nome para gerar o certificado."); return; }
+            document.getElementById("certName").textContent = name;
+            window.print();
+        }
+
+        updateProgress();
+        renderList();
+        openLesson(unlocked());
+        if (saved.done.length === 24) showCertificate();
+    </script>
+</body>
+
+</html>

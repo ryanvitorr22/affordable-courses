@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Análise de Dados | Affordable Courses</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #172033;
+        }
+
+        header {
+            background: linear-gradient(120deg, #101c3d, #1766a8);
+            color: white;
+            padding: 28px 7%;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px
+        }
+
+        header p {
+            color: #d8e8ff
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px
+        }
+
+        .hero {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #15264a12;
+            margin-bottom: 22px;
+        }
+
+        .hero h2 {
+            color: #145b9b;
+            margin-bottom: 10px
+        }
+
+        .progress-bg {
+            height: 12px;
+            background: #e4eaf2;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 14px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #1685d5;
+            transition: .3s;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .sidebar,
+        .lesson {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 5px 20px #15264a12;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 15px;
+            color: #145b9b
+        }
+
+        .module {
+            margin-bottom: 18px
+        }
+
+        .module-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #243b5b;
+        }
+
+        .lesson-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px;
+            margin: 5px 0;
+            border: 0;
+            border-radius: 8px;
+            background: #f1f5fa;
+            color: #25344b;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .lesson-link:hover:not(:disabled) {
+            background: #dceeff
+        }
+
+        .lesson-link.active {
+            background: #d9edff;
+            color: #075b9d;
+            font-weight: bold
+        }
+
+        .lesson-link:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .lesson h2 {
+            color: #145b9b;
+            margin-bottom: 12px
+        }
+
+        .lesson h3 {
+            margin: 22px 0 10px;
+            color: #174f80
+        }
+
+        .lesson p {
+            line-height: 1.75;
+            margin: 12px 0;
+            color: #3c485b
+        }
+
+        .lesson ul {
+            padding-left: 22px;
+            line-height: 1.8;
+            color: #3c485b
+        }
+
+        .visual {
+            background: linear-gradient(135deg, #e4f3ff, #edf1ff);
+            border-radius: 13px;
+            padding: 22px;
+            text-align: center;
+            margin: 18px 0;
+        }
+
+        .visual .symbol {
+            font-size: 42px;
+            margin-bottom: 8px
+        }
+
+        .visual strong {
+            display: block;
+            color: #145b9b;
+            font-size: 18px
+        }
+
+        .visual span {
+            display: block;
+            color: #4b5e78;
+            margin-top: 7px
+        }
+
+        .info {
+            background: #eef7ff;
+            border-left: 4px solid #1685d5;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 17px 0;
+            line-height: 1.6;
+        }
+
+        .quiz {
+            background: #f6f8fc;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .quiz h3 {
+            margin-top: 0
+        }
+
+        .option {
+            display: block;
+            background: white;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            padding: 12px;
+            margin: 9px 0;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            border-color: #1685d5
+        }
+
+        .option input {
+            margin-right: 8px
+        }
+
+        button.action {
+            background: #126bb0;
+            color: white;
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button.action:disabled {
+            background: #aab7c5;
+            cursor: not-allowed
+        }
+
+        .feedback {
+            font-weight: bold;
+            margin-top: 12px;
+            line-height: 1.5
+        }
+
+        .timer {
+            display: inline-block;
+            background: #e7f3ff;
+            color: #075b9d;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+            border-top: 1px solid #e7ebf0;
+            padding-top: 18px;
+        }
+
+        .certificate {
+            display: none;
+            background: white;
+            border: 5px double #1766a8;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .certificate h2 {
+            font-size: 30px;
+            color: #145b9b
+        }
+
+        .certificate p {
+            margin: 15px 0;
+            line-height: 1.7
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            border: 1px solid #ccd6e2;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #718096;
+            font-size: 13px
+        }
+
+        @media(max-width:760px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            header {
+                padding: 24px 18px
+            }
+
+            .sidebar {
+                order: 2
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden
+            }
+
+            .certificate,
+            .certificate * {
+                visibility: visible
+            }
+
+            .certificate {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: 5px double #1766a8
+            }
+
+            .certificate button,
+            .certificate input {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📊 Affordable Courses</h1>
+        <p>Curso completo de Análise de Dados</p>
+    </header>
+
+    <div class="container">
+
+        <section class="hero">
+            <h2>Bem-vindo ao curso de Análise de Dados!</h2>
+            <p>Aprenda a coletar, organizar, interpretar e transformar dados em informações úteis para resolver
+                problemas e tomar decisões.</p>
+            <div class="progress-bg">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p id="progressText" style="margin-top:9px;font-size:14px">0 de 24 aulas concluídas</p>
+        </section>
+
+        <div class="layout">
+
+            <aside class="sidebar">
+                <h3>📚 Conteúdo do curso</h3>
+                <div id="lessonMenu"></div>
+            </aside>
+
+            <main class="lesson" id="lessonArea">
+                <div id="lessonContent"></div>
+            </main>
+
+        </div>
+
+        <section class="certificate" id="certificate">
+            <h2>🏆 CERTIFICADO DE CONCLUSÃO</h2>
+            <p>A Affordable Courses certifica que</p>
+            <input class="name-input" id="studentName" placeholder="Digite seu nome completo">
+            <p>concluiu com êxito o curso de</p>
+            <h2>Análise de Dados</h2>
+            <p>Com estudos sobre coleta, organização, estatística, visualização, interpretação e análise de dados.</p>
+            <p id="certificateDate"></p>
+            <p><strong>Affordable Courses</strong></p>
+            <p id="certificateCode"></p>
+            <button class="action" onclick="window.print()">📄 Salvar certificado em PDF</button>
+        </section>
+
+    </div>
+
+    <footer>Affordable Courses © 2026 — Conhecimento que transforma.</footer>
+
+    <script>
+        const STORAGE_KEY = "ac_analise_dados_progress_v3";
+
+        const modules = [
+            {
+                title: "MÓDULO 1 — Introdução à Análise de Dados",
+                lessons: [
+                    {
+                        title: "O que é análise de dados?",
+                        text: `
+<p>A análise de dados é o processo de examinar informações para encontrar padrões, compreender situações e apoiar decisões.</p>
+<p>Imagine uma loja que vende produtos. Todos os dias ela registra quantos itens vendeu, quais foram os mais procurados e em quais dias houve maior movimento. Ao analisar esses registros, o proprietário consegue entender melhor o negócio.</p>
+<h3>Por que isso é importante?</h3>
+<ul>
+<li>Ajuda a compreender problemas.</li>
+<li>Revela tendências e padrões.</li>
+<li>Ajuda a planejar ações.</li>
+<li>Reduz decisões baseadas apenas em suposições.</li>
+</ul>
+<div class="info"><strong>Exemplo:</strong> uma escola analisa as notas dos estudantes para identificar quais matérias precisam de mais atenção.</div>
+`,
+                        question: "Qual é o principal objetivo da análise de dados?",
+                        options: ["Apagar informações antigas", "Transformar informações em conhecimento útil", "Criar números aleatórios", "Impedir decisões"],
+                        answer: 1,
+                        explanation: "A análise de dados transforma informações em conhecimento que ajuda a compreender situações e tomar decisões."
+                    },
+                    {
+                        title: "O que são dados e informações?",
+                        text: `
+<p>Dados são registros brutos que, isoladamente, podem não explicar muita coisa. Informações são dados organizados e interpretados dentro de um contexto.</p>
+<h3>Exemplo prático</h3>
+<p>Imagine os seguintes registros de vendas: 10, 15, 20 e 25. Esses números são dados.</p>
+<p>Quando descobrimos que eles representam a quantidade de produtos vendidos em quatro dias, podemos interpretar o crescimento das vendas. Agora temos uma informação.</p>
+<div class="visual"><div class="symbol">🔢 ➜ 🧠</div><strong>Dados + contexto = informação</strong><span>Organizar e interpretar muda o significado dos registros.</span></div>
+<h3>Tipos de dados</h3>
+<ul>
+<li><strong>Numéricos:</strong> idade, preço, temperatura e quantidade.</li>
+<li><strong>Textuais:</strong> nomes, endereços e comentários.</li>
+<li><strong>Categóricos:</strong> cores, categorias e tipos de produtos.</li>
+</ul>
+`,
+                        question: "Qual alternativa representa uma informação, e não apenas um dado?",
+                        options: ["O número 35 isolado", "A palavra azul", "35 produtos vendidos na segunda-feira", "O número 100 sem contexto"],
+                        answer: 2,
+                        explanation: "O número acompanhado do contexto de vendas e do dia representa uma informação interpretável."
+                    },
+                    {
+                        title: "As etapas da análise de dados",
+                        text: `
+<p>Uma análise bem feita costuma seguir etapas organizadas. Isso evita conclusões precipitadas e ajuda a manter o trabalho confiável.</p>
+<h3>As principais etapas</h3>
+<ul>
+<li><strong>1. Definir o problema:</strong> entender o que precisa ser descoberto.</li>
+<li><strong>2. Coletar dados:</strong> reunir os registros necessários.</li>
+<li><strong>3. Limpar os dados:</strong> corrigir erros e inconsistências.</li>
+<li><strong>4. Organizar:</strong> estruturar as informações.</li>
+<li><strong>5. Analisar:</strong> procurar padrões e relações.</li>
+<li><strong>6. Comunicar:</strong> apresentar os resultados.</li>
+</ul>
+<div class="visual"><div class="symbol">🎯 → 📥 → 🧹 → 📊 → 💡</div><strong>Do problema à decisão</strong><span>Uma sequência organizada torna a análise mais confiável.</span></div>
+`,
+                        question: "Qual deve ser uma das primeiras etapas de uma análise?",
+                        options: ["Publicar o resultado", "Definir o problema", "Criar um gráfico sem dados", "Escolher uma conclusão"],
+                        answer: 1,
+                        explanation: "Antes de coletar dados, é importante saber qual pergunta ou problema a análise pretende responder."
+                    },
+                    {
+                        title: "Onde a análise de dados é utilizada?",
+                        text: `
+<p>A análise de dados está presente em diversas áreas. Empresas, escolas, hospitais, governos e pesquisadores utilizam informações para entender situações e planejar melhorias.</p>
+<h3>Exemplos de aplicação</h3>
+<ul>
+<li><strong>Comércio:</strong> descobrir quais produtos vendem mais.</li>
+<li><strong>Educação:</strong> acompanhar o desempenho dos estudantes.</li>
+<li><strong>Esportes:</strong> estudar resultados e desempenho de equipes.</li>
+<li><strong>Transporte:</strong> compreender horários de maior movimento.</li>
+<li><strong>Meio ambiente:</strong> acompanhar mudanças de temperatura e chuva.</li>
+</ul>
+<div class="info">A análise de dados não pertence somente à tecnologia. Ela pode ajudar praticamente qualquer área que produza informações.</div>
+`,
+                        question: "Qual situação é um exemplo de análise de dados?",
+                        options: ["Uma loja compara as vendas de cada mês", "Uma pessoa escolhe sem observar nada", "Uma empresa apaga todos os registros", "Um estudante ignora suas notas"],
+                        answer: 0,
+                        explanation: "Comparar vendas ao longo dos meses é uma forma de identificar padrões e mudanças."
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 2 — Coleta e Organização",
+                lessons: [
+                    {
+                        title: "Como coletar dados",
+                        text: `
+<p>Coletar dados significa reunir registros que serão utilizados em uma análise. A coleta deve ter um objetivo claro e utilizar fontes adequadas.</p>
+<h3>Formas de coleta</h3>
+<ul>
+<li>Questionários e pesquisas.</li>
+<li>Entrevistas.</li>
+<li>Observações.</li>
+<li>Registros de sistemas.</li>
+<li>Planilhas e documentos.</li>
+</ul>
+<p>Uma pesquisa sobre hábitos de leitura, por exemplo, pode perguntar quantos livros os participantes leem por ano.</p>
+<div class="info"><strong>Atenção:</strong> uma boa coleta respeita a privacidade das pessoas e evita reunir informações pessoais desnecessárias.</div>
+`,
+                        question: "Qual é um método de coleta de dados?",
+                        options: ["Questionário", "Advinhação", "Ignorar registros", "Apagar planilhas"],
+                        answer: 0,
+                        explanation: "Questionários são utilizados para reunir respostas de várias pessoas de maneira organizada."
+                    },
+                    {
+                        title: "Qualidade dos dados",
+                        text: `
+<p>Dados de qualidade são essenciais para produzir análises confiáveis. Informações incorretas podem levar a interpretações erradas.</p>
+<h3>Características importantes</h3>
+<ul>
+<li><strong>Precisão:</strong> os registros devem representar corretamente a realidade.</li>
+<li><strong>Completude:</strong> informações importantes não devem estar faltando.</li>
+<li><strong>Consistência:</strong> os dados devem seguir padrões compatíveis.</li>
+<li><strong>Atualidade:</strong> precisam estar adequados ao período analisado.</li>
+</ul>
+<p>Imagine uma planilha em que a idade de uma pessoa aparece como 250 anos. Esse valor precisa ser verificado.</p>
+`,
+                        question: "O que significa consistência dos dados?",
+                        options: ["Ter muitos números", "Seguir padrões compatíveis e sem contradições", "Apagar valores diferentes", "Usar apenas textos"],
+                        answer: 1,
+                        explanation: "Consistência significa que os registros seguem padrões coerentes e não apresentam contradições."
+                    },
+                    {
+                        title: "Organizando informações em tabelas",
+                        text: `
+<p>Tabelas organizam dados em linhas e colunas. Elas facilitam a leitura, a comparação e a localização de informações.</p>
+<h3>Exemplo de tabela</h3>
+<table style="width:100%;border-collapse:collapse;margin:15px 0">
+<tr style="background:#dceeff"><th style="padding:10px">Produto</th><th>Quantidade</th></tr>
+<tr><td style="padding:10px;border-bottom:1px solid #ddd">Cadernos</td><td>20</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid #ddd">Canetas</td><td>35</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid #ddd">Mochilas</td><td>12</td></tr>
+</table>
+<p>Nesse exemplo, cada linha representa um produto e cada coluna apresenta uma característica.</p>
+<h3>Boas práticas</h3>
+<ul>
+<li>Use títulos claros.</li>
+<li>Mantenha os mesmos padrões.</li>
+<li>Evite misturar informações diferentes na mesma coluna.</li>
+<li>Identifique corretamente unidades e categorias.</li>
+</ul>
+`,
+                        question: "Em uma tabela, para que servem as colunas?",
+                        options: ["Separar características das informações", "Decorar a página", "Substituir todos os dados", "Esconder resultados"],
+                        answer: 0,
+                        explanation: "As colunas organizam diferentes características, como produto, quantidade e preço."
+                    },
+                    {
+                        title: "Planilhas e seus componentes",
+                        text: `
+<p>Planilhas são ferramentas muito utilizadas para organizar e analisar dados. Elas são formadas por células distribuídas em linhas e colunas.</p>
+<h3>Elementos principais</h3>
+<ul>
+<li><strong>Célula:</strong> espaço onde um dado é inserido.</li>
+<li><strong>Linha:</strong> sequência horizontal de células.</li>
+<li><strong>Coluna:</strong> sequência vertical de células.</li>
+<li><strong>Fórmula:</strong> expressão utilizada para realizar cálculos.</li>
+</ul>
+<div class="visual"><div class="symbol">📑</div><strong>A1, B1, C1...</strong><span>As células recebem referências formadas por letras e números.</span></div>
+<p>Programas como Excel e Google Planilhas permitem criar tabelas, fórmulas e gráficos.</p>
+`,
+                        question: "O que é uma célula em uma planilha?",
+                        options: ["Uma página inteira", "O encontro entre uma linha e uma coluna", "Um gráfico completo", "Um arquivo de imagem"],
+                        answer: 1,
+                        explanation: "A célula é o espaço individual onde os dados são inseridos."
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 3 — Estatística Básica",
+                lessons: [
+                    {
+                        title: "Média aritmética",
+                        text: `
+<p>A média aritmética é uma medida que representa um valor central de um conjunto de números. Para calculá-la, somamos os valores e dividimos pela quantidade de elementos.</p>
+<h3>Exemplo</h3>
+<p>Notas: 6, 8 e 10.</p>
+<p>Soma: 6 + 8 + 10 = 24.</p>
+<p>Quantidade: 3.</p>
+<div class="visual"><div class="symbol">24 ÷ 3 = 8</div><strong>Média = 8</strong><span>A média representa o resultado da soma dividida pela quantidade.</span></div>
+<p>A média é útil para resumir conjuntos de números, mas pode ser influenciada por valores muito altos ou muito baixos.</p>
+`,
+                        question: "Qual é a média dos números 4, 6 e 8?",
+                        options: ["4", "5", "6", "8"],
+                        answer: 2,
+                        explanation: "Somamos 4 + 6 + 8 = 18 e dividimos por 3. O resultado é 6."
+                    },
+                    {
+                        title: "Mediana e moda",
+                        text: `
+<p>Além da média, existem outras medidas que ajudam a resumir um conjunto de dados.</p>
+<h3>Mediana</h3>
+<p>É o valor central quando os números estão organizados em ordem. Exemplo: 2, 5, 7, 9 e 12. A mediana é 7.</p>
+<h3>Moda</h3>
+<p>É o valor que aparece com maior frequência. Exemplo: 3, 4, 4, 6 e 8. A moda é 4.</p>
+<div class="info">A média considera todos os valores; a mediana destaca a posição central; a moda identifica a maior frequência.</div>
+`,
+                        question: "No conjunto 2, 3, 3, 5 e 8, qual é a moda?",
+                        options: ["2", "3", "5", "8"],
+                        answer: 1,
+                        explanation: "O número 3 aparece duas vezes, mais do que qualquer outro valor."
+                    },
+                    {
+                        title: "Porcentagem e proporção",
+                        text: `
+<p>Porcentagem representa uma parte de um total dividido em 100 partes. É muito usada para comparar resultados.</p>
+<h3>Exemplo</h3>
+<p>Imagine uma pesquisa com 100 pessoas, em que 40 escolheram determinada opção.</p>
+<div class="visual"><div class="symbol">40%</div><strong>40 de cada 100</strong><span>Uma porcentagem expressa uma proporção em relação ao total.</span></div>
+<p>Se uma turma tem 50 estudantes e 25 gostam de leitura, metade da turma representa 50%.</p>
+<h3>Onde aparece?</h3>
+<ul>
+<li>Pesquisas de opinião.</li>
+<li>Descontos e preços.</li>
+<li>Resultados escolares.</li>
+<li>Indicadores de empresas.</li>
+</ul>
+`,
+                        question: "Em uma turma de 100 alunos, 25 representam quantos por cento?",
+                        options: ["10%", "15%", "25%", "50%"],
+                        answer: 2,
+                        explanation: "25 de 100 corresponde a 25%."
+                    },
+                    {
+                        title: "Distribuição e frequência",
+                        text: `
+<p>Frequência é a quantidade de vezes que determinado valor ou categoria aparece em um conjunto de dados.</p>
+<h3>Exemplo</h3>
+<p>Em uma pesquisa sobre frutas favoritas, 8 pessoas escolheram maçã, 5 escolheram banana e 7 escolheram uva.</p>
+<p>A frequência da maçã é 8, da banana é 5 e da uva é 7.</p>
+<p>Uma tabela de frequência facilita perceber quais respostas aparecem mais.</p>
+<div class="visual"><div class="symbol">🍎 8 | 🍌 5 | 🍇 7</div><strong>Frequência de respostas</strong><span>Contar ocorrências ajuda a resumir pesquisas.</span></div>
+`,
+                        question: "Se uma resposta aparece 12 vezes, qual é sua frequência?",
+                        options: ["6", "10", "12", "24"],
+                        answer: 2,
+                        explanation: "A frequência é justamente a quantidade de vezes que a resposta aparece: 12."
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 4 — Gráficos e Visualização",
+                lessons: [
+                    {
+                        title: "Gráfico de barras",
+                        text: `
+<p>O gráfico de barras utiliza barras retangulares para comparar quantidades entre categorias.</p>
+<h3>Exemplo</h3>
+<p>Uma loja vendeu 10 camisetas, 15 calças e 5 bonés. Um gráfico de barras permite comparar rapidamente essas quantidades.</p>
+<div class="visual"><div style="text-align:left;max-width:300px;margin:auto">
+<p>Camisetas ▰▰▰▰</p>
+<p>Calças ▰▰▰▰▰▰</p>
+<p>Bonés ▰▰</p>
+</div><strong>Comparação entre categorias</strong><span>Barras maiores representam valores maiores.</span></div>
+<p>Esse tipo de gráfico é indicado quando queremos comparar grupos diferentes.</p>
+`,
+                        question: "Para que o gráfico de barras é especialmente útil?",
+                        options: ["Comparar categorias", "Mostrar apenas fotografias", "Escrever textos longos", "Substituir a coleta de dados"],
+                        answer: 0,
+                        explanation: "O gráfico de barras facilita a comparação de quantidades entre categorias."
+                    },
+                    {
+                        title: "Gráfico de linhas",
+                        text: `
+<p>O gráfico de linhas é muito utilizado para mostrar mudanças ao longo do tempo.</p>
+<p>Imagine que uma empresa registra suas vendas durante seis meses. Ao conectar os valores, é possível observar crescimento, queda e estabilidade.</p>
+<div class="visual"><div class="symbol">📈</div><strong>Variação ao longo do tempo</strong><span>Linhas ajudam a identificar tendências e mudanças.</span></div>
+<h3>Quando utilizar?</h3>
+<ul>
+<li>Evolução de vendas.</li>
+<li>Temperaturas durante uma semana.</li>
+<li>Crescimento de usuários.</li>
+<li>Desempenho ao longo dos meses.</li>
+</ul>
+`,
+                        question: "Qual gráfico é indicado para acompanhar mudanças ao longo dos meses?",
+                        options: ["Gráfico de linhas", "Gráfico de setores apenas", "Fotografia", "Tabela sem datas"],
+                        answer: 0,
+                        explanation: "O gráfico de linhas é adequado para visualizar tendências e variações ao longo do tempo."
+                    },
+                    {
+                        title: "Gráfico de setores",
+                        text: `
+<p>O gráfico de setores, também conhecido como gráfico de pizza, representa partes de um total.</p>
+<p>Ele é dividido em fatias, e cada fatia representa uma proporção do conjunto.</p>
+<div class="visual"><div class="symbol">🥧</div><strong>Partes de um todo</strong><span>As fatias representam proporções do total, que corresponde a 100%.</span></div>
+<h3>Exemplo</h3>
+<p>Em uma pesquisa com 40 estudantes, 20 preferem futebol, 12 preferem vôlei e 8 preferem basquete. O gráfico pode mostrar a participação de cada preferência no total.</p>
+<p>É importante que as categorias representem o conjunto completo e que os valores sejam proporcionais.</p>
+`,
+                        question: "O gráfico de setores é mais indicado para mostrar:",
+                        options: ["Partes de um total", "Uma sequência de códigos", "Apenas datas", "Textos sem números"],
+                        answer: 0,
+                        explanation: "O gráfico de setores mostra como um total está dividido entre diferentes categorias."
+                    },
+                    {
+                        title: "Como escolher o gráfico correto",
+                        text: `
+<p>Nem todo gráfico serve para qualquer situação. A escolha depende da pergunta que queremos responder e do tipo de dado disponível.</p>
+<ul>
+<li><strong>Barras:</strong> comparar categorias.</li>
+<li><strong>Linhas:</strong> acompanhar mudanças no tempo.</li>
+<li><strong>Setores:</strong> representar partes de um total.</li>
+<li><strong>Dispersão:</strong> observar a relação entre duas variáveis numéricas.</li>
+</ul>
+<div class="info">Um gráfico bonito não é necessariamente um gráfico correto. Ele precisa representar os dados com clareza e sem distorções.</div>
+`,
+                        question: "Qual gráfico é mais indicado para comparar as vendas de diferentes produtos?",
+                        options: ["Gráfico de barras", "Gráfico de linhas obrigatoriamente", "Nenhum gráfico", "Uma imagem decorativa"],
+                        answer: 0,
+                        explanation: "O gráfico de barras permite comparar diretamente os valores de diferentes produtos."
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 5 — Ferramentas e Técnicas",
+                lessons: [
+                    {
+                        title: "Introdução ao Excel e Google Planilhas",
+                        text: `
+<p>Excel e Google Planilhas são ferramentas que permitem registrar, organizar, calcular e visualizar dados.</p>
+<h3>O que podemos fazer?</h3>
+<ul>
+<li>Criar tabelas.</li>
+<li>Aplicar fórmulas.</li>
+<li>Ordenar informações.</li>
+<li>Filtrar registros.</li>
+<li>Criar gráficos.</li>
+</ul>
+<p>O Excel é um programa muito utilizado em empresas. O Google Planilhas funciona pela internet e facilita a colaboração entre pessoas.</p>
+<div class="visual"><div class="symbol">📊</div><strong>Planilhas de dados</strong><span>Organização, cálculos e visualização em um só ambiente.</span></div>
+`,
+                        question: "Qual é uma função comum de programas de planilha?",
+                        options: ["Organizar e calcular dados", "Substituir todos os computadores", "Criar somente vídeos", "Impedir a análise"],
+                        answer: 0,
+                        explanation: "Planilhas permitem organizar informações, aplicar fórmulas e criar gráficos."
+                    },
+                    {
+                        title: "Fórmulas e funções",
+                        text: `
+<p>Fórmulas permitem realizar cálculos automaticamente. Em uma planilha, muitas fórmulas começam com o sinal de igual.</p>
+<h3>Exemplos</h3>
+<ul>
+<li><strong>=A1+B1</strong> soma os valores das células A1 e B1.</li>
+<li><strong>=SOMA(A1:A5)</strong> soma os valores de um intervalo.</li>
+<li><strong>=MÉDIA(A1:A5)</strong> calcula a média do intervalo.</li>
+</ul>
+<p>As funções economizam tempo e reduzem a necessidade de cálculos manuais repetidos.</p>
+<div class="info">Sempre confira se o intervalo selecionado corresponde aos dados que você deseja calcular.</div>
+`,
+                        question: "Qual função é utilizada para calcular uma média em uma planilha?",
+                        options: ["SOMA", "MÉDIA", "TEXTO", "COR"],
+                        answer: 1,
+                        explanation: "A função MÉDIA calcula a média aritmética dos valores selecionados."
+                    },
+                    {
+                        title: "Filtros e classificação",
+                        text: `
+<p>Filtros e classificações ajudam a encontrar informações em tabelas grandes.</p>
+<h3>Filtrar</h3>
+<p>Um filtro mostra apenas os registros que atendem a uma condição. Por exemplo, exibir somente vendas realizadas em janeiro.</p>
+<h3>Classificar</h3>
+<p>A classificação organiza os registros em uma ordem, como nomes de A a Z ou preços do menor para o maior.</p>
+<div class="visual"><div class="symbol">🔎 ↕️</div><strong>Encontrar e organizar</strong><span>Filtros selecionam registros; classificação muda sua ordem.</span></div>
+`,
+                        question: "O que acontece quando aplicamos um filtro em uma tabela?",
+                        options: ["A tabela vira uma imagem", "São exibidos registros que atendem a uma condição", "Todos os dados são apagados", "Os valores ficam aleatórios"],
+                        answer: 1,
+                        explanation: "O filtro permite visualizar apenas os registros que correspondem ao critério escolhido."
+                    },
+                    {
+                        title: "Introdução ao SQL",
+                        text: `
+<p>SQL é uma linguagem utilizada para consultar e manipular dados em bancos de dados relacionais.</p>
+<h3>Exemplo de consulta</h3>
+<div style="background:#172033;color:#c9edff;padding:16px;border-radius:10px;overflow-x:auto">
+<code>SELECT nome, idade<br>FROM alunos<br>WHERE idade &gt; 15;</code>
+</div>
+<p>Essa consulta solicita os nomes e as idades dos registros da tabela alunos em que a idade é maior que 15.</p>
+<h3>Comandos conhecidos</h3>
+<ul>
+<li><strong>SELECT:</strong> seleciona dados.</li>
+<li><strong>FROM:</strong> indica a tabela.</li>
+<li><strong>WHERE:</strong> estabelece uma condição.</li>
+<li><strong>ORDER BY:</strong> organiza resultados.</li>
+</ul>
+`,
+                        question: "Qual comando SQL é utilizado para consultar dados?",
+                        options: ["SELECT", "PAINT", "PRINTSCREEN", "DELETE ALL"],
+                        answer: 0,
+                        explanation: "SELECT é o comando utilizado para selecionar e consultar informações."
+                    }
+                ]
+            },
+            {
+                title: "MÓDULO 6 — Interpretação e Projetos",
+                lessons: [
+                    {
+                        title: "Identificando padrões e tendências",
+                        text: `
+<p>Um padrão é uma característica que se repete nos dados. Uma tendência é uma direção observada em determinado período.</p>
+<h3>Exemplo</h3>
+<p>Uma loja percebe que vende mais guarda-chuvas em meses chuvosos. Essa repetição pode indicar uma relação entre o clima e a procura pelo produto.</p>
+<p>Outro exemplo: se o número de visitantes de um site aumenta durante vários meses, existe uma tendência de crescimento nesse período.</p>
+<div class="info">Um padrão observado não prova automaticamente que uma coisa causa a outra. É preciso investigar o contexto e outras possíveis explicações.</div>
+`,
+                        question: "O que é uma tendência em uma análise?",
+                        options: ["Uma direção ou mudança observada nos dados", "Um dado sempre errado", "Uma informação apagada", "Uma conclusão sem observação"],
+                        answer: 0,
+                        explanation: "Tendência é uma direção de mudança identificada ao observar os dados."
+                    },
+                    {
+                        title: "Correlação e causalidade",
+                        text: `
+<p>Correlação significa que duas variáveis apresentam algum tipo de relação estatística. Causalidade significa que uma mudança em uma variável provoca uma mudança em outra.</p>
+<h3>Um cuidado importante</h3>
+<p>Duas coisas podem acontecer ao mesmo tempo sem que uma seja a causa da outra.</p>
+<p>Por exemplo, o aumento da venda de sorvetes e o aumento da procura por piscinas podem ocorrer durante o verão. O clima pode influenciar os dois acontecimentos.</p>
+<div class="visual"><div class="symbol">🔗 ≠ 🎯</div><strong>Correlação não prova causalidade</strong><span>Uma relação observada exige investigação antes de uma conclusão.</span></div>
+`,
+                        question: "O que significa correlação?",
+                        options: ["Que duas variáveis apresentam uma relação", "Que uma variável sempre causa a outra", "Que os dados não existem", "Que todos os resultados são iguais"],
+                        answer: 0,
+                        explanation: "Correlação indica uma relação entre variáveis, mas não comprova que uma causa a outra."
+                    },
+                    {
+                        title: "Ética, privacidade e responsabilidade",
+                        text: `
+<p>Trabalhar com dados exige responsabilidade. Informações podem revelar detalhes sobre pessoas, empresas e comunidades.</p>
+<h3>Princípios importantes</h3>
+<ul>
+<li>Respeitar a privacidade.</li>
+<li>Evitar coletar dados desnecessários.</li>
+<li>Proteger informações pessoais.</li>
+<li>Não manipular resultados.</li>
+<li>Apresentar limitações da análise.</li>
+<li>Evitar conclusões discriminatórias.</li>
+</ul>
+<div class="info">Uma análise responsável não esconde resultados inconvenientes nem apresenta informações de maneira enganosa.</div>
+`,
+                        question: "Qual atitude demonstra responsabilidade no uso de dados?",
+                        options: ["Divulgar dados pessoais sem autorização", "Alterar resultados para convencer pessoas", "Proteger informações pessoais e apresentar resultados honestamente", "Esconder erros da análise"],
+                        answer: 2,
+                        explanation: "Proteger a privacidade e comunicar resultados honestamente são atitudes essenciais."
+                    },
+                    {
+                        title: "Projeto final: analisando dados na prática",
+                        text: `
+<p>Chegamos ao projeto final! Agora vamos reunir os conhecimentos estudados para planejar uma pequena análise.</p>
+<h3>Desafio: pesquisa sobre hábitos de estudo</h3>
+<p>Imagine que você deseja descobrir quantas horas por dia estudantes dedicam aos estudos.</p>
+<ul>
+<li><strong>1. Pergunta:</strong> quantas horas os estudantes estudam por dia?</li>
+<li><strong>2. Coleta:</strong> aplicar um questionário voluntário.</li>
+<li><strong>3. Organização:</strong> registrar as respostas em uma planilha.</li>
+<li><strong>4. Limpeza:</strong> verificar respostas incompletas ou inconsistentes.</li>
+<li><strong>5. Análise:</strong> calcular média, mediana e frequência.</li>
+<li><strong>6. Visualização:</strong> criar um gráfico adequado.</li>
+<li><strong>7. Conclusão:</strong> apresentar o que os dados permitem afirmar.</li>
+</ul>
+<div class="visual"><div class="symbol">🎓 📊 💡</div><strong>Você chegou ao projeto final!</strong><span>Uma boa análise começa com uma pergunta e termina com uma conclusão fundamentada.</span></div>
+<p>O mais importante é não inventar resultados. Uma conclusão precisa estar apoiada nos dados realmente coletados.</p>
+`,
+                        question: "Qual é a atitude correta ao finalizar uma análise?",
+                        options: ["Inventar resultados para parecer melhor", "Apresentar conclusões apoiadas nos dados", "Ignorar informações que contradizem a ideia", "Esconder as limitações da pesquisa"],
+                        answer: 1,
+                        explanation: "Uma análise confiável apresenta conclusões fundamentadas nos dados e reconhece suas limitações."
+                    }
+                ]
+            }
+        ];
+
+        let state = {
+            completed: [],
+            started: {}
+        };
+
+        function loadState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                if (saved && Array.isArray(saved.completed) && saved.started) {
+                    state = saved;
+                }
+            } catch (error) {
+                state = { completed: [], started: {} };
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        function flatLessons() {
+            return modules.flatMap((module, moduleIndex) =>
+                module.lessons.map((lesson, lessonIndex) => ({
+                    ...lesson,
+                    moduleIndex,
+                    lessonIndex
+                }))
+            );
+        }
+
+        const lessons = flatLessons();
+
+        let current = 0;
+        let selectedAnswer = null;
+        let answerCorrect = false;
+        let timerInterval = null;
+
+        function isCompleted(index) {
+            return state.completed.includes(index);
+        }
+
+        function firstIncomplete() {
+            const found = lessons.findIndex((lesson, index) => !isCompleted(index));
+            return found === -1 ? 23 : found;
+        }
+
+        function isUnlocked(index) {
+            if (index === 0) return true;
+            return isCompleted(index - 1);
+        }
+
+        function updateProgress() {
+            const count = state.completed.length;
+            const percent = (count / 24) * 100;
+            document.getElementById("progressBar").style.width = percent + "%";
+            document.getElementById("progressText").textContent =
+                count + " de 24 aulas concluídas (" + Math.round(percent) + "%)";
+        }
+
+        function buildMenu() {
+            const menu = document.getElementById("lessonMenu");
+            menu.innerHTML = "";
+
+            modules.forEach((module, moduleIndex) => {
+                const section = document.createElement("div");
+                section.className = "module";
+
+                const title = document.createElement("div");
+                title.className = "module-title";
+                title.textContent = module.title;
+                section.appendChild(title);
+
+                module.lessons.forEach((lesson, lessonIndex) => {
+                    const index = moduleIndex * 4 + lessonIndex;
+                    const button = document.createElement("button");
+                    button.className = "lesson-link";
+                    button.textContent =
+                        (isCompleted(index) ? "✓ " : "") +
+                        (lessonIndex + 1) + ". " + lesson.title;
+
+                    button.disabled = !isUnlocked(index);
+
+                    if (index === current) button.classList.add("active");
+
+                    button.addEventListener("click", () => {
+                        if (!isUnlocked(index)) return;
+                        openLesson(index);
+                    });
+
+                    section.appendChild(button);
+                });
+
+                menu.appendChild(section);
+            });
+        }
+
+        function openLesson(index) {
+            if (!isUnlocked(index)) return;
+
+            current = index;
+            selectedAnswer = null;
+            answerCorrect = false;
+
+            if (!state.started[current]) {
+                state.started[current] = Date.now();
+                saveState();
+            }
+
+            buildMenu();
+            renderLesson();
+            startTimer();
+        }
+
+        function getRemaining() {
+            if (isCompleted(current)) return 0;
+
+            const started = state.started[current] || Date.now();
+            const elapsed = Math.floor((Date.now() - started) / 1000);
+            return Math.max(0, 300 - elapsed);
+        }
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            return String(minutes).padStart(2, "0") + ":" +
+                String(remainingSeconds).padStart(2, "0");
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            updateTimer();
+
+            timerInterval = setInterval(() => {
+                updateTimer();
+            }, 1000);
+        }
+
+        function updateTimer() {
+            const timerElement = document.getElementById("timerDisplay");
+            const finishButton = document.getElementById("finishButton");
+
+            if (!timerElement) return;
+
+            const remaining = getRemaining();
+
+            if (remaining <= 0) {
+                timerElement.textContent = "⏱️ Tempo concluído!";
+            } else {
+                timerElement.textContent =
+                    "⏱️ Tempo restante: " + formatTime(remaining);
+            }
+
+            if (finishButton) {
+                finishButton.disabled = !(remaining <= 0 && answerCorrect);
+            }
+        }
+
+        function renderLesson() {
+            const lesson = lessons[current];
+            const area = document.getElementById("lessonContent");
+
+            area.innerHTML = `
+        <p style="font-size:13px;color:#718096;margin-bottom:8px">
+            Módulo ${lesson.moduleIndex + 1} de 6 · Aula ${lesson.lessonIndex + 1} de 4
+        </p>
+
+        <h2>${lesson.title}</h2>
+
+        ${lesson.text}
+
+        <div class="timer" id="timerDisplay">Calculando tempo...</div>
+
+        <section class="quiz">
+            <h3>🧠 Teste seus conhecimentos</h3>
+            <p><strong>${lesson.question}</strong></p>
+
+            <div id="optionsArea">
+                ${lesson.options.map((option, index) => `
+                    <label class="option">
+                        <input type="radio" name="answer" value="${index}">
+                        ${option}
+                    </label>
+                `).join("")}
+            </div>
+
+            <button class="action" id="checkButton" onclick="checkAnswer()">
+                Verificar resposta
+            </button>
+
+            <div class="feedback" id="feedback"></div>
+        </section>
+
+        <div class="navigation">
+            <button class="action" onclick="previousLesson()" ${current === 0 ? "disabled" : ""}>
+                ← Aula anterior
+            </button>
+
+            <button class="action" id="finishButton" onclick="finishLesson()" disabled>
+                Concluir aula e liberar próxima →
+            </button>
+        </div>
+
+        <p style="font-size:12px;color:#718096;margin-top:15px">
+            Para avançar, é necessário concluir os 5 minutos e acertar a atividade.
+        </p>
+    `;
+
+            updateTimer();
+        }
+
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            const feedback = document.getElementById("feedback");
+
+            if (!selected) {
+                feedback.style.color = "#b45309";
+                feedback.textContent = "Escolha uma alternativa antes de verificar.";
+                return;
+            }
+
+            const lesson = lessons[current];
+            const answer = Number(selected.value);
+
+            if (answer === lesson.answer) {
+                answerCorrect = true;
+                feedback.style.color = "#13834b";
+                feedback.textContent = "✓ Resposta correta! " + lesson.explanation;
+                document.querySelectorAll('input[name="answer"]').forEach(input => {
+                    input.disabled = true;
+                });
+                document.getElementById("checkButton").disabled = true;
+            } else {
+                answerCorrect = false;
+                feedback.style.color = "#c0392b";
+                feedback.textContent = "Resposta incorreta. Revise o conteúdo e tente novamente.";
+            }
+
+            updateTimer();
+        }
+
+        function finishLesson() {
+            if (getRemaining() > 0 || !answerCorrect) return;
+
+            if (!isCompleted(current)) {
+                state.completed.push(current);
+            }
+
+            saveState();
+            updateProgress();
+            buildMenu();
+
+            if (state.completed.length === 24) {
+                if (timerInterval) clearInterval(timerInterval);
+                showCertificate();
+                return;
+            }
+
+            const next = current + 1;
+            if (next < 24 && isUnlocked(next)) {
+                openLesson(next);
+            }
+        }
+
+        function previousLesson() {
+            if (current <= 0) return;
+
+            const previous = current - 1;
+
+            if (isUnlocked(previous)) {
+                openLesson(previous);
+            }
+        }
+
+        function showCertificate() {
+            document.getElementById("certificate").style.display = "block";
+            document.getElementById("certificateDate").textContent =
+                "Data de conclusão: " + new Date().toLocaleDateString("pt-BR");
+
+            document.getElementById("certificateCode").textContent =
+                "Código de conclusão: AC-AD-" + Date.now().toString().slice(-8);
+
+            document.getElementById("lessonArea").innerHTML = `
+        <div style="text-align:center;padding:30px 10px">
+            <div style="font-size:60px">🏆</div>
+            <h2>Parabéns pela sua conquista!</h2>
+            <p>Você concluiu todas as 24 aulas do curso de Análise de Dados.</p>
+            <p>Seu certificado está disponível logo abaixo.</p>
+        </div>
+    `;
+
+            document.getElementById("certificate").scrollIntoView({ behavior: "smooth" });
+        }
+
+        loadState();
+        updateProgress();
+        buildMenu();
+
+        if (state.completed.length === 24) {
+            showCertificate();
+        } else {
+            openLesson(firstIncomplete());
+        }
+    </script>
+
+</body>
+
+</html>
