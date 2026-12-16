@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programação | Affordable Courses</title>
+    <style>
+        :root {
+            --bg: #0b1020;
+            --panel: #141d32;
+            --panel2: #1b2943;
+            --text: #edf3ff;
+            --muted: #a7b5cc;
+            --blue: #62a5ff;
+            --green: #49d7a0
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif
+        }
+
+        header {
+            padding: 22px 7%;
+            background: #111a2d;
+            border-bottom: 1px solid #293752;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: var(--blue)
+        }
+
+        header a {
+            color: var(--muted);
+            text-decoration: none
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 18px
+        }
+
+        .hero {
+            padding: 35px;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #183c70, #192747);
+            margin-bottom: 25px
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin: 0 0 12px
+        }
+
+        .hero p {
+            color: #d4e2f7;
+            line-height: 1.7
+        }
+
+        .tag {
+            color: #8fc0ff;
+            font-weight: bold;
+            font-size: 13px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 22px
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid #293752;
+            border-radius: 16px;
+            padding: 20px
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 0
+        }
+
+        .module {
+            width: 100%;
+            padding: 13px;
+            margin: 7px 0;
+            background: var(--panel2);
+            border: 1px solid #344765;
+            border-radius: 10px;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer
+        }
+
+        .module:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
+
+        .module.active {
+            border-color: var(--blue);
+            background: #203858
+        }
+
+        .module small {
+            display: block;
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .lesson-list {
+            margin-top: 12px
+        }
+
+        .lesson {
+            width: 100%;
+            padding: 11px;
+            margin: 5px 0;
+            border: 0;
+            border-radius: 8px;
+            background: #202e47;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer
+        }
+
+        .lesson:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
+
+        .lesson.active {
+            background: #315584
+        }
+
+        .lesson.done {
+            border-left: 3px solid var(--green)
+        }
+
+        .progress-bg {
+            height: 9px;
+            background: #293752;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0;
+            background: var(--green);
+            transition: .3s
+        }
+
+        #lessonContent {
+            line-height: 1.8;
+            color: #dce7f7
+        }
+
+        .visual {
+            padding: 20px;
+            background: #101b30;
+            border-radius: 12px;
+            text-align: center;
+            margin: 18px 0;
+            font-size: 17px
+        }
+
+        .timer {
+            color: var(--green);
+            font-weight: bold;
+            margin: 15px 0
+        }
+
+        .quiz {
+            margin-top: 22px;
+            padding: 18px;
+            background: #101b30;
+            border-radius: 12px
+        }
+
+        .quiz label {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            background: #1b2943;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        #feedback {
+            font-weight: bold;
+            margin-top: 12px
+        }
+
+        .action {
+            padding: 12px 17px;
+            border: 0;
+            border-radius: 9px;
+            background: var(--blue);
+            color: #071326;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 7px 5px 7px 0
+        }
+
+        .action:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .secondary {
+            background: #293752;
+            color: white
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 35px
+        }
+
+        @media(max-width:760px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .hero h1 {
+                font-size: 27px
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black
+            }
+
+            header,
+            main>*:not(#certificate) {
+                display: none !important
+            }
+
+            #certificate {
+                display: block !important;
+                background: white;
+                color: black;
+                border: 2px solid black
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">AFFORDABLE COURSES</div>
+        <a href="cursos.html">← Voltar aos cursos</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="tag">FORMAÇÃO • TECNOLOGIA</div>
+            <h1>Curso de Programação</h1>
+            <p>Aprenda lógica, algoritmos, desenvolvimento web e os fundamentos da programação, passo a passo.</p>
+            <p>📚 6 módulos • 24 aulas • Atividades e avaliação</p>
+        </section>
+
+        <div class="panel" style="margin-bottom:22px">
+            <strong>Seu progresso</strong>
+            <div class="progress-bg">
+                <div id="progressBar"></div>
+            </div>
+            <span id="progressText">0 de 24 aulas concluídas</span>
+        </div>
+
+        <div class="layout">
+            <aside class="panel">
+                <h2>Conteúdo do curso</h2>
+                <div id="modules"></div>
+            </aside>
+
+            <section class="panel">
+                <div class="tag" id="lessonNumber"></div>
+                <h2 id="lessonTitle">Bem-vindo!</h2>
+                <div id="lessonContent"></div>
+                <div class="timer" id="timer">Tempo mínimo: 05:00</div>
+                <p style="color:var(--muted);font-size:13px">Para avançar, você precisa estudar por pelo menos cinco
+                    minutos e acertar a atividade.</p>
+                <div id="quizArea"></div>
+                <button class="action" id="completeBtn" disabled>Concluir aula</button>
+                <button class="action secondary" id="nextBtn" disabled>Próxima aula →</button>
+                <p id="status" style="color:var(--muted)"></p>
+            </section>
+        </div>
+
+        <section class="panel" id="certificate" style="display:none;margin-top:25px;text-align:center">
+            <h2>🏆 Parabéns pela conquista!</h2>
+            <p>Você concluiu todas as 24 aulas de Programação.</p>
+            <input id="studentName" placeholder="Digite seu nome completo"
+                style="padding:12px;width:100%;max-width:350px;border-radius:8px">
+            <br><br>
+            <button class="action" onclick="makeCertificate()">Gerar certificado</button>
+            <div id="certificateResult"></div>
+        </section>
+    </main>
+    <footer>Affordable Courses • Aprenda hoje, construa amanhã.</footer>
+
+    <script>
+        const modules = [
+            ["Fundamentos da programação", [
+                ["O que é programação?", "Programar é escrever instruções para que um computador realize tarefas. Essas instruções são organizadas em uma linguagem que a máquina consegue interpretar ou executar.\n\nProgramação está presente em aplicativos, jogos, sites, bancos e sistemas escolares. O programador identifica um problema e cria uma solução lógica."],
+                ["Como os computadores funcionam", "O computador recebe dados, processa informações e produz resultados. Hardware é a parte física do equipamento. Software é o conjunto de programas e instruções que fazem o equipamento funcionar.\n\nCompreender essa diferença ajuda a entender como as aplicações são executadas."],
+                ["Algoritmos e lógica", "Um algoritmo é uma sequência organizada de passos para resolver um problema. Uma receita culinária é um exemplo cotidiano: existe uma ordem de ações e cada etapa contribui para o resultado.\n\nNa programação, pensar em algoritmos ajuda a dividir problemas grandes em tarefas menores."],
+                ["Linguagens de programação", "Existem várias linguagens, cada uma com características e usos. Python é utilizada em automação e análise de dados. JavaScript é muito usada na web. Java e C# aparecem em diferentes sistemas.\n\nA escolha depende do objetivo do projeto."]
+            ]],
+            ["Lógica e primeiros códigos", [
+                ["Variáveis", "Variáveis são espaços usados para guardar informações durante a execução de um programa. Elas podem armazenar números, palavras ou outros tipos de dados.\n\nExemplo:\nlet nome = 'Ana';\nlet idade = 18;\n\nO nome da variável ajuda a entender o que está sendo armazenado."],
+                ["Tipos de dados", "Os programas trabalham com diferentes tipos de dados. Números representam quantidades, textos guardam palavras e valores booleanos representam verdadeiro ou falso.\n\nExemplo:\nlet cidade = 'Salvador';\nlet temperatura = 28;\nlet ligado = true;"],
+                ["Operadores", "Operadores permitem realizar cálculos e comparações. O sinal + soma valores, - subtrai, * multiplica e / divide.\n\nComparações verificam relações entre valores, como maior que, menor que ou igual. O resultado pode ser verdadeiro ou falso."],
+                ["Condições", "Condições permitem que o programa escolha caminhos diferentes.\n\nExemplo:\nif (idade >= 18) {\n console.log('Maior de idade');\n} else {\n console.log('Menor de idade');\n}\n\nO comportamento depende dos dados recebidos."]
+            ]],
+            ["Repetições e funções", [
+                ["Laços de repetição", "Laços executam instruções várias vezes. São úteis quando uma tarefa precisa ser repetida sem escrever o mesmo código manualmente.\n\nO for é usado para repetições controladas. O while continua enquanto uma condição for verdadeira."],
+                ["O laço for", "O for reúne uma inicialização, uma condição e uma atualização.\n\nExemplo:\nfor (let i = 1; i <= 5; i++) {\n console.log(i);\n}\n\nO exemplo mostra os números de 1 até 5."],
+                ["O laço while", "O while verifica uma condição antes de cada repetição.\n\nExemplo:\nlet contador = 1;\nwhile (contador <= 3) {\n console.log(contador);\n contador++;\n}\n\nA atualização do contador evita uma repetição infinita."],
+                ["Funções", "Funções agrupam instruções que podem ser reutilizadas.\n\nExemplo:\nfunction saudacao(nome) {\n return 'Olá, ' + nome;\n}\n\nlet mensagem = saudacao('Ana');\n\nUma função pode receber parâmetros e devolver um resultado."]
+            ]],
+            ["Desenvolvimento web", [
+                ["Conhecendo o HTML", "HTML organiza o conteúdo de uma página. Ele define títulos, parágrafos, imagens, links, listas e formulários.\n\nUma página HTML é formada por elementos e marcações que o navegador interpreta."],
+                ["Estrutura de uma página", "Uma página normalmente possui a declaração do tipo de documento, a área head e a área body. O head contém informações sobre a página. O body contém aquilo que aparece para o visitante."],
+                ["CSS e aparência", "CSS controla a apresentação visual de uma página. Com ele, podemos escolher cores, fontes, espaçamentos, bordas, tamanhos e posicionamento.\n\nHTML estrutura; CSS estiliza."],
+                ["JavaScript na web", "JavaScript adiciona comportamento às páginas. Ele pode responder a cliques, validar formulários, atualizar conteúdos e controlar interações.\n\nCom HTML, CSS e JavaScript, é possível construir experiências web."]
+            ]],
+            ["Projetos e ferramentas", [
+                ["Editor de código", "Um editor de código ajuda a escrever e organizar arquivos de programação. O Visual Studio Code oferece destaque de sintaxe, busca, extensões e terminal integrado.\n\nOrganizar arquivos em pastas facilita encontrar cada parte do projeto."],
+                ["Testes e depuração", "Testar significa verificar se o programa funciona como esperado. Depurar é investigar e corrigir problemas encontrados durante a execução.\n\nMensagens de erro e testes pequenos ajudam a descobrir problemas."],
+                ["Organização de projetos", "Projetos podem ter vários arquivos e pastas. Separar imagens, estilos, scripts e páginas facilita a manutenção.\n\nNomes claros e uma estrutura consistente ajudam outras pessoas a compreender o trabalho."],
+                ["Seu primeiro projeto", "Um projeto simples pode ser uma página pessoal com título, apresentação, imagem, links e estilos próprios.\n\nComece com uma versão pequena, teste cada mudança e depois adicione novos recursos."]
+            ]],
+            ["Carreira e próximos passos", [
+                ["Áreas da programação", "Desenvolvimento web cria sites e aplicações. Desenvolvimento mobile trabalha com aplicativos. Ciência de dados analisa informações. Segurança da informação busca proteger sistemas e dados.\n\nCada área tem ferramentas e conhecimentos próprios."],
+                ["Trabalho em equipe", "Projetos profissionais geralmente envolvem várias pessoas. Comunicação, organização, documentação e respeito às ideias dos colegas são importantes.\n\nFerramentas de controle de versão ajudam a acompanhar mudanças no código."],
+                ["Portfólio e aprendizado", "Um portfólio reúne projetos que demonstram o que você sabe construir. Projetos próprios, exercícios e contribuições podem mostrar sua evolução.\n\nExplique o objetivo de cada projeto e as ferramentas utilizadas."],
+                ["O futuro da programação", "A tecnologia muda constantemente. Novas ferramentas surgem, mas lógica, resolução de problemas, organização e capacidade de aprender continuam importantes.\n\nContinue praticando e criando projetos progressivamente mais desafiadores."]
+            ]]
+        ];
+
+        const questions = [
+            ["Qual é a principal função de um algoritmo?", ["Decorar palavras", "Organizar passos para resolver um problema", "Aumentar a memória"], 1],
+            ["Qual opção declara uma variável em JavaScript?", ["let idade = 16", "HTML é variável", "Somente imagens"], 0],
+            ["Para que serve um laço de repetição?", ["Apagar o programa", "Repetir instruções", "Mudar a tela"], 1],
+            ["Qual tecnologia organiza o conteúdo de uma página?", ["HTML", "CSS", "Bluetooth"], 0],
+            ["O que ajuda a encontrar erros no código?", ["Depuração", "Papel de parede", "Imagem"], 0],
+            ["O que é um portfólio?", ["Uma lista de senhas", "Uma coleção de projetos", "Um teclado"], 1]
+        ];
+
+        const KEY = "ac_programacao_progress_v2";
+        let state;
+        try { state = JSON.parse(localStorage.getItem(KEY)) || { done: [], elapsed: {} } } catch (e) { state = { done: [], elapsed: {} } }
+        if (!Array.isArray(state.done)) state.done = [];
+        if (!state.elapsed || typeof state.elapsed !== "object") state.elapsed = {};
+
+        let currentModule = 0, currentLesson = 0, answered = false, seconds = 300, timer = null;
+
+        const $ = id => document.getElementById(id);
+        const id = (m, l) => m + "-" + l;
+        const total = 24;
+        const done = key => state.done.includes(key);
+        const lessonIndex = () => currentModule * 4 + currentLesson;
+        const currentKey = () => id(currentModule, currentLesson);
+        const lessonUnlocked = (m, l) => {
+            if (m === 0 && l === 0) return true;
+            if (l > 0) return done(id(m, l - 1));
+            return done(id(m - 1, 3));
+        };
+        const moduleUnlocked = m => m === 0 || done(id(m - 1, 3));
+
+        function save() { localStorage.setItem(KEY, JSON.stringify(state)) }
+        function updateProgress() {
+            $("progressBar").style.width = (state.done.length / total * 100) + "%";
+            $("progressText").textContent = state.done.length + " de 24 aulas concluídas";
+        }
+
+        function renderModules() {
+            $("modules").innerHTML = "";
+            modules.forEach((mod, m) => {
+                const b = document.createElement("button");
+                b.className = "module" + (m === currentModule ? " active" : "");
+                b.disabled = !moduleUnlocked(m);
+                b.innerHTML = "Módulo " + (m + 1) + ": " + mod[0] + "<small>" + (moduleUnlocked(m) ? "4 aulas disponíveis" : "🔒 Conclua o módulo anterior") + "</small>";
+                b.onclick = () => { if (!moduleUnlocked(m)) return; currentModule = m; currentLesson = 0; renderAll() };
+                $("modules").appendChild(b);
+                if (m === currentModule) {
+                    const list = document.createElement("div");
+                    list.className = "lesson-list";
+                    mod[1].forEach((lesson, l) => {
+                        const lb = document.createElement("button");
+                        lb.className = "lesson" + (l === currentLesson ? " active" : "") + (done(id(m, l)) ? " done" : "");
+                        lb.disabled = !lessonUnlocked(m, l);
+                        lb.textContent = (done(id(m, l)) ? "✓ " : lessonUnlocked(m, l) ? "" : "🔒 ") + (l + 1) + ". " + lesson[0];
+                        lb.onclick = () => { if (!lessonUnlocked(m, l)) return; currentLesson = l; renderAll() };
+                        list.appendChild(lb);
+                    });
+                    $("modules").appendChild(list);
+                }
+            });
+        }
+
+        function renderLesson() {
+            clearInterval(timer);
+            const key = currentKey();
+            const saved = Number(state.elapsed[key] || 0);
+            seconds = Math.max(0, 300 - saved);
+            answered = false;
+            $("lessonNumber").textContent = "MÓDULO " + (currentModule + 1) + " • AULA " + (currentLesson + 1);
+            $("lessonTitle").textContent = modules[currentModule][1][currentLesson][0];
+            $("lessonContent").innerHTML = "";
+            modules[currentModule][1][currentLesson][1].split("\n\n").forEach(t => {
+                const p = document.createElement("p"); p.textContent = t; $("lessonContent").appendChild(p);
+            });
+            const visual = document.createElement("div");
+            visual.className = "visual";
+            visual.textContent = ["🧠 Entenda a lógica antes de escrever o código.", "⌨️ Escreva, teste e observe.", "🔍 Divida problemas em etapas menores.", "💡 Pratique para fixar o conhecimento."][currentLesson];
+            $("lessonContent").appendChild(visual);
+
+            const q = questions[currentModule];
+            $("quizArea").innerHTML = '<div class="quiz"><strong>📝 Verifique seu aprendizado</strong><p>' + q[0] + '</p>' + q[1].map((a, i) => '<label><input type="radio" name="answer" value="' + i + '"> ' + a + '</label>').join("") + '<button class="action" id="checkBtn">Verificar resposta</button><div id="feedback"></div></div>';
+            $("checkBtn").onclick = () => {
+                const selected = document.querySelector('input[name="answer"]:checked');
+                if (!selected) { $("feedback").textContent = "Escolha uma alternativa."; return }
+                if (Number(selected.value) === q[2]) {
+                    answered = true;
+                    $("feedback").textContent = "Resposta correta! Agora aguarde o tempo mínimo para concluir.";
+                    $("feedback").style.color = "var(--green)";
+                    updateButtons();
+                } else {
+                    answered = false;
+                    $("feedback").textContent = "Resposta incorreta. Revise a aula e tente novamente.";
+                    $("feedback").style.color = "#ff9999";
+                    updateButtons();
+                }
+            };
+            $("status").textContent = done(key) ? "Aula concluída. Você pode revisá-la." : "A aula só será liberada após cumprir o tempo e acertar a atividade.";
+            updateButtons();
+            updateTimerDisplay();
+            if (!done(key) && seconds > 0) {
+                timer = setInterval(() => {
+                    seconds = Math.max(0, seconds - 1);
+                    state.elapsed[key] = 300 - seconds;
+                    save();
+                    updateTimerDisplay();
+                    updateButtons();
+                    if (seconds === 0) clearInterval(timer);
+                }, 1000);
+            }
+        }
+
+        function updateTimerDisplay() {
+            const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+            const sec = String(seconds % 60).padStart(2, "0");
+            $("timer").textContent = seconds === 0 ? "✓ Tempo mínimo cumprido" : "Tempo mínimo restante: " + min + ":" + sec;
+        }
+
+        function updateButtons() {
+            const finished = done(currentKey());
+            $("completeBtn").disabled = finished || seconds > 0 || !answered;
+            $("nextBtn").disabled = !finished;
+            $("nextBtn").textContent = lessonIndex() === 23 ? "Ver certificado →" : "Próxima aula →";
+        }
+
+        $("completeBtn").onclick = () => {
+            if (seconds > 0 || !answered || done(currentKey())) return;
+            state.done.push(currentKey());
+            save();
+            updateProgress();
+            renderModules();
+            $("status").textContent = "Aula concluída! A próxima aula está liberada.";
+            updateButtons();
+            if (state.done.length === total) {
+                $("certificate").style.display = "block";
+                $("certificate").scrollIntoView({ behavior: "smooth" });
+            }
+        };
+
+        $("nextBtn").onclick = () => {
+            if (!done(currentKey())) return;
+            if (currentLesson < 3) currentLesson++;
+            else if (currentModule < 5) { currentModule++; currentLesson = 0 }
+            else {
+                $("certificate").scrollIntoView({ behavior: "smooth" });
+                return;
+            }
+            renderAll();
+        };
+
+        function renderAll() {
+            renderModules();
+            renderLesson();
+        }
+
+        function makeCertificate() {
+            if (state.done.length !== total) { alert("Conclua todas as 24 aulas primeiro."); return }
+            const name = $("studentName").value.trim();
+            if (!name) { alert("Digite seu nome completo."); return }
+            $("certificateResult").innerHTML = "";
+            const cert = document.createElement("div");
+            cert.style.cssText = "margin:25px auto;padding:30px;border:3px double #62a5ff;border-radius:12px;background:#101b30;max-width:700px";
+            const h = document.createElement("h2"); h.textContent = "CERTIFICADO DE CONCLUSÃO";
+            const p = document.createElement("p"); p.textContent = "Certificamos que";
+            const n = document.createElement("h2"); n.textContent = name; n.style.color = "#62a5ff";
+            const d = document.createElement("p"); d.textContent = "concluiu o curso introdutório de Programação da Affordable Courses, com 24 aulas em 6 módulos.";
+            const date = document.createElement("p"); date.textContent = "Data: " + new Date().toLocaleDateString("pt-BR");
+            const note = document.createElement("small"); note.textContent = "Curso livre introdutório. Não equivale a diploma técnico ou graduação.";
+            cert.append(h, p, n, d, date, note);
+            $("certificateResult").appendChild(cert);
+            const print = document.createElement("button"); print.className = "action"; print.textContent = "Imprimir / Salvar em PDF"; print.onclick = () => window.print();
+            $("certificateResult").appendChild(print);
+        }
+
+        updateProgress();
+        renderAll();
+        if (state.done.length === total) $("certificate").style.display = "block";
+    </script>
+</body>
+
+</html>

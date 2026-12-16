@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Digital | Affordable Courses</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fb;
+            color: #20243a
+        }
+
+        header {
+            background: linear-gradient(120deg, #312e81, #9333ea);
+            color: white;
+            padding: 28px 20px
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 30px
+        }
+
+        header p {
+            margin: 0;
+            color: #ede9fe
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 25px auto;
+            padding: 0 16px
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 20px #18264b12
+        }
+
+        .progress {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0;
+            background: #9333ea;
+            transition: .3s
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 18px
+        }
+
+        .modules button {
+            width: 100%;
+            text-align: left;
+            margin: 5px 0;
+            padding: 12px;
+            border: 0;
+            border-radius: 9px;
+            background: #f3e8ff;
+            color: #581c87;
+            cursor: pointer
+        }
+
+        .modules button:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .modules button.active {
+            background: #9333ea;
+            color: white
+        }
+
+        .lesson h2 {
+            margin-top: 0;
+            color: #6b21a8
+        }
+
+        .lesson h3 {
+            color: #334155
+        }
+
+        .lesson p,
+        .lesson li {
+            line-height: 1.7
+        }
+
+        .example {
+            background: #faf5ff;
+            border-left: 4px solid #9333ea;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 14px 0
+        }
+
+        .question {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 22px
+        }
+
+        .option {
+            display: block;
+            padding: 11px;
+            margin: 8px 0;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .option input {
+            margin-right: 8px
+        }
+
+        button.action {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 18px;
+            background: #9333ea;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 6px 4px 0 0
+        }
+
+        button.action:disabled {
+            background: #9ca3af;
+            cursor: not-allowed
+        }
+
+        #feedback {
+            font-weight: bold;
+            margin-top: 12px
+        }
+
+        .timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: #7e22ce
+        }
+
+        .small {
+            color: #64748b;
+            font-size: 14px
+        }
+
+        .certificate {
+            display: none;
+            text-align: center;
+            border: 5px double #9333ea;
+            padding: 35px
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 25px
+        }
+
+        @media(max-width:700px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            header h1 {
+                font-size: 25px
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .container>*:not(#certificate),
+            header,
+            footer {
+                display: none !important
+            }
+
+            #certificate {
+                display: block !important;
+                box-shadow: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>📈 Curso de Marketing Digital</h1>
+        <p>Affordable Courses — Aprenda a divulgar marcas, produtos e ideias no mundo digital.</p>
+    </header>
+
+    <div class="container">
+        <div class="panel">
+            <strong>Seu progresso</strong>
+            <p id="progressText">0 de 24 aulas concluídas</p>
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="layout">
+            <aside class="panel modules">
+                <h3>Conteúdo do curso</h3>
+                <div id="moduleList"></div>
+            </aside>
+            <main class="panel lesson" id="lessonArea">
+                <h2>Bem-vindo ao Marketing Digital!</h2>
+                <p>Você vai aprender a planejar estratégias, conhecer públicos, criar conteúdo e analisar resultados.
+                </p>
+                <button class="action" onclick="openLesson(0)">Começar primeira aula</button>
+            </main>
+        </div>
+
+        <div class="panel certificate" id="certificate">
+            <h1>🏆 CERTIFICADO DE CONCLUSÃO</h1>
+            <h2>Affordable Courses</h2>
+            <p>Certificamos que</p>
+            <input id="studentName" placeholder="Digite seu nome completo"
+                style="padding:12px;width:90%;max-width:400px">
+            <h2>concluiu o Curso de Marketing Digital</h2>
+            <p>Com dedicação e participação nas 24 aulas do programa.</p>
+            <p id="certDate"></p>
+            <p>Affordable Courses</p>
+            <button class="action" onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
+    </div>
+    <footer>Affordable Courses • Conhecimento que abre caminhos.</footer>
+
+    <script>
+        const lessons = [
+            [
+                ["O que é Marketing Digital?", "Marketing Digital é o conjunto de estratégias usadas para divulgar produtos, serviços e marcas por meio de canais digitais. Sites, redes sociais, mecanismos de busca e e-mail podem ajudar uma empresa a conversar com seu público. O objetivo não é apenas publicar anúncios, mas construir relacionamentos e oferecer valor.", "Qual é uma característica do Marketing Digital?", ["Usar somente cartazes impressos", "Divulgar e se relacionar com públicos em canais digitais", "Eliminar a comunicação com clientes", "Vender sem conhecer o público"], 1, "Marketing Digital utiliza canais digitais para divulgar e criar relacionamentos."],
+                ["A evolução da comunicação", "A internet transformou a maneira como empresas e consumidores se comunicam. Antes, a comunicação era frequentemente de mão única. Hoje, as pessoas comentam, compartilham, avaliam e conversam diretamente com marcas.", "O que mudou com a comunicação digital?", ["O público deixou de participar", "A comunicação passou a permitir interação", "As empresas não precisam mais ouvir clientes", "A internet eliminou todos os anúncios"], 1, "A comunicação digital permite interação entre marcas e público."],
+                ["Marketing tradicional e digital", "O Marketing tradicional utiliza meios como televisão, rádio, jornais e outdoors. O digital utiliza plataformas conectadas, como sites, redes sociais e buscadores. As duas abordagens podem ser combinadas em uma estratégia.", "Qual é um exemplo de canal digital?", ["Outdoor", "Jornal impresso", "Mecanismo de busca", "Panfleto"], 2, "Mecanismos de busca são canais digitais."],
+                ["Os objetivos do marketing", "Uma estratégia pode buscar reconhecimento de marca, relacionamento, geração de contatos, vendas ou fidelização. Antes de escolher ferramentas, é importante definir o que se deseja alcançar e como medir o resultado.", "Qual é a primeira etapa de uma boa estratégia?", ["Publicar sem planejamento", "Definir objetivos", "Comprar seguidores", "Ignorar os resultados"], 1, "Definir objetivos ajuda a orientar todas as ações."]
+            ],
+            [
+                ["Conhecendo o público-alvo", "Público-alvo é o grupo de pessoas para quem uma oferta ou comunicação é direcionada. É possível estudar necessidades, interesses, hábitos e problemas para desenvolver mensagens mais relevantes.", "O que é público-alvo?", ["Qualquer pessoa sem distinção", "Grupo de pessoas que uma estratégia deseja alcançar", "Somente os funcionários da empresa", "Uma ferramenta de edição"], 1, "Público-alvo é o grupo que a marca pretende alcançar."],
+                ["Persona: representação do cliente", "Persona é uma representação semifictícia de um cliente ideal, construída com base em dados e pesquisas. Pode incluir objetivos, dificuldades, interesses e hábitos. Não deve ser criada apenas com estereótipos.", "Para que serve uma persona?", ["Substituir todos os clientes reais", "Representar um perfil de cliente baseado em informações", "Definir o preço de todos os produtos", "Criar senhas de acesso"], 1, "A persona ajuda a compreender melhor um perfil de cliente."],
+                ["Jornada do consumidor", "A jornada representa as etapas pelas quais uma pessoa pode passar: descoberta de uma necessidade, consideração de alternativas e decisão. O conteúdo deve ajudar em cada etapa, sem pressionar o consumidor.", "Em qual etapa a pessoa compara alternativas?", ["Descoberta", "Consideração", "Pós-venda", "Nenhuma"], 1, "Na consideração, a pessoa avalia soluções e alternativas."],
+                ["Pesquisa de mercado", "Pesquisa de mercado reúne informações sobre consumidores, concorrentes e tendências. Pode utilizar questionários, entrevistas, observação e dados públicos. Pesquisar reduz decisões baseadas apenas em suposições.", "Qual é a finalidade da pesquisa de mercado?", ["Evitar conhecer concorrentes", "Entender o mercado e apoiar decisões", "Garantir vendas automáticas", "Substituir o atendimento"], 1, "A pesquisa ajuda a compreender o cenário antes de decidir."]
+            ],
+            [
+                ["Identidade e posicionamento de marca", "Identidade de marca envolve elementos como nome, símbolos, cores, linguagem e valores. Posicionamento é a forma como a marca deseja ser percebida em comparação com outras opções do mercado.", "O que é posicionamento de marca?", ["Apenas escolher uma cor", "A percepção que a marca deseja construir no mercado", "O endereço físico da empresa", "A quantidade de funcionários"], 1, "Posicionamento é o espaço que a marca busca ocupar na mente do público."],
+                ["Planejamento de conteúdo", "Planejar conteúdo significa definir temas, formatos, objetivos, canais e frequência de publicação. Um calendário editorial organiza as ideias e ajuda a manter consistência, sem publicar apenas por obrigação.", "Para que serve um calendário editorial?", ["Organizar publicações e temas", "Apagar comentários", "Aumentar automaticamente seguidores", "Substituir a estratégia"], 0, "O calendário organiza o conteúdo e a frequência das publicações."],
+                ["Redação publicitária", "Copywriting é a escrita estratégica usada para comunicar benefícios e incentivar uma ação. Uma boa mensagem é clara, honesta e adequada ao público. Evite promessas falsas ou informações enganosas.", "O que caracteriza uma boa mensagem publicitária?", ["Promessas impossíveis", "Clareza e benefícios verdadeiros", "Informações escondidas", "Pressão para comprar"], 1, "Uma mensagem eficaz comunica valor com clareza e honestidade."],
+                ["Design e comunicação visual", "Elementos visuais ajudam a organizar informações e transmitir a identidade da marca. Contraste, hierarquia, alinhamento, tipografia e espaço em branco tornam uma peça mais fácil de compreender.", "O que é hierarquia visual?", ["Organizar elementos conforme sua importância", "Usar todas as cores ao mesmo tempo", "Esconder o título", "Deixar tudo com o mesmo destaque"], 0, "Hierarquia visual direciona a atenção para o que é mais importante."]
+            ],
+            [
+                ["Marketing nas redes sociais", "Cada rede social possui formatos, públicos e comportamentos diferentes. Uma estratégia precisa considerar onde o público está e qual formato combina com a mensagem: vídeos, imagens, textos, transmissões ou comunidades.", "O que deve orientar a escolha de uma rede social?", ["Somente a moda do momento", "O público e o objetivo da comunicação", "A quantidade de cores do aplicativo", "A preferência dos concorrentes"], 1, "A escolha depende do público e dos objetivos."],
+                ["Conteúdo que gera valor", "Conteúdo útil pode ensinar, informar, entreter ou ajudar alguém a resolver um problema. Tutoriais, explicações, bastidores e respostas a dúvidas são exemplos. Nem toda publicação precisa vender diretamente.", "Qual é um exemplo de conteúdo educativo?", ["Um tutorial explicando uma tarefa", "Uma mensagem sem contexto", "Uma promessa falsa", "Uma publicação copiada sem revisão"], 0, "Um tutorial oferece conhecimento prático ao público."],
+                ["Engajamento e comunidade", "Engajamento envolve interações como comentários, compartilhamentos, respostas e participação. Construir comunidade exige diálogo respeitoso, consistência e atenção às dúvidas das pessoas.", "Qual atitude ajuda a construir uma comunidade?", ["Ignorar comentários", "Responder com respeito e ouvir o público", "Apagar todas as perguntas", "Publicar sem conversar"], 1, "Ouvir e responder ao público fortalece o relacionamento."],
+                ["Influenciadores e parcerias", "Parcerias com criadores de conteúdo podem apresentar uma marca a novas pessoas. É importante avaliar compatibilidade de valores, confiança, qualidade do público e transparência sobre conteúdos patrocinados.", "O que é essencial em uma parceria com influenciador?", ["Esconder que existe patrocínio", "Escolher apenas pelo número de seguidores", "Ter transparência e compatibilidade com a marca", "Garantir resultados impossíveis"], 2, "Transparência e compatibilidade são fundamentais."]
+            ],
+            [
+                ["SEO: otimização para buscadores", "SEO reúne práticas para tornar páginas mais compreensíveis e relevantes para mecanismos de busca. Conteúdo original, boa organização, títulos claros, acessibilidade e experiência de navegação podem contribuir para a descoberta de um site.", "O que significa SEO?", ["Otimização para mecanismos de busca", "Sistema de edição online", "Serviço de anúncios obrigatórios", "Organização de e-mails"], 0, "SEO significa Search Engine Optimization."],
+                ["Palavras-chave e intenção de busca", "Palavras-chave são termos usados pelas pessoas ao pesquisar. A intenção de busca é o que elas desejam encontrar: aprender, comparar, localizar ou comprar. O conteúdo deve responder à necessidade real.", "O que é intenção de busca?", ["A cor de uma página", "O objetivo por trás de uma pesquisa", "O número de imagens de um site", "A senha do usuário"], 1, "Intenção de busca é o objetivo da pessoa ao pesquisar."],
+                ["E-mail marketing", "E-mail marketing utiliza mensagens enviadas a pessoas que aceitaram receber comunicações. Pode compartilhar novidades, conteúdos e ofertas. É importante respeitar consentimento, privacidade e opção de descadastro.", "Qual prática é adequada no e-mail marketing?", ["Comprar listas de contatos sem autorização", "Enviar mensagens sem identificação", "Enviar conteúdo a contatos que aceitaram receber", "Impedir o descadastro"], 2, "O envio deve respeitar consentimento e privacidade."],
+                ["Anúncios digitais", "Anúncios pagos permitem divulgar mensagens em plataformas digitais para públicos e contextos definidos. É necessário estabelecer orçamento, objetivo, público e acompanhar os resultados. Investir em anúncios não garante vendas.", "O que deve ser definido antes de uma campanha paga?", ["Objetivo e orçamento", "Somente a cor do anúncio", "Uma promessa de venda garantida", "Nenhuma métrica"], 0, "Objetivo e orçamento orientam a campanha."]
+            ],
+            [
+                ["Funil de marketing", "O funil representa etapas de relacionamento: atração, interesse, consideração e ação. Nem todas as pessoas avançam no mesmo ritmo. Conteúdos diferentes podem ajudar em cada momento da jornada.", "Qual etapa costuma vir primeiro?", ["Compra", "Atração", "Fidelização", "Pós-venda"], 1, "A atração é a etapa inicial do funil."],
+                ["Métricas e indicadores", "Métricas ajudam a avaliar resultados. Alcance mede quantas pessoas foram alcançadas; impressões contam exibições; cliques registram acessos; conversões representam ações desejadas. A métrica deve combinar com o objetivo.", "O que é uma conversão?", ["Uma ação desejada realizada pelo usuário", "O número de cores de um anúncio", "A duração de um vídeo", "O nome de uma rede social"], 0, "Conversão é a realização de uma ação definida como objetivo."],
+                ["Taxa de conversão e análise", "A taxa de conversão é calculada dividindo o número de conversões pelo número de oportunidades ou visitantes considerados, multiplicando por 100. Exemplo: 10 compras em 200 visitas equivalem a 5%.", "Se 20 de 400 visitantes realizam uma ação, qual é a taxa?", ["2%", "5%", "10%", "20%"], 1, "20 dividido por 400, multiplicado por 100, resulta em 5%."],
+                ["Ética, privacidade e projeto final", "Marketing responsável respeita a privacidade, a legislação aplicável, a transparência e os direitos do consumidor. Uma campanha deve evitar discriminação, manipulação, falsas promessas e uso indevido de dados. No projeto final, reúna público, objetivo, conteúdo, canal e métricas.", "Qual atitude demonstra marketing responsável?", ["Inventar depoimentos", "Ocultar condições importantes", "Respeitar dados e comunicar ofertas com clareza", "Prometer resultados garantidos"], 2, "Marketing responsável exige transparência e respeito às pessoas."]
+            ]
+        ];
+
+        const moduleNames = [
+            "1. Fundamentos do Marketing",
+            "2. Público e mercado",
+            "3. Marca e conteúdo",
+            "4. Redes sociais",
+            "5. Canais digitais",
+            "6. Estratégia e resultados"
+        ];
+
+        const TOTAL = 24, REQUIRED = 300, KEY = "ac_marketing_digital_progress_v1";
+        let state;
+        try { state = JSON.parse(localStorage.getItem(KEY)) || { done: [], elapsed: {}, current: 0 } }
+        catch (e) { state = { done: [], elapsed: {}, current: 0 } }
+        let current = 0, selected = null, answered = false, interval = null;
+
+        function save() { localStorage.setItem(KEY, JSON.stringify(state)) }
+        function isDone(i) { return state.done.includes(i) }
+        function unlocked(i) { return i === 0 || isDone(i - 1) }
+        function seconds(i) { return state.elapsed[i] || 0 }
+        function formatTime(s) { let left = Math.max(0, REQUIRED - s); return Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") }
+        function firstIncomplete() { for (let i = 0; i < TOTAL; i++)if (!isDone(i)) return i; return TOTAL - 1 }
+
+        function renderModules() {
+            let html = "";
+            moduleNames.forEach((name, m) => {
+                let start = m * 4, finished = [0, 1, 2, 3].every(n => isDone(start + n));
+                html += `<h4>${name} ${finished ? "✓" : ""}</h4>`;
+                for (let j = 0; j < 4; j++) {
+                    let i = start + j;
+                    html += `<button class="${current === i ? "active" : ""}" ${unlocked(i) ? "" : "disabled"} onclick="openLesson(${i})">${isDone(i) ? "✓" : "○"} Aula ${j + 1}: ${lessons[m][j][0]}</button>`;
+                }
+            });
+            document.getElementById("moduleList").innerHTML = html;
+        }
+
+        function updateProgress() {
+            let count = state.done.length;
+            document.getElementById("progressText").textContent = count + " de 24 aulas concluídas";
+            document.getElementById("progressBar").style.width = (count / 24 * 100) + "%";
+            if (count === TOTAL) {
+                document.getElementById("certificate").style.display = "block";
+                document.getElementById("certDate").textContent = "Concluído em " + new Date().toLocaleDateString("pt-BR");
+            }
+        }
+
+        function stopTimer() { if (interval) { clearInterval(interval); interval = null } }
+
+        function openLesson(i) {
+            if (!unlocked(i)) return;
+            stopTimer(); current = i; selected = null; answered = false;
+            state.current = i; save(); renderModules(); updateProgress(); renderLesson();
+            interval = setInterval(() => {
+                if (!document.hidden && !isDone(current)) {
+                    state.elapsed[current] = Math.min(REQUIRED, seconds(current) + 1);
+                    save(); updateTimer();
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            let s = seconds(current);
+            document.getElementById("timer").textContent = isDone(current) ? "Concluída" : formatTime(s);
+            let ready = s >= REQUIRED;
+            document.getElementById("completeBtn").disabled = !(ready && answered);
+            document.getElementById("timerMessage").textContent = ready ?
+                "Tempo mínimo concluído. Responda corretamente ao exercício para finalizar." :
+                "Permaneça nesta aula até o contador chegar a zero.";
+        }
+
+        function renderLesson() {
+            let m = Math.floor(current / 4), n = current % 4, l = lessons[m][n];
+            let options = l[3].map((o, i) => `<label class="option"><input type="radio" name="answer" value="${i}" onchange="selected=${i}"> ${o}</label>`).join("");
+            document.getElementById("lessonArea").innerHTML = `
+<p class="small">${moduleNames[m]} • Aula ${n + 1} de 4</p>
+<h2>${l[0]}</h2>
+<div>${l[1].split(". ").map(p => "<p>" + p + ".</p>").join("")}</div>
+<div class="example"><strong>Para lembrar</strong><p>${l[5]}</p></div>
+<div class="question"><h3>Teste seus conhecimentos</h3><p>${l[2]}</p>${options}
+<button class="action" onclick="checkAnswer()">Verificar resposta</button>
+<div id="feedback"></div></div>
+<hr>
+<p><strong>Tempo mínimo desta aula:</strong></p>
+<div class="timer" id="timer">5:00</div>
+<p class="small" id="timerMessage"></p>
+<button class="action" id="completeBtn" disabled onclick="finishLesson()">Concluir aula e avançar</button>
+${current > 0 ? `<button class="action" style="background:#64748b" onclick="openLesson(${current - 1})">Aula anterior</button>` : ""}
+`;
+            updateTimer();
+        }
+
+        function checkAnswer() {
+            if (selected === null) {
+                document.getElementById("feedback").textContent = "Escolha uma alternativa primeiro.";
+                return;
+            }
+            let l = lessons[Math.floor(current / 4)][current % 4];
+            if (selected === l[4]) {
+                answered = true;
+                document.getElementById("feedback").textContent = "✓ Resposta correta! " + l[5];
+                document.getElementById("feedback").style.color = "#15803d";
+            } else {
+                document.getElementById("feedback").textContent = "Ainda não! Revise o conteúdo e tente novamente.";
+                document.getElementById("feedback").style.color = "#dc2626";
+            }
+            updateTimer();
+        }
+
+        function finishLesson() {
+            if (seconds(current) < REQUIRED || !answered) return;
+            if (!isDone(current)) state.done.push(current);
+            save(); stopTimer(); updateProgress(); renderModules();
+            if (state.done.length === TOTAL) {
+                document.getElementById("lessonArea").innerHTML = "<h2>Parabéns! Você concluiu as 24 aulas!</h2><p>Seu certificado está disponível abaixo.</p>";
+                document.getElementById("certificate").scrollIntoView({ behavior: "smooth" });
+                return;
+            }
+            let next = firstIncomplete();
+            document.getElementById("lessonArea").innerHTML = "<h2>✓ Aula concluída!</h2><p>Seu progresso foi salvo. Preparando a próxima aula...</p>";
+            setTimeout(() => openLesson(next), 900);
+        }
+
+        document.addEventListener("visibilitychange", () => { });
+        renderModules(); updateProgress();
+        if (state.done.length === TOTAL) {
+            document.getElementById("lessonArea").innerHTML = "<h2>Curso concluído!</h2><p>Seu certificado está disponível abaixo.</p>";
+        } else {
+            openLesson(firstIncomplete());
+        }
+    </script>
+</body>
+
+</html>

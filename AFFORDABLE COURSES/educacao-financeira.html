@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educação Financeira | Affordable Courses</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6f4;
+            color: #202b26
+        }
+
+        header {
+            background: linear-gradient(120deg, #064e3b, #16a34a);
+            color: white;
+            padding: 28px 20px
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 30px
+        }
+
+        header p {
+            margin: 0;
+            color: #dcfce7
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 25px auto;
+            padding: 0 16px
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 20px #18264b12
+        }
+
+        .progress {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        #progressBar {
+            height: 100%;
+            width: 0;
+            background: #16a34a;
+            transition: .3s
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 18px
+        }
+
+        .modules button {
+            width: 100%;
+            text-align: left;
+            margin: 5px 0;
+            padding: 12px;
+            border: 0;
+            border-radius: 9px;
+            background: #dcfce7;
+            color: #14532d;
+            cursor: pointer
+        }
+
+        .modules button:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .modules button.active {
+            background: #16a34a;
+            color: white
+        }
+
+        .lesson h2 {
+            margin-top: 0;
+            color: #166534
+        }
+
+        .lesson h3 {
+            color: #334155
+        }
+
+        .lesson p,
+        .lesson li {
+            line-height: 1.7
+        }
+
+        .example {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 14px 0
+        }
+
+        .question {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 22px
+        }
+
+        .option {
+            display: block;
+            padding: 11px;
+            margin: 8px 0;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .option input {
+            margin-right: 8px
+        }
+
+        button.action {
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 18px;
+            background: #16a34a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 6px 4px 0 0
+        }
+
+        button.action:disabled {
+            background: #9ca3af;
+            cursor: not-allowed
+        }
+
+        #feedback {
+            font-weight: bold;
+            margin-top: 12px
+        }
+
+        .timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: #15803d
+        }
+
+        .small {
+            color: #64748b;
+            font-size: 14px
+        }
+
+        .certificate {
+            display: none;
+            text-align: center;
+            border: 5px double #16a34a;
+            padding: 35px
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 25px
+        }
+
+        @media(max-width:700px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            header h1 {
+                font-size: 25px
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .container>*:not(#certificate),
+            header,
+            footer {
+                display: none !important
+            }
+
+            #certificate {
+                display: block !important;
+                box-shadow: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>💰 Curso de Educação Financeira</h1>
+        <p>Affordable Courses — Aprenda a compreender, organizar e planejar seu dinheiro.</p>
+    </header>
+
+    <div class="container">
+        <div class="panel">
+            <strong>Seu progresso</strong>
+            <p id="progressText">0 de 24 aulas concluídas</p>
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="layout">
+            <aside class="panel modules">
+                <h3>Conteúdo do curso</h3>
+                <div id="moduleList"></div>
+            </aside>
+            <main class="panel lesson" id="lessonArea">
+                <h2>Bem-vindo à Educação Financeira!</h2>
+                <p>Você vai aprender a organizar seu dinheiro, compreender gastos, planejar objetivos e tomar decisões
+                    financeiras mais conscientes.</p>
+                <button class="action" onclick="openLesson(0)">Começar primeira aula</button>
+            </main>
+        </div>
+
+        <div class="panel certificate" id="certificate">
+            <h1>🏆 CERTIFICADO DE CONCLUSÃO</h1>
+            <h2>Affordable Courses</h2>
+            <p>Certificamos que</p>
+            <input id="studentName" placeholder="Digite seu nome completo"
+                style="padding:12px;width:90%;max-width:400px">
+            <h2>concluiu o Curso de Educação Financeira</h2>
+            <p>Com dedicação e participação nas 24 aulas do programa.</p>
+            <p id="certDate"></p>
+            <p>Affordable Courses</p>
+            <button class="action" onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
+    </div>
+    <footer>Affordable Courses • Conhecimento que abre caminhos.</footer>
+
+    <script>
+        const lessons = [
+            [
+                ["O que é educação financeira?", "Educação financeira é o conhecimento necessário para compreender como o dinheiro funciona e tomar decisões conscientes. Ela envolve planejamento, consumo, poupança, crédito e objetivos. Não significa apenas ganhar muito dinheiro, mas aprender a administrar os recursos disponíveis.", "Qual é o principal objetivo da educação financeira?", ["Gastar todo o dinheiro", "Tomar decisões financeiras conscientes", "Comprar sempre o produto mais caro", "Evitar qualquer planejamento"], 1, "Educação financeira ajuda a tomar decisões conscientes."],
+                ["A relação entre dinheiro e escolhas", "O dinheiro é um recurso limitado. Cada escolha pode envolver abrir mão de outra possibilidade. Compreender prioridades ajuda a decidir o que é essencial, o que é importante e o que pode esperar.", "O que significa priorizar?", ["Comprar tudo imediatamente", "Escolher o que é mais importante primeiro", "Ignorar os limites do orçamento", "Gastar sem comparar"], 1, "Priorizar significa organizar escolhas conforme sua importância."],
+                ["Necessidades e desejos", "Necessidades são itens fundamentais para o cotidiano, como alimentação e moradia. Desejos são coisas que queremos, mas que podem esperar. A diferença depende do contexto e da situação de cada pessoa.", "Qual exemplo representa uma necessidade básica?", ["Alimentação", "Um videogame novo", "Uma coleção de acessórios", "Um item de luxo"], 0, "Alimentação é uma necessidade básica."],
+                ["Consumo consciente", "Consumir conscientemente significa avaliar utilidade, preço, qualidade, impacto e necessidade antes de comprar. Pesquisar e comparar opções pode evitar compras impulsivas e desperdício.", "Qual atitude representa consumo consciente?", ["Comprar sem pesquisar", "Avaliar necessidade e comparar preços", "Ignorar o orçamento", "Comprar apenas por influência de outras pessoas"], 1, "Comparar e avaliar antes de comprar ajuda a consumir melhor."]
+            ],
+            [
+                ["Receitas e despesas", "Receitas são valores que entram, como salário ou pagamento por um serviço. Despesas são valores que saem, como alimentação, transporte e contas. Registrar os dois ajuda a entender a situação financeira.", "O que é uma receita?", ["Um valor que entra", "Uma conta a pagar", "Uma dívida", "Um imposto"], 0, "Receita é o dinheiro que entra."],
+                ["Despesas fixas e variáveis", "Despesas fixas tendem a se repetir com valores semelhantes, como uma mensalidade. Despesas variáveis mudam conforme o consumo, como algumas contas de energia e alimentação.", "Qual é um exemplo de despesa fixa?", ["Uma mensalidade com valor definido", "Uma compra inesperada", "Um passeio eventual", "Um presente ocasional"], 0, "Uma mensalidade costuma ser uma despesa fixa."],
+                ["Montando um orçamento", "Um orçamento registra receitas e despesas previstas. Uma forma simples é listar quanto entra, quanto sai e quanto sobra. O orçamento precisa ser realista e pode ser ajustado conforme a rotina muda.", "Por que criar um orçamento?", ["Para ignorar gastos", "Para acompanhar entradas e saídas", "Para gastar mais sem controle", "Para eliminar todas as necessidades"], 1, "O orçamento ajuda a acompanhar o dinheiro."],
+                ["Saldo e fluxo financeiro", "O saldo é a diferença entre valores recebidos e gastos em determinado período. Se entram R$ 1.000 e saem R$ 750, o saldo é R$ 250. Acompanhar o fluxo permite perceber desequilíbrios.", "Se entram R$ 900 e saem R$ 650, qual é o saldo?", ["R$ 150", "R$ 200", "R$ 250", "R$ 300"], 2, "900 menos 650 é igual a R$ 250."]
+            ],
+            [
+                ["Metas financeiras", "Metas financeiras são objetivos que envolvem dinheiro, como comprar um computador ou custear um curso. Uma boa meta define o que se deseja, quanto custa e em quanto tempo se pretende alcançar.", "Qual informação ajuda a tornar uma meta clara?", ["Somente o desejo", "Valor necessário e prazo", "A opinião de desconhecidos", "Uma promessa de resultado garantido"], 1, "Valor e prazo ajudam a transformar um desejo em planejamento."],
+                ["Reserva de emergência", "Uma reserva de emergência é um valor guardado para despesas inesperadas. Ela deve ser acessível e adequada à realidade de cada pessoa. Sua construção costuma ser gradual, sem comprometer necessidades básicas.", "Para que serve uma reserva de emergência?", ["Comprar itens por impulso", "Lidar com imprevistos financeiros", "Garantir lucro elevado", "Substituir toda a renda"], 1, "A reserva ajuda a enfrentar imprevistos."],
+                ["Poupança e hábito de guardar", "Guardar dinheiro significa separar parte dos recursos para objetivos futuros. Mesmo quantias pequenas podem ajudar a desenvolver o hábito. O importante é considerar a realidade financeira e não deixar de atender necessidades essenciais.", "Qual atitude ajuda a criar o hábito de poupar?", ["Esperar sobrar muito dinheiro", "Planejar uma quantia possível de guardar", "Fazer dívidas para economizar", "Ignorar as despesas"], 1, "Uma quantia possível e planejada ajuda a criar consistência."],
+                ["Juros: o preço do tempo", "Juros são valores cobrados ou recebidos pelo uso do dinheiro ao longo do tempo. Em empréstimos, podem aumentar o total a pagar. Em aplicações, podem contribuir para o crescimento do valor investido, conforme as condições e riscos.", "Em um empréstimo, o que os juros geralmente representam?", ["Um desconto automático", "Um custo pelo dinheiro emprestado", "Um presente do banco", "Uma taxa sem relação com o tempo"], 1, "Juros são parte do custo de utilizar dinheiro emprestado."]
+            ],
+            [
+                ["Inflação e poder de compra", "Inflação é o aumento generalizado dos preços ao longo do tempo. Quando os preços sobem, a mesma quantia de dinheiro pode comprar menos produtos e serviços. O poder de compra representa o que o dinheiro consegue adquirir.", "O que pode acontecer quando os preços sobem?", ["O dinheiro sempre compra mais", "O poder de compra pode diminuir", "Todas as rendas aumentam automaticamente", "Os produtos ficam gratuitos"], 1, "A inflação pode reduzir o poder de compra."],
+                ["Bancos e contas", "Bancos e instituições financeiras oferecem serviços como contas, transferências, pagamentos e cartões. É importante conhecer tarifas, condições, limites e canais oficiais de atendimento antes de utilizar um serviço.", "O que é importante verificar ao escolher uma conta?", ["Somente a aparência do aplicativo", "Tarifas, serviços e condições", "A quantidade de anúncios", "Promessas de dinheiro fácil"], 1, "Condições e tarifas ajudam a comparar contas."],
+                ["Crédito e empréstimos", "Crédito permite utilizar dinheiro ou comprar agora com pagamento posterior. Empréstimos e financiamentos podem incluir juros, tarifas e outras condições. Antes de contratar, é importante entender o custo total e a capacidade de pagamento.", "O que deve ser analisado antes de contratar crédito?", ["Somente o valor da parcela", "Custo total, juros e capacidade de pagamento", "A cor do cartão", "A promessa de aprovação"], 1, "É necessário avaliar o custo total e a possibilidade de pagamento."],
+                ["Cartão e fatura", "Cartões podem facilitar pagamentos, mas compras no crédito geram uma fatura. Pagar o valor integral até o vencimento normalmente evita encargos do rotativo. É importante acompanhar gastos e limites para não assumir compromissos excessivos.", "O que é a fatura do cartão?", ["Uma lista de compras e valores a pagar", "Um comprovante de salário", "Uma conta de poupança", "Um investimento automático"], 0, "A fatura reúne os valores cobrados no período."]
+            ],
+            [
+                ["Dívidas e planejamento", "Uma dívida é uma obrigação de pagamento. Para organizá-la, é importante listar valores, vencimentos, juros e condições. Conversar com credores e avaliar acordos pode ajudar, mas é essencial compreender o compromisso antes de aceitar.", "Qual é um primeiro passo para organizar dívidas?", ["Ignorar cobranças", "Listar valores, vencimentos e juros", "Fazer novas dívidas sem avaliar", "Apagar o orçamento"], 1, "Conhecer as dívidas permite planejar os próximos passos."],
+                ["Fraudes financeiras", "Golpes podem utilizar mensagens falsas, promessas de retorno garantido e pedidos de dados pessoais. Desconfie de urgência exagerada, links desconhecidos e solicitações de senhas ou códigos. Confirme informações por canais oficiais.", "O que fazer diante de uma mensagem suspeita pedindo sua senha?", ["Enviar imediatamente", "Compartilhar o código com o remetente", "Não fornecer dados e verificar pelo canal oficial", "Repassar a mensagem a todos"], 2, "Nunca compartilhe senhas ou códigos; verifique por canais oficiais."],
+                ["Introdução aos investimentos", "Investir significa aplicar recursos buscando objetivos futuros. Cada investimento possui características de risco, liquidez, prazo e rentabilidade. Antes de considerar qualquer opção, é necessário compreender como funciona e avaliar se combina com os objetivos.", "O que significa liquidez?", ["A facilidade de transformar um investimento em dinheiro", "O valor de uma dívida", "A quantidade de anúncios", "A garantia de lucro"], 0, "Liquidez está relacionada à facilidade de resgatar o dinheiro."],
+                ["Risco e diversificação", "Risco é a possibilidade de um resultado diferente do esperado, inclusive perdas. Diversificação é distribuir recursos entre diferentes opções para evitar concentração. Ela não elimina riscos nem garante resultados positivos.", "A diversificação garante que nunca haverá perdas?", ["Sim, sempre", "Não, ela pode ajudar a distribuir riscos, mas não elimina perdas", "Sim, se houver muitos investimentos", "Somente em investimentos digitais"], 1, "Diversificar não elimina riscos nem garante lucro."]
+            ],
+            [
+                ["Planejamento de longo prazo", "Planejar o futuro envolve definir objetivos, prazos e recursos necessários. Mudanças na renda e nas despesas podem exigir ajustes. Revisar o plano periodicamente ajuda a manter o caminho realista.", "Por que revisar um planejamento financeiro?", ["Porque objetivos e condições podem mudar", "Para gastar sem acompanhar", "Para ignorar metas antigas", "Para evitar conhecer despesas"], 0, "A revisão permite adaptar o planejamento à realidade."],
+                ["Impostos e cidadania financeira", "Impostos são tributos utilizados para financiar serviços e atividades públicas. Conhecer obrigações e documentos ajuda a compreender a relação entre cidadãos, empresas e Estado. Regras podem variar conforme a situação.", "Qual é uma finalidade dos impostos?", ["Financiar serviços e atividades públicas", "Garantir lucro pessoal", "Eliminar todas as despesas", "Substituir o orçamento doméstico"], 0, "Impostos contribuem para financiar atividades públicas."],
+                ["Finanças pessoais na prática", "Uma rotina financeira simples pode incluir registrar gastos, conferir extratos, planejar compras e revisar metas. Ferramentas como planilhas ou aplicativos podem facilitar o acompanhamento, desde que sejam usadas com cuidado e segurança.", "Qual hábito ajuda a acompanhar as finanças?", ["Nunca conferir o extrato", "Registrar e revisar receitas e despesas", "Compartilhar senhas", "Comprar sem planejamento"], 1, "Registrar e revisar os movimentos ajuda a manter controle."],
+                ["Projeto final: seu plano financeiro", "Um plano financeiro reúne objetivos, receitas, despesas, prioridades e estratégias para lidar com imprevistos. Ele deve respeitar a realidade de cada pessoa. Educação financeira é um processo contínuo de aprendizagem e adaptação.", "Qual elemento não pode faltar em um plano financeiro?", ["Metas e acompanhamento do orçamento", "Promessas de enriquecimento rápido", "Gastos sem registro", "Empréstimos sem análise"], 0, "Um plano precisa de metas e acompanhamento do orçamento."]
+            ]
+        ];
+
+        const moduleNames = [
+            "1. Fundamentos financeiros",
+            "2. Organização do dinheiro",
+            "3. Metas e poupança",
+            "4. Bancos e crédito",
+            "5. Dívidas e investimentos",
+            "6. Planejamento financeiro"
+        ];
+
+        const TOTAL = 24, REQUIRED = 300, KEY = "ac_educacao_financeira_progress_v1";
+        let state;
+        try { state = JSON.parse(localStorage.getItem(KEY)) || { done: [], elapsed: {}, current: 0 } }
+        catch (e) { state = { done: [], elapsed: {}, current: 0 } }
+        let current = 0, selected = null, answered = false, interval = null;
+
+        function save() { localStorage.setItem(KEY, JSON.stringify(state)) }
+        function isDone(i) { return state.done.includes(i) }
+        function unlocked(i) { return i === 0 || isDone(i - 1) }
+        function seconds(i) { return state.elapsed[i] || 0 }
+        function formatTime(s) { let left = Math.max(0, REQUIRED - s); return Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") }
+        function firstIncomplete() { for (let i = 0; i < TOTAL; i++)if (!isDone(i)) return i; return TOTAL - 1 }
+
+        function renderModules() {
+            let html = "";
+            moduleNames.forEach((name, m) => {
+                let start = m * 4, finished = [0, 1, 2, 3].every(n => isDone(start + n));
+                html += `<h4>${name} ${finished ? "✓" : ""}</h4>`;
+                for (let j = 0; j < 4; j++) {
+                    let i = start + j;
+                    html += `<button class="${current === i ? "active" : ""}" ${unlocked(i) ? "" : "disabled"} onclick="openLesson(${i})">${isDone(i) ? "✓" : "○"} Aula ${j + 1}: ${lessons[m][j][0]}</button>`;
+                }
+            });
+            document.getElementById("moduleList").innerHTML = html;
+        }
+
+        function updateProgress() {
+            let count = state.done.length;
+            document.getElementById("progressText").textContent = count + " de 24 aulas concluídas";
+            document.getElementById("progressBar").style.width = (count / 24 * 100) + "%";
+            if (count === TOTAL) {
+                document.getElementById("certificate").style.display = "block";
+                document.getElementById("certDate").textContent = "Concluído em " + new Date().toLocaleDateString("pt-BR");
+            }
+        }
+
+        function stopTimer() { if (interval) { clearInterval(interval); interval = null } }
+
+        function openLesson(i) {
+            if (!unlocked(i)) return;
+            stopTimer(); current = i; selected = null; answered = false;
+            state.current = i; save(); renderModules(); updateProgress(); renderLesson();
+            interval = setInterval(() => {
+                if (!document.hidden && !isDone(current)) {
+                    state.elapsed[current] = Math.min(REQUIRED, seconds(current) + 1);
+                    save(); updateTimer();
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            let s = seconds(current);
+            document.getElementById("timer").textContent = isDone(current) ? "Concluída" : formatTime(s);
+            let ready = s >= REQUIRED;
+            document.getElementById("completeBtn").disabled = !(ready && answered);
+            document.getElementById("timerMessage").textContent = ready ?
+                "Tempo mínimo concluído. Responda corretamente ao exercício para finalizar." :
+                "Permaneça nesta aula até o contador chegar a zero.";
+        }
+
+        function renderLesson() {
+            let m = Math.floor(current / 4), n = current % 4, l = lessons[m][n];
+            let options = l[3].map((o, i) => `<label class="option"><input type="radio" name="answer" value="${i}" onchange="selected=${i}"> ${o}</label>`).join("");
+            document.getElementById("lessonArea").innerHTML = `
+<p class="small">${moduleNames[m]} • Aula ${n + 1} de 4</p>
+<h2>${l[0]}</h2>
+<div>${l[1].split(". ").map(p => "<p>" + p + ".</p>").join("")}</div>
+<div class="example"><strong>Para lembrar</strong><p>${l[5]}</p></div>
+<div class="question"><h3>Teste seus conhecimentos</h3><p>${l[2]}</p>${options}
+<button class="action" onclick="checkAnswer()">Verificar resposta</button>
+<div id="feedback"></div></div>
+<hr>
+<p><strong>Tempo mínimo desta aula:</strong></p>
+<div class="timer" id="timer">5:00</div>
+<p class="small" id="timerMessage"></p>
+<button class="action" id="completeBtn" disabled onclick="finishLesson()">Concluir aula e avançar</button>
+${current > 0 ? `<button class="action" style="background:#64748b" onclick="openLesson(${current - 1})">Aula anterior</button>` : ""}
+`;
+            updateTimer();
+        }
+
+        function checkAnswer() {
+            if (selected === null) {
+                document.getElementById("feedback").textContent = "Escolha uma alternativa primeiro.";
+                return;
+            }
+            let l = lessons[Math.floor(current / 4)][current % 4];
+            if (selected === l[4]) {
+                answered = true;
+                document.getElementById("feedback").textContent = "✓ Resposta correta! " + l[5];
+                document.getElementById("feedback").style.color = "#15803d";
+            } else {
+                document.getElementById("feedback").textContent = "Ainda não! Revise o conteúdo e tente novamente.";
+                document.getElementById("feedback").style.color = "#dc2626";
+            }
+            updateTimer();
+        }
+
+        function finishLesson() {
+            if (seconds(current) < REQUIRED || !answered) return;
+            if (!isDone(current)) state.done.push(current);
+            save(); stopTimer(); updateProgress(); renderModules();
+            if (state.done.length === TOTAL) {
+                document.getElementById("lessonArea").innerHTML = "<h2>Parabéns! Você concluiu as 24 aulas!</h2><p>Seu certificado está disponível abaixo.</p>";
+                document.getElementById("certificate").scrollIntoView({ behavior: "smooth" });
+                return;
+            }
+            let next = firstIncomplete();
+            document.getElementById("lessonArea").innerHTML = "<h2>✓ Aula concluída!</h2><p>Seu progresso foi salvo. Preparando a próxima aula...</p>";
+            setTimeout(() => openLesson(next), 900);
+        }
+
+        document.addEventListener("visibilitychange", () => { });
+        renderModules(); updateProgress();
+        if (state.done.length === TOTAL) {
+            document.getElementById("lessonArea").innerHTML = "<h2>Curso concluído!</h2><p>Seu certificado está disponível abaixo.</p>";
+        } else {
+            openLesson(firstIncomplete());
+        }
+    </script>
+</body>
+
+</html>

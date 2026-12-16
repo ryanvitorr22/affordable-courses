@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affordable Courses | Aprenda e evolua</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172b4d;
+            padding-bottom: 75px;
+        }
+
+        header {
+            background: #063b62;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 23px;
+        }
+
+        header p {
+            color: #c6e5f5;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .hero {
+            padding: 85px 7%;
+            background: linear-gradient(135deg, #063b62, #087eaa);
+            color: white;
+        }
+
+        .hero-conteudo {
+            max-width: 650px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: #ffffff20;
+            border: 1px solid #ffffff40;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .hero h2 {
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #e0f3ff;
+            max-width: 540px;
+        }
+
+        .botao {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 15px 25px;
+            background: white;
+            color: #063b62;
+            text-decoration: none;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            background: #dff5ff;
+            transform: translateY(-3px);
+        }
+
+        .secao {
+            padding: 65px 7%;
+        }
+
+        .titulo-secao {
+            margin-bottom: 12px;
+            font-size: 29px;
+        }
+
+        .descricao-secao {
+            color: #65758b;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 650px;
+        }
+
+        .grade {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 27px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px #0000000c;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px #00000015;
+        }
+
+        .icone {
+            font-size: 35px;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            color: #087eaa;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #65758b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 18px;
+            color: #087eaa;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .como-funciona {
+            background: #eaf3f9;
+        }
+
+        .passo {
+            border-top: 4px solid #087eaa;
+        }
+
+        .numero {
+            color: #087eaa;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .aviso {
+            margin-top: 25px;
+            padding: 18px;
+            background: #ffffff;
+            border-left: 4px solid #20b7a5;
+            border-radius: 8px;
+            color: #42536a;
+            line-height: 1.6;
+        }
+
+        .chamada {
+            margin: 20px 7% 65px;
+            padding: 55px 25px;
+            text-align: center;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(135deg, #063b62, #087eaa);
+        }
+
+        .chamada h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .chamada p {
+            color: #e0f3ff;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #052c49;
+            color: white;
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #c6e5f5;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background: linear-gradient(90deg, #20b7a5, #087eaa);
+            padding: 17px 5px;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 750px) {
+            .grade {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 65px 7%;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .secao {
+                padding: 45px 7%;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>Affordable Courses</h1>
+            <p>Conhecimento ao seu alcance.</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-conteudo">
+            <span class="etiqueta">📚 Educação acessível</span>
+
+            <h2>Seu futuro começa com conhecimento.</h2>
+
+            <p>
+                Descubra novas áreas, desenvolva habilidades
+                e encontre oportunidades para crescer pessoal
+                e profissionalmente.
+            </p>
+
+            <a href="cadastro.html" class="botao">Começar agora →</a>
+        </div>
+    </section>
+
+    <section class="secao">
+        <h2 class="titulo-secao">Explore nossas áreas</h2>
+
+        <p class="descricao-secao">
+            Encontre conhecimentos em diferentes áreas e descubra
+            qual caminho combina com seus objetivos.
+        </p>
+
+        <div class="grade">
+
+            <div class="card">
+                <div class="icone">💻</div>
+                <h3>Tecnologia</h3>
+                <p>
+                    Descubra programação, inteligência artificial,
+                    informática e ferramentas digitais.
+                </p>
+                <a href="cursos.html">Conhecer cursos →</a>
+            </div>
+
+            <div class="card">
+                <div class="icone">🧠</div>
+                <h3>Desenvolvimento pessoal</h3>
+                <p>
+                    Explore psicologia, comunicação,
+                    saúde e desenvolvimento de habilidades.
+                </p>
+                <a href="cursos.html">Conhecer cursos →</a>
+            </div>
+
+            <div class="card">
+                <div class="icone">📈</div>
+                <h3>Negócios e carreira</h3>
+                <p>
+                    Conheça empreendedorismo, marketing,
+                    gestão e educação financeira.
+                </p>
+                <a href="cursos.html">Conhecer cursos →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="secao como-funciona">
+        <h2 class="titulo-secao">Como funciona?</h2>
+
+        <p class="descricao-secao">
+            Começar a estudar é simples. Escolha o conteúdo
+            que deseja e siga as etapas.
+        </p>
+
+        <div class="grade">
+
+            <div class="card passo">
+                <div class="numero">01</div>
+                <h3>Escolha seu curso</h3>
+                <p>
+                    Explore o catálogo e encontre o curso
+                    que deseja conhecer.
+                </p>
+            </div>
+
+            <div class="card passo">
+                <div class="numero">02</div>
+                <h3>Realize o pagamento</h3>
+                <p>
+                    Confira as informações e faça o pagamento
+                    pelo meio disponibilizado na plataforma.
+                </p>
+            </div>
+
+            <div class="card passo">
+                <div class="numero">03</div>
+                <h3>Acesse seu curso</h3>
+                <p>
+                    Após a confirmação do pagamento,
+                    o acesso ao conteúdo adquirido será liberado.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="aviso">
+            🔒 <strong>Acesso protegido:</strong>
+            os conteúdos dos cursos são liberados somente
+            após a confirmação do pagamento correspondente.
+        </div>
+    </section>
+
+    <section class="secao">
+        <h2 class="titulo-secao">Por que escolher a Affordable Courses?</h2>
+
+        <p class="descricao-secao">
+            Uma plataforma pensada para facilitar sua jornada
+            de aprendizado.
+        </p>
+
+        <div class="grade">
+
+            <div class="card">
+                <div class="icone">🎯</div>
+                <h3>Aprendizado direcionado</h3>
+                <p>
+                    Explore conteúdos de acordo com seus interesses
+                    e objetivos.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icone">💡</div>
+                <h3>Novas possibilidades</h3>
+                <p>
+                    Descubra conhecimentos que podem ajudar
+                    no seu desenvolvimento.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icone">🔐</div>
+                <h3>Conta individual</h3>
+                <p>
+                    Tenha uma conta para acompanhar os cursos
+                    adquiridos e seus acessos.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="chamada">
+        <h2>Seu próximo passo começa aqui.</h2>
+
+        <p>
+            Explore nosso catálogo e encontre
+            uma nova oportunidade de aprendizado.
+        </p>
+
+        <a href="cursos.html" class="botao">
+            Explorar catálogo →
+        </a>
+    </section>
+
+    <footer>
+        <h3>Affordable Courses</h3>
+        <p>Conhecimento ao seu alcance.</p>
+        <p>© 2026 Affordable Courses. Todos os direitos reservados.</p>
+    </footer>
+
+    <nav>
+        <a href="index.html">⌂ Início</a>
+        <a href="cursos.html">▤ Cursos</a>
+        <a href="cadastro.html" id="linkAcesso">♙ Cadastro</a>
+    </nav>
+
+    <script type="module">
+        import { supabase } from "./supabase.js";
+
+        const { data: { session } } = await supabase.auth.getSession();
+
+        const linkCadastro = document.getElementById("linkAcesso");
+        const botaoPrincipal = document.querySelector(".hero .botao");
+
+        if (session) {
+            if (linkCadastro) {
+                linkCadastro.href = "conta.html";
+                linkCadastro.textContent = "♙ Minha conta";
+            }
+
+            if (botaoPrincipal) {
+                botaoPrincipal.href = "conta.html";
+                botaoPrincipal.textContent = "Minha conta";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psicologia | Affordable Courses</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            color: #192b45
+        }
+
+        header {
+            background: #102c59;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px
+        }
+
+        .logo {
+            font-weight: bold;
+            letter-spacing: 1px
+        }
+
+        header a {
+            color: white;
+            text-decoration: none
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102c59, #1765a9);
+            color: white;
+            padding: 45px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin: 12px 0
+        }
+
+        .hero p {
+            max-width: 570px;
+            line-height: 1.7;
+            color: #dceaff
+        }
+
+        .pixel {
+            font-size: 85px;
+            filter: drop-shadow(4px 4px #0b2145)
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 0 18px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 13px
+        }
+
+        .stat,
+        .module,
+        .panel {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px #17233d0c
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 22px;
+            color: #1765a9;
+            margin-bottom: 5px
+        }
+
+        .stat small {
+            color: #718096
+        }
+
+        h2 {
+            margin-bottom: 12px
+        }
+
+        .section-heading {
+            margin: 35px 0 18px
+        }
+
+        .section-heading p {
+            color: #718096;
+            line-height: 1.5
+        }
+
+        .progress {
+            height: 10px;
+            background: #e5eaf1;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: #2686d1;
+            transition: .3s
+        }
+
+        .module {
+            margin: 17px 0
+        }
+
+        .module h3 {
+            color: #153d70;
+            margin-bottom: 7px
+        }
+
+        .module-desc {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 15px
+        }
+
+        .lesson {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid #e6ebf2;
+            border-radius: 10px;
+            margin-top: 9px
+        }
+
+        .lesson-info {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .lesson-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f3ff;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            flex-shrink: 0
+        }
+
+        .lesson small {
+            display: block;
+            color: #8190a5;
+            margin-top: 5px
+        }
+
+        button,
+        .btn {
+            background: #1765a9;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 15px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block
+        }
+
+        button:disabled {
+            background: #dfe5ed;
+            color: #8290a2;
+            cursor: not-allowed
+        }
+
+        .locked {
+            opacity: .55
+        }
+
+        .screen {
+            display: none
+        }
+
+        .screen.active {
+            display: block
+        }
+
+        .back {
+            background: #e8f1fa;
+            color: #15538b;
+            margin-bottom: 18px
+        }
+
+        .lesson-top {
+            background: #102c59;
+            color: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 20px
+        }
+
+        .lesson-top p {
+            color: #d4e6fa;
+            margin-top: 8px;
+            line-height: 1.6
+        }
+
+        .timer-box {
+            background: #eaf4ff;
+            padding: 17px;
+            border-radius: 12px;
+            margin: 18px 0
+        }
+
+        .timer-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1765a9
+        }
+
+        .article {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            line-height: 1.8;
+            box-shadow: 0 3px 15px #17233d0c
+        }
+
+        .article h2 {
+            color: #153d70;
+            margin: 22px 0 10px
+        }
+
+        .article h3 {
+            margin: 18px 0 7px;
+            color: #1765a9
+        }
+
+        .article p {
+            margin: 9px 0
+        }
+
+        .article ul {
+            padding-left: 22px;
+            margin: 10px 0
+        }
+
+        .example {
+            background: #eaf4ff;
+            border-left: 4px solid #287ec0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0
+        }
+
+        .quiz {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            margin-top: 20px
+        }
+
+        .quiz label {
+            display: block;
+            padding: 12px;
+            background: #f2f6fb;
+            border-radius: 8px;
+            margin: 9px 0;
+            cursor: pointer
+        }
+
+        .quiz input {
+            margin-right: 8px
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            display: none
+        }
+
+        .feedback.good {
+            display: block;
+            background: #e1f7e9;
+            color: #176336
+        }
+
+        .feedback.bad {
+            display: block;
+            background: #fff0e8;
+            color: #9a431d
+        }
+
+        .notice {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 10px;
+            line-height: 1.5
+        }
+
+        .certificate {
+            background: white;
+            border: 8px double #1765a9;
+            padding: 35px;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.8
+        }
+
+        .certificate h1 {
+            color: #1765a9;
+            margin: 15px 0
+        }
+
+        input[type=text] {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd7e5;
+            border-radius: 8px;
+            margin: 10px 0 15px;
+            font-size: 16px
+        }
+
+        footer {
+            text-align: center;
+            background: #102c59;
+            color: #dceaff;
+            padding: 24px;
+            margin-top: 45px;
+            font-size: 13px
+        }
+
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 30px
+            }
+
+            .pixel {
+                font-size: 65px
+            }
+
+            .lesson {
+                align-items: flex-start
+            }
+
+            .lesson button {
+                padding: 9px;
+                font-size: 12px
+            }
+        }
+
+        @media print {
+
+            header,
+            .hero,
+            .container,
+            .no-print,
+            footer {
+                display: none !important
+            }
+
+            body {
+                background: white
+            }
+
+            #certificatePrint {
+                display: block !important
+            }
+
+            .certificate {
+                margin: 30px;
+                border: 8px double #1765a9
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">AFFORDABLE COURSES</div>
+        <a href="cursos.html">← Voltar aos cursos</a>
+    </header>
+
+    <section class="hero">
+        <div>
+            <span>CURSO INTRODUTÓRIO</span>
+            <h1>Psicologia 🧠</h1>
+            <p>Explore a mente humana, compreenda as emoções, conheça o comportamento e descubra os fundamentos
+                científicos da psicologia.</p>
+        </div>
+        <div class="pixel">🧠</div>
+    </section>
+
+    <main class="container">
+
+        <section id="catalogScreen" class="screen active">
+            <div class="stats">
+                <div class="stat"><strong>24</strong><small>Aulas planejadas</small></div>
+                <div class="stat"><strong>6</strong><small>Módulos</small></div>
+                <div class="stat"><strong>5 min</strong><small>Tempo mínimo por aula</small></div>
+                <div class="stat"><strong id="completedCount">0/24</strong><small>Aulas concluídas</small></div>
+            </div>
+
+            <div class="panel" style="margin-top:18px">
+                <strong>Seu progresso</strong>
+                <div class="progress">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="notice" id="progressText">Você ainda não concluiu nenhuma aula.</p>
+            </div>
+
+            <div class="section-heading">
+                <h2>Conteúdo do curso</h2>
+                <p>Estude cada aula, responda ao quiz e avance para a próxima etapa.</p>
+            </div>
+
+            <div id="modules"></div>
+
+            <div class="panel" style="margin-top:25px;text-align:center">
+                <h2>Finalizou todas as aulas?</h2>
+                <p class="notice">Depois de concluir os 24 conteúdos e suas avaliações, seu certificado ficará
+                    disponível.</p>
+                <button id="certificateButton" onclick="openCertificate()" disabled style="margin-top:15px">🔒
+                    Certificado bloqueado</button>
+            </div>
+        </section>
+
+        <section id="lessonScreen" class="screen">
+            <button class="back" onclick="goCatalog()">← Voltar ao conteúdo</button>
+            <div class="lesson-top">
+                <span id="lessonModule"></span>
+                <h1 id="lessonTitle" style="margin-top:10px"></h1>
+                <p id="lessonIntro"></p>
+            </div>
+
+            <div class="timer-box">
+                <strong>⏳ Tempo de estudo desta aula</strong>
+                <div class="timer-number" id="timer">05:00</div>
+                <div class="progress">
+                    <div class="progress-fill" id="timerProgress"></div>
+                </div>
+                <p class="notice" id="timerMessage">Estude por pelo menos 5 minutos para liberar a conclusão.</p>
+            </div>
+
+            <article class="article" id="lessonContent"></article>
+
+            <div class="quiz">
+                <h2>📝 Teste seus conhecimentos</h2>
+                <p id="questionText"></p>
+                <div id="answers"></div>
+                <div id="quizFeedback" class="feedback"></div>
+                <button id="checkButton" onclick="checkAnswer()">Corrigir resposta</button>
+                <p class="notice">Você precisa acertar a questão e completar o tempo mínimo para concluir esta aula.</p>
+            </div>
+
+            <div class="panel" style="margin-top:18px">
+                <button id="finishButton" onclick="finishLesson()" disabled>Concluir aula e avançar →</button>
+                <p class="notice" id="finishMessage">Complete os 5 minutos e acerte o quiz para continuar.</p>
+            </div>
+        </section>
+
+        <section id="certificateScreen" class="screen">
+            <button class="back" onclick="goCatalog()">← Voltar ao curso</button>
+            <div class="panel">
+                <h2>🏆 Sua conquista!</h2>
+                <p>Parabéns por concluir o curso. Informe seu nome para personalizar seu certificado.</p>
+                <input type="text" id="studentName" placeholder="Digite seu nome completo">
+                <button onclick="generateCertificate()">Gerar certificado</button>
+            </div>
+            <div id="certificatePrint" class="certificate" style="display:none">
+                <div style="font-size:13px;letter-spacing:3px">AFFORDABLE COURSES</div>
+                <div style="font-size:50px;margin:15px">🏆</div>
+                <h1>CERTIFICADO DE CONCLUSÃO</h1>
+                <p>Certificamos que</p>
+                <h2 id="certificateName" style="font-size:28px;color:#153d70"></h2>
+                <p>concluiu o curso livre introdutório de</p>
+                <h2>PSICOLOGIA</h2>
+                <p>com estudos sobre mente, comportamento, emoções, aprendizagem e relações humanas.</p>
+                <p style="margin-top:25px">Data de conclusão: <strong id="certificateDate"></strong></p>
+                <p>Código de registro: <strong id="certificateCode"></strong></p>
+                <p style="margin-top:35px">AFFORDABLE COURSES</p>
+                <small>Documento de conclusão de curso livre. Não equivale a diploma de graduação ou habilitação
+                    profissional.</small>
+            </div>
+            <button class="no-print" id="printButton" onclick="window.print()" style="display:none;margin-top:18px">📄
+                Imprimir / Salvar em PDF</button>
+        </section>
+
+    </main>
+
+    <footer>© 2026 Affordable Courses — Conhecimento que transforma.</footer>
+
+    <script>
+        const modules = [
+            {
+                name: "Módulo 01 — Introdução à Psicologia",
+                description: "História, fundamentos e métodos científicos.",
+                lessons: [
+                    {
+                        title: "O que é Psicologia?",
+                        intro: "Descubra o que a psicologia estuda e por que ela é considerada uma ciência.",
+                        sections: [
+                            ["A definição de psicologia", "A psicologia é a ciência que estuda o comportamento e os processos mentais. Ela investiga como as pessoas pensam, sentem, aprendem, percebem o ambiente e se relacionam."],
+                            ["O que são processos mentais?", "São atividades internas, como memória, atenção, pensamento, percepção, linguagem, emoções e tomada de decisões. Nem todos esses processos podem ser observados diretamente, por isso os pesquisadores utilizam métodos para estudá-los."],
+                            ["O comportamento humano", "Comportamento é aquilo que uma pessoa faz ou expressa em determinada situação. Ele pode ser influenciado pela história de vida, pelo ambiente, pela cultura, pelas relações e por fatores biológicos."],
+                            ["Psicologia no cotidiano", "A psicologia aparece em escolas, hospitais, empresas, pesquisas, esportes e relações sociais. Ela ajuda a compreender questões humanas, mas não permite descobrir automaticamente o que alguém pensa apenas olhando para a pessoa."]
+                        ],
+                        example: "Duas pessoas recebem a mesma notícia. Uma fica animada e outra preocupada. Suas experiências anteriores, expectativas e interpretações podem contribuir para respostas diferentes.",
+                        question: "Qual é o principal objeto de estudo da psicologia?",
+                        answers: ["Somente os sonhos", "O comportamento e os processos mentais", "Apenas doenças", "Somente a inteligência"],
+                        correct: 1,
+                        explanation: "A psicologia investiga o comportamento e os processos mentais em diferentes contextos."
+                    },
+                    {
+                        title: "História da Psicologia",
+                        intro: "Conheça algumas ideias e acontecimentos que contribuíram para o surgimento da psicologia científica.",
+                        sections: [
+                            ["Antes da psicologia científica", "Durante séculos, questões sobre pensamento, conhecimento, emoções e comportamento foram discutidas pela filosofia. Pensadores procuravam compreender a natureza humana por meio da reflexão."],
+                            ["O surgimento de uma área científica", "No século XIX, a psicologia começou a desenvolver métodos próprios de investigação. Em 1879, Wilhelm Wundt organizou um laboratório de psicologia experimental em Leipzig, frequentemente apontado como um marco da psicologia científica."],
+                            ["Novas escolas de pensamento", "Ao longo do tempo surgiram diferentes perspectivas, como estruturalismo, funcionalismo, behaviorismo, Gestalt, psicanálise e abordagens cognitivas e humanistas. Cada uma enfatizou aspectos diferentes da experiência humana."],
+                            ["A psicologia atual", "Hoje a área reúne diversas teorias e métodos de pesquisa. Nenhuma perspectiva isolada explica toda a complexidade humana."]
+                        ],
+                        example: "Para estudar a memória, um pesquisador pode investigar como a repetição, o sono e a atenção influenciam a aprendizagem.",
+                        question: "Qual acontecimento é frequentemente considerado um marco da psicologia científica?",
+                        answers: ["A criação da internet", "O laboratório de Wundt em 1879", "A invenção do telefone", "A primeira universidade"],
+                        correct: 1,
+                        explanation: "O laboratório organizado por Wilhelm Wundt em Leipzig, em 1879, é um marco histórico da psicologia experimental."
+                    },
+                    {
+                        title: "Métodos de estudo e pesquisa",
+                        intro: "Entenda como pesquisadores investigam questões sobre a mente e o comportamento.",
+                        sections: [
+                            ["Observação científica", "A observação procura registrar comportamentos de maneira organizada, definindo o que será observado e em qual contexto. Ela precisa evitar conclusões precipitadas."],
+                            ["Entrevistas e questionários", "Esses instrumentos permitem coletar relatos e opiniões. A qualidade das perguntas, a seleção dos participantes e a interpretação dos resultados influenciam as conclusões."],
+                            ["Experimentos", "Experimentos permitem testar hipóteses em condições planejadas. Pesquisadores controlam variáveis sempre que possível e comparam resultados."],
+                            ["Ética na pesquisa", "Pesquisas com pessoas devem respeitar dignidade, privacidade, consentimento e normas éticas. Dados pessoais precisam ser protegidos."]
+                        ],
+                        example: "Uma pesquisa pode investigar se pausas durante o estudo estão associadas à concentração. Para isso, os pesquisadores definem medidas e comparam resultados com cuidado.",
+                        question: "Por que a psicologia utiliza métodos científicos?",
+                        answers: ["Para confirmar qualquer opinião", "Para investigar hipóteses com procedimentos organizados", "Para prever exatamente todas as atitudes", "Para evitar observar dados"],
+                        correct: 1,
+                        explanation: "Métodos científicos ajudam a produzir conhecimento fundamentado em evidências."
+                    },
+                    {
+                        title: "Principais áreas da Psicologia",
+                        intro: "Conheça campos de atuação e pesquisa da psicologia.",
+                        sections: [
+                            ["Psicologia clínica", "Trabalha com avaliação psicológica, prevenção e acompanhamento de questões relacionadas à saúde mental, dentro da formação e das normas profissionais."],
+                            ["Psicologia escolar e educacional", "Estuda processos de aprendizagem, desenvolvimento, convivência e relações dentro dos ambientes educativos."],
+                            ["Psicologia organizacional", "Investiga relações de trabalho, liderança, bem-estar, seleção, desenvolvimento e cultura organizacional."],
+                            ["Outras áreas", "Existem também psicologia social, do esporte, jurídica, hospitalar, do trânsito, neuropsicologia e pesquisa acadêmica."]
+                        ],
+                        example: "Uma psicóloga escolar pode colaborar com professores e famílias para compreender dificuldades de aprendizagem e melhorar o ambiente educativo.",
+                        question: "Qual área estuda relações e comportamentos no ambiente de trabalho?",
+                        answers: ["Psicologia organizacional", "Psicologia do esporte", "Psicologia do trânsito", "Psicologia jurídica"],
+                        correct: 0,
+                        explanation: "A psicologia organizacional estuda fenômenos humanos nas organizações e no trabalho."
+                    }
+                ]
+            },
+            {
+                name: "Módulo 02 — A mente humana",
+                description: "Pensamento, consciência, memória e percepção.",
+                lessons: [
+                    {
+                        title: "Pensamento e consciência",
+                        intro: "Explore como pensamos e como percebemos nossas próprias experiências.",
+                        sections: [
+                            ["O pensamento", "Pensar envolve organizar informações, criar relações, resolver problemas, imaginar possibilidades e tomar decisões."],
+                            ["Consciência", "A consciência está relacionada à experiência subjetiva e à percepção de si e do ambiente. Ela pode variar em atenção e clareza."],
+                            ["Atenção consciente", "Nem tudo que acontece ao nosso redor recebe atenção. A mente seleciona informações, especialmente quando há muitas coisas acontecendo ao mesmo tempo."],
+                            ["Pensamento crítico", "Questionar fontes, comparar evidências e reconhecer incertezas ajuda a evitar conclusões precipitadas."]
+                        ],
+                        example: "Ao atravessar uma rua movimentada, a pessoa precisa selecionar informações importantes, como veículos, sinais e movimento de pedestres.",
+                        question: "O pensamento também participa de qual atividade?",
+                        answers: ["Somente respirar", "Resolver problemas e tomar decisões", "Apenas dormir", "Somente ouvir sons"],
+                        correct: 1,
+                        explanation: "O pensamento participa de atividades como planejamento, solução de problemas e decisões."
+                    },
+                    {
+                        title: "Memória e aprendizagem",
+                        intro: "Descubra como informações são adquiridas, armazenadas e recuperadas.",
+                        sections: [
+                            ["O que é memória?", "Memória é o conjunto de processos envolvidos na codificação, armazenamento e recuperação de informações. Ela não funciona como uma gravação perfeita."],
+                            ["Memória de trabalho", "Ajuda a manter e manipular informações por um período curto, como lembrar instruções enquanto realiza uma tarefa."],
+                            ["Memória de longo prazo", "Permite conservar conhecimentos, experiências e habilidades por períodos prolongados. Pode envolver lembranças conscientes e habilidades aprendidas."],
+                            ["Aprendizagem", "Aprender envolve mudanças relativamente duradouras no conhecimento ou no comportamento. Prática distribuída, sono e recuperação ativa podem ajudar no estudo."]
+                        ],
+                        example: "Ao aprender uma palavra em outro idioma, você pode reconhecê-la inicialmente, praticá-la em frases e depois recuperá-la sem consultar a tradução.",
+                        question: "Quais são três processos importantes da memória?",
+                        answers: ["Comer, dormir e andar", "Codificação, armazenamento e recuperação", "Correr, pular e falar", "Ouvir, respirar e enxergar"],
+                        correct: 1,
+                        explanation: "Codificação, armazenamento e recuperação são processos centrais da memória."
+                    },
+                    {
+                        title: "Atenção e concentração",
+                        intro: "Entenda como selecionamos informações e mantemos o foco.",
+                        sections: [
+                            ["Atenção seletiva", "Permite priorizar alguns estímulos enquanto outros recebem menos atenção."],
+                            ["Atenção sustentada", "É a capacidade de manter o foco em uma atividade por determinado período."],
+                            ["Distrações", "Notificações, ruídos, cansaço e tarefas simultâneas podem competir pelos recursos de atenção."],
+                            ["Estratégias de estudo", "Organizar o ambiente, dividir tarefas e fazer pausas planejadas pode facilitar a concentração."]
+                        ],
+                        example: "Uma pessoa estudando em uma sala silenciosa pode perceber que consegue acompanhar um texto com menos interrupções.",
+                        question: "A atenção seletiva permite:",
+                        answers: ["Priorizar certos estímulos", "Guardar todas as memórias para sempre", "Impedir qualquer distração", "Controlar os pensamentos de outras pessoas"],
+                        correct: 0,
+                        explanation: "A atenção seletiva prioriza algumas informações em meio a muitos estímulos."
+                    },
+                    {
+                        title: "Percepção e interpretação",
+                        intro: "Descubra como o cérebro organiza informações dos sentidos.",
+                        sections: [
+                            ["Sensação e percepção", "Sensação envolve a captação de estímulos pelos sistemas sensoriais. Percepção envolve organizar e interpretar essas informações."],
+                            ["Influência do contexto", "Experiências, expectativas e contexto podem influenciar a maneira como interpretamos uma situação."],
+                            ["Ilusões perceptivas", "Algumas imagens e situações mostram que nossa percepção pode ser influenciada pela organização dos estímulos."],
+                            ["Diferenças individuais", "Duas pessoas podem interpretar uma situação de formas diferentes sem que uma delas esteja necessariamente mentindo."]
+                        ],
+                        example: "Uma frase ambígua pode parecer positiva ou negativa dependendo do contexto em que foi dita.",
+                        question: "Qual é a diferença geral entre sensação e percepção?",
+                        answers: ["São exatamente a mesma coisa", "Sensação capta estímulos; percepção os organiza e interpreta", "Percepção acontece apenas durante o sono", "Sensação depende somente da memória"],
+                        correct: 1,
+                        explanation: "A sensação envolve a captação de estímulos; a percepção organiza e interpreta essas informações."
+                    }
+                ]
+            },
+            {
+                name: "Módulo 03 — Emoções e comportamento",
+                description: "Emoções, motivação e relações humanas.",
+                lessons: [
+                    {
+                        title: "O mundo das emoções",
+                        intro: "Conheça a função das emoções e sua relação com a experiência humana.",
+                        sections: [
+                            ["O que são emoções?", "Emoções são respostas complexas que envolvem experiências subjetivas, alterações corporais, interpretações e tendências de ação."],
+                            ["Funções emocionais", "Emoções podem ajudar a identificar situações importantes, orientar decisões e comunicar estados internos. Sua função depende do contexto."],
+                            ["Emoções básicas e complexidade", "Alegria, medo, tristeza, raiva e surpresa são exemplos frequentemente estudados. A experiência emocional humana, porém, é muito mais variada."],
+                            ["Regulação emocional", "Regular emoções não significa eliminá-las. Pode envolver reconhecer o que se sente, compreender a situação e escolher como responder."]
+                        ],
+                        example: "Sentir nervosismo antes de uma apresentação pode indicar que aquela situação é importante. Preparação e respiração tranquila podem ajudar a lidar com o momento.",
+                        question: "Regular emoções significa:",
+                        answers: ["Nunca sentir emoções", "Reconhecer e lidar com emoções de maneira adequada", "Esconder tudo o que sente", "Controlar os sentimentos de outras pessoas"],
+                        correct: 1,
+                        explanation: "Regulação emocional envolve reconhecer e lidar com experiências emocionais, não eliminá-las."
+                    },
+                    {
+                        title: "Motivação e objetivos",
+                        intro: "Entenda fatores que influenciam a iniciativa e a persistência.",
+                        sections: [
+                            ["O que é motivação?", "Motivação envolve processos que iniciam, direcionam e sustentam comportamentos orientados a objetivos."],
+                            ["Motivação intrínseca", "Ocorre quando a atividade é realizada pelo interesse, satisfação ou curiosidade que ela proporciona."],
+                            ["Motivação extrínseca", "Está relacionada a consequências externas, como recompensas, reconhecimento ou exigências."],
+                            ["Metas e persistência", "Objetivos claros e divididos em etapas podem facilitar o planejamento e o acompanhamento do progresso."]
+                        ],
+                        example: "Uma pessoa pode estudar programação por curiosidade e também porque deseja conquistar oportunidades profissionais.",
+                        question: "A motivação intrínseca está mais relacionada a:",
+                        answers: ["Interesse e satisfação na própria atividade", "Somente recompensas financeiras", "Medo de punição", "Pressão de outras pessoas"],
+                        correct: 0,
+                        explanation: "A motivação intrínseca nasce do interesse ou satisfação na atividade."
+                    },
+                    {
+                        title: "Comportamento humano",
+                        intro: "Investigue como fatores pessoais e ambientais influenciam ações.",
+                        sections: [
+                            ["O que influencia o comportamento?", "Comportamentos podem ser influenciados por fatores biológicos, experiências, aprendizagem, cultura, ambiente e relações."],
+                            ["Aprendizagem por consequências", "Consequências podem influenciar a frequência futura de comportamentos. Esse tema é estudado na análise do comportamento."],
+                            ["Hábitos", "Hábitos são padrões que podem se tornar mais automáticos com repetição e contexto. Mudanças podem exigir planejamento e consistência."],
+                            ["Contexto importa", "Uma ação isolada não explica toda a personalidade ou intenção de alguém. É importante observar padrões e circunstâncias."]
+                        ],
+                        example: "Uma pessoa pode criar o hábito de revisar o conteúdo sempre depois da aula porque associa aquele horário a uma rotina de estudo.",
+                        question: "O comportamento humano é influenciado:",
+                        answers: ["Por um único fator em todas as situações", "Por diversos fatores e pelo contexto", "Somente pela genética", "Somente pelas amizades"],
+                        correct: 1,
+                        explanation: "O comportamento resulta da interação de diversos fatores, incluindo ambiente e experiência."
+                    },
+                    {
+                        title: "Psicologia das relações sociais",
+                        intro: "Compreenda como pessoas influenciam e são influenciadas por grupos.",
+                        sections: [
+                            ["Influência social", "Opiniões e comportamentos podem ser influenciados por normas, grupos, relações e expectativas sociais."],
+                            ["Conformidade", "É a mudança de comportamento ou opinião em resposta à pressão real ou percebida de um grupo."],
+                            ["Empatia", "Envolve tentar compreender a perspectiva e a experiência de outra pessoa. Não significa necessariamente concordar com ela."],
+                            ["Comunicação", "Escuta, clareza, respeito e contexto são importantes para relações mais saudáveis."]
+                        ],
+                        example: "Em uma atividade em grupo, alguém pode mudar sua opinião após ouvir argumentos diferentes. Isso pode ocorrer por reflexão ou pressão social.",
+                        question: "Empatia envolve:",
+                        answers: ["Concordar com tudo", "Tentar compreender a perspectiva de outra pessoa", "Saber exatamente o que alguém pensa", "Evitar qualquer conversa"],
+                        correct: 1,
+                        explanation: "Empatia envolve compreender a perspectiva e a experiência de outra pessoa."
+                    }
+                ]
+            },
+            {
+                name: "Módulo 04 — Personalidade e desenvolvimento",
+                description: "Personalidade, desenvolvimento e diferenças individuais.",
+                lessons: [
+                    {
+                        title: "Personalidade",
+                        intro: "Conheça conceitos e teorias usadas para estudar diferenças individuais.",
+                        sections: [
+                            ["O que é personalidade?", "Personalidade é um conjunto de padrões relativamente consistentes de pensamentos, emoções e comportamentos, que também podem variar conforme o contexto."],
+                            ["Traços de personalidade", "Modelos científicos investigam características individuais. Um exemplo conhecido é o modelo dos Cinco Grandes Fatores: abertura, conscienciosidade, extroversão, amabilidade e neuroticismo."],
+                            ["Personalidade e contexto", "Uma pessoa pode agir de maneiras diferentes em situações diferentes. Um comportamento isolado não permite definir toda a personalidade."],
+                            ["Avaliação responsável", "Instrumentos psicológicos precisam ser utilizados por profissionais qualificados, respeitando critérios técnicos e éticos."]
+                        ],
+                        example: "Alguém pode ser bastante comunicativo entre amigos e mais reservado em uma apresentação formal.",
+                        question: "O modelo dos Cinco Grandes Fatores estuda:",
+                        answers: ["Cinco tipos fixos de pessoas", "Dimensões de traços de personalidade", "Somente inteligência", "Apenas emoções negativas"],
+                        correct: 1,
+                        explanation: "O modelo investiga cinco grandes dimensões de traços, não cinco categorias rígidas de pessoas."
+                    },
+                    {
+                        title: "Desenvolvimento humano",
+                        intro: "Estude transformações ao longo das diferentes fases da vida.",
+                        sections: [
+                            ["Desenvolvimento ao longo da vida", "O desenvolvimento humano envolve mudanças físicas, cognitivas, emocionais e sociais desde a infância até a velhice."],
+                            ["Infância", "Experiências, relações, linguagem e oportunidades de aprendizagem participam do desenvolvimento infantil."],
+                            ["Adolescência", "É uma fase de mudanças importantes, exploração de identidade, desenvolvimento social e transformações biológicas."],
+                            ["Vida adulta e envelhecimento", "Aprendizagens, relações, responsabilidades e mudanças físicas continuam ao longo da vida. O desenvolvimento não termina na juventude."]
+                        ],
+                        example: "Uma criança pode aprender uma habilidade com apoio de adultos e, com prática, realizá-la de forma cada vez mais independente.",
+                        question: "O desenvolvimento humano acontece:",
+                        answers: ["Somente na infância", "Ao longo de toda a vida", "Somente na adolescência", "Apenas na velhice"],
+                        correct: 1,
+                        explanation: "O desenvolvimento envolve mudanças e aprendizagens durante toda a vida."
+                    },
+                    {
+                        title: "Diferenças individuais",
+                        intro: "Entenda por que pessoas podem apresentar maneiras diferentes de pensar e agir.",
+                        sections: [
+                            ["Diversidade humana", "Pessoas possuem histórias, experiências, características e contextos diferentes. Isso contribui para diferentes formas de interpretar situações."],
+                            ["Habilidades e interesses", "Interesses e habilidades podem se desenvolver com oportunidades, prática, apoio e experiência."],
+                            ["Cultura e ambiente", "Valores, costumes, condições sociais e ambientes influenciam experiências e comportamentos."],
+                            ["Evitar estereótipos", "Não é correto presumir capacidades ou personalidade de alguém apenas por sua aparência, origem ou pertencimento a um grupo."]
+                        ],
+                        example: "Duas pessoas podem aprender melhor com estratégias diferentes: uma prefere esquemas visuais, enquanto outra gosta de discutir o conteúdo.",
+                        question: "Por que é importante considerar diferenças individuais?",
+                        answers: ["Para colocar pessoas em caixas", "Porque histórias e contextos influenciam experiências", "Para prever tudo sobre alguém", "Porque todos aprendem exatamente igual"],
+                        correct: 1,
+                        explanation: "As pessoas possuem experiências e contextos diferentes, que influenciam suas trajetórias."
+                    },
+                    {
+                        title: "Identidade e autoconceito",
+                        intro: "Explore como construímos ideias sobre quem somos.",
+                        sections: [
+                            ["Identidade", "A identidade envolve aspectos pessoais e sociais que participam da maneira como uma pessoa se reconhece e se posiciona no mundo."],
+                            ["Autoconceito", "É o conjunto de percepções e crenças que uma pessoa tem sobre si mesma. Pode mudar com novas experiências."],
+                            ["Autoestima", "Relaciona-se à avaliação que a pessoa faz de seu próprio valor. Não é uma característica fixa e pode variar ao longo da vida."],
+                            ["Influências sociais", "Família, amizades, cultura, experiências e ambientes participam da construção da identidade."]
+                        ],
+                        example: "Ao aprender uma nova habilidade, alguém pode passar a se enxergar também como uma pessoa capaz de desenvolver aquele conhecimento.",
+                        question: "O autoconceito é:",
+                        answers: ["A percepção que alguém tem sobre si", "Uma avaliação feita apenas por amigos", "Uma característica imutável", "Um tipo de memória sensorial"],
+                        correct: 0,
+                        explanation: "Autoconceito é o conjunto de percepções e crenças que uma pessoa possui sobre si mesma."
+                    }
+                ]
+            },
+            {
+                name: "Módulo 05 — Psicologia na prática",
+                description: "Aplicações da psicologia em diferentes ambientes.",
+                lessons: [
+                    {
+                        title: "Psicologia educacional",
+                        intro: "Conheça a contribuição da psicologia para a aprendizagem e a escola.",
+                        sections: [
+                            ["Aprendizagem e desenvolvimento", "A psicologia educacional investiga como as pessoas aprendem e como fatores cognitivos, emocionais e sociais participam desse processo."],
+                            ["Ambiente escolar", "Relações, segurança, participação e condições de ensino podem influenciar a experiência dos estudantes."],
+                            ["Dificuldades de aprendizagem", "Dificuldades podem ter diferentes causas e precisam ser compreendidas com cuidado, sem rótulos precipitados."],
+                            ["Trabalho em conjunto", "Profissionais da educação, famílias e especialistas podem colaborar para construir estratégias de apoio."]
+                        ],
+                        example: "Uma escola pode variar estratégias de ensino, oferecer instruções claras e acompanhar o progresso dos estudantes.",
+                        question: "A psicologia educacional investiga principalmente:",
+                        answers: ["Somente notas escolares", "Aprendizagem e processos educativos", "Somente esportes", "Apenas contratações"],
+                        correct: 1,
+                        explanation: "A área estuda processos de aprendizagem, desenvolvimento e relações no contexto educativo."
+                    },
+                    {
+                        title: "Psicologia do trabalho",
+                        intro: "Entenda relações humanas e comportamento dentro das organizações.",
+                        sections: [
+                            ["Organizações", "Empresas e instituições são ambientes sociais nos quais pessoas colaboram, tomam decisões e lidam com responsabilidades."],
+                            ["Liderança", "A liderança envolve influenciar, orientar e apoiar equipes. Diferentes estilos podem produzir experiências distintas."],
+                            ["Bem-estar no trabalho", "Condições, relações, reconhecimento, autonomia e organização das tarefas podem influenciar o bem-estar."],
+                            ["Desenvolvimento profissional", "Treinamento, comunicação e oportunidades de crescimento contribuem para o desenvolvimento das equipes."]
+                        ],
+                        example: "Uma equipe que recebe orientações claras e tem espaço para conversar sobre dificuldades pode organizar melhor suas tarefas.",
+                        question: "A psicologia organizacional estuda:",
+                        answers: ["Apenas doenças físicas", "Comportamento e relações nas organizações", "Somente a infância", "Apenas percepção visual"],
+                        correct: 1,
+                        explanation: "A psicologia organizacional investiga pessoas, grupos e relações no contexto do trabalho."
+                    },
+                    {
+                        title: "Psicologia clínica",
+                        intro: "Conheça fundamentos e responsabilidades da atuação clínica.",
+                        sections: [
+                            ["O que é psicologia clínica?", "É um campo profissional que envolve avaliação, prevenção e acompanhamento de questões psicológicas, conforme formação, normas e limites profissionais."],
+                            ["Escuta profissional", "A escuta envolve atenção, respeito, cuidado com o contexto e compromisso com a confidencialidade, dentro dos limites legais e éticos."],
+                            ["Avaliação psicológica", "É um processo técnico que utiliza métodos e instrumentos apropriados, não uma conclusão baseada em uma conversa ou impressão isolada."],
+                            ["Ética e responsabilidade", "Profissionais devem respeitar direitos, limites de atuação, sigilo e dignidade das pessoas atendidas."]
+                        ],
+                        example: "Uma pessoa que procura atendimento pode conversar sobre suas dificuldades e construir, junto ao profissional, objetivos de acompanhamento.",
+                        question: "Uma avaliação psicológica profissional deve:",
+                        answers: ["Ser feita por qualquer pessoa", "Utilizar métodos técnicos e respeitar critérios éticos", "Basear-se apenas em aparência", "Produzir diagnósticos instantâneos"],
+                        correct: 1,
+                        explanation: "A avaliação psicológica exige competência técnica e respeito às normas profissionais."
+                    },
+                    {
+                        title: "Ética na Psicologia",
+                        intro: "Aprenda princípios fundamentais de responsabilidade profissional.",
+                        sections: [
+                            ["Respeito à dignidade", "A atuação psicológica deve respeitar a dignidade, a liberdade e os direitos das pessoas."],
+                            ["Sigilo profissional", "Informações obtidas no exercício profissional são protegidas por deveres de confidencialidade, observadas as exceções previstas em normas e leis."],
+                            ["Competência", "O profissional deve atuar dentro de sua formação e competência, buscando atualização e encaminhamento quando necessário."],
+                            ["Responsabilidade", "Decisões profissionais devem considerar possíveis impactos, evidências, direitos e princípios éticos."]
+                        ],
+                        example: "Um profissional não deve divulgar informações de uma pessoa atendida apenas por curiosidade de terceiros.",
+                        question: "O sigilo profissional está relacionado a:",
+                        answers: ["Divulgar histórias sem autorização", "Proteger informações das pessoas atendidas", "Publicar prontuários", "Compartilhar dados por diversão"],
+                        correct: 1,
+                        explanation: "O sigilo protege a privacidade e as informações das pessoas atendidas, respeitando as regras aplicáveis."
+                    }
+                ]
+            },
+            {
+                name: "Módulo 06 — Revisão e avaliação",
+                description: "Integração dos conhecimentos e avaliação final.",
+                lessons: [
+                    {
+                        title: "Revisão dos fundamentos",
+                        intro: "Relembre os conceitos essenciais apresentados durante o curso.",
+                        sections: [
+                            ["Psicologia como ciência", "A psicologia investiga comportamento e processos mentais com diferentes métodos científicos."],
+                            ["Processos cognitivos", "Memória, atenção, percepção e pensamento participam da maneira como interpretamos e aprendemos."],
+                            ["Emoções e motivação", "Emoções e motivação influenciam experiências, escolhas e comportamentos."],
+                            ["Contexto e diversidade", "História de vida, cultura, ambiente e relações ajudam a compreender diferenças individuais."]
+                        ],
+                        example: "Para compreender uma decisão, pode ser necessário considerar pensamentos, emoções, experiências anteriores e a situação em que ela ocorreu.",
+                        question: "Qual alternativa reúne temas estudados pela psicologia?",
+                        answers: ["Memória, emoções e comportamento", "Somente clima e relevo", "Apenas máquinas", "Somente cálculos financeiros"],
+                        correct: 0,
+                        explanation: "Memória, emoções e comportamento são temas importantes da psicologia."
+                    },
+                    {
+                        title: "Pensamento crítico e evidências",
+                        intro: "Aprenda a analisar afirmações sobre comportamento com responsabilidade.",
+                        sections: [
+                            ["Opinião e evidência", "Uma opinião é uma interpretação pessoal. Evidências científicas são informações obtidas por métodos sistemáticos e avaliadas criticamente."],
+                            ["Correlação e causalidade", "Duas coisas acontecerem juntas não significa que uma causou a outra. Outros fatores podem explicar a relação."],
+                            ["Generalizações", "Resultados de uma pesquisa não devem ser aplicados automaticamente a todas as pessoas e situações."],
+                            ["Fontes confiáveis", "É importante observar autoria, método, data, limitações e qualidade das evidências."]
+                        ],
+                        example: "Se estudantes que dormem mais apresentam melhores resultados em uma pesquisa, isso não prova sozinho que o sono foi a única causa.",
+                        question: "Correlação significa necessariamente causalidade?",
+                        answers: ["Sim, sempre", "Não, uma relação não prova que uma coisa causou a outra", "Somente em pesquisas pequenas", "Somente em psicologia clínica"],
+                        correct: 1,
+                        explanation: "Correlação indica relação entre variáveis, mas não demonstra automaticamente causa e efeito."
+                    },
+                    {
+                        title: "Estudo de caso: comportamento e contexto",
+                        intro: "Aplique os conceitos para analisar uma situação cotidiana sem fazer diagnósticos.",
+                        sections: [
+                            ["A situação", "Imagine uma estudante que participa bastante de conversas com amigos, mas fica mais quieta em apresentações escolares."],
+                            ["Possíveis fatores", "O contexto, o nível de familiaridade, as expectativas, experiências anteriores e a percepção da situação podem influenciar o comportamento."],
+                            ["O que não concluir", "Não é possível determinar personalidade, diagnóstico ou intenção apenas com essa descrição."],
+                            ["Análise cuidadosa", "Uma boa análise considera informações adicionais, escuta a pessoa e evita rótulos ou certezas sem evidência."]
+                        ],
+                        example: "A estudante pode estar confortável em um ambiente e sentir maior pressão em outro. Isso mostra como o contexto pode influenciar o comportamento.",
+                        question: "O que é mais adequado ao analisar esse caso?",
+                        answers: ["Dar um diagnóstico imediato", "Considerar o contexto e evitar conclusões precipitadas", "Definir a personalidade por uma atitude", "Ignorar a experiência da estudante"],
+                        correct: 1,
+                        explanation: "Uma análise responsável considera o contexto e reconhece os limites das informações disponíveis."
+                    },
+                    {
+                        title: "Avaliação final e encerramento",
+                        intro: "Consolide os conhecimentos e conclua sua jornada introdutória pela psicologia.",
+                        sections: [
+                            ["O que você estudou", "Você conheceu fundamentos da psicologia, processos mentais, emoções, comportamento, personalidade, desenvolvimento e áreas de atuação."],
+                            ["Como continuar aprendendo", "Busque livros introdutórios, materiais acadêmicos, pesquisas confiáveis e conteúdos produzidos por profissionais qualificados."],
+                            ["Limites deste curso", "Este é um curso livre introdutório. Ele não forma psicólogos, não habilita para atendimento e não substitui uma graduação reconhecida."],
+                            ["Sua próxima etapa", "Continue estudando, questione informações, respeite a complexidade humana e desenvolva o pensamento crítico."]
+                        ],
+                        example: "Ao encontrar uma afirmação sobre comportamento humano na internet, pergunte: quem publicou? Quais evidências existem? Há outras explicações possíveis?",
+                        question: "Este curso livre introdutório habilita alguém a atuar como psicólogo?",
+                        answers: ["Sim, automaticamente", "Não. A atuação profissional exige formação e registro conforme as regras brasileiras", "Sim, depois do quiz", "Sim, se concluir rapidamente"],
+                        correct: 1,
+                        explanation: "O curso é introdutório e não substitui a formação superior em Psicologia nem os requisitos legais para atuação profissional."
+                    }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = "affordable_psicologia_v1";
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { saved = {}; }
+        let currentIndex = 0;
+        let seconds = 0;
+        let timerInterval = null;
+        let quizCorrect = false;
+        let quizAttempted = false;
+
+        function save() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        }
+
+        function completed(i) {
+            return !!(saved[i] && saved[i].done);
+        }
+
+        function isUnlocked(i) {
+            return i === 0 || completed(i - 1);
+        }
+
+        function lessonList() {
+            let html = "";
+            let index = 0;
+            modules.forEach((m, mi) => {
+                html += `<div class="module"><h3>${m.name}</h3><p class="module-desc">${m.description}</p>`;
+                m.lessons.forEach((l) => {
+                    const done = completed(index);
+                    const unlocked = isUnlocked(index);
+                    const label = done ? "✓ Concluída" : unlocked ? "Começar" : "🔒 Bloqueada";
+                    html += `<div class="lesson ${unlocked ? "" : "locked"}">
+                <div class="lesson-info">
+                    <div class="lesson-icon">${done ? "✓" : "🧠"}</div>
+                    <div><strong>${String(index + 1).padStart(2, "0")}. ${l.title}</strong>
+                    <small>${done ? "Aula concluída" : unlocked ? "Aula disponível" : "Conclua a aula anterior"}</small></div>
+                </div>
+                <button ${unlocked ? "" : "disabled"} onclick="openLesson(${index})">${label}</button>
+            </div>`;
+                    index++;
+                });
+                html += "</div>";
+            });
+            document.getElementById("modules").innerHTML = html;
+        }
+
+        function updateProgress() {
+            let count = 0;
+            for (let i = 0; i < 24; i++)if (completed(i)) count++;
+            document.getElementById("completedCount").textContent = count + "/24";
+            document.getElementById("progressFill").style.width = (count / 24 * 100) + "%";
+            document.getElementById("progressText").textContent = count === 24 ? "Você concluiu todas as aulas!" : `Você concluiu ${count} de 24 aulas.`;
+            const b = document.getElementById("certificateButton");
+            b.disabled = count !== 24;
+            b.textContent = count === 24 ? "🏆 Emitir certificado" : "🔒 Certificado bloqueado";
+        }
+
+        function goCatalog() {
+            stopTimer();
+            showScreen("catalogScreen");
+            render();
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        function findLesson(i) {
+            let flat = [];
+            modules.forEach((m, mi) => m.lessons.forEach(l => flat.push({ module: m.name, lesson: l })));
+            return flat[i];
+        }
+
+        function openLesson(i) {
+            if (!isUnlocked(i)) return;
+            currentIndex = i;
+            const item = findLesson(i);
+            const l = item.lesson;
+            seconds = saved[i]?.seconds || 0;
+            quizCorrect = !!saved[i]?.quiz;
+            quizAttempted = false;
+
+            document.getElementById("lessonModule").textContent = item.module;
+            document.getElementById("lessonTitle").textContent = (i + 1) + ". " + l.title;
+            document.getElementById("lessonIntro").textContent = l.intro;
+
+            let content = "";
+            l.sections.forEach((s, j) => {
+                content += `<h2>${j + 1}. ${s[0]}</h2><p>${s[1]}</p>`;
+            });
+            content += `<div class="example"><strong>💡 Exemplo prático</strong><p>${l.example}</p></div>`;
+            content += `<h2>Resumo da aula</h2><p>${l.sections.map(s => s[0]).join(" • ")}.</p>`;
+            document.getElementById("lessonContent").innerHTML = content;
+
+            document.getElementById("questionText").textContent = l.question;
+            document.getElementById("answers").innerHTML = l.answers.map((a, j) =>
+                `<label><input type="radio" name="answer" value="${j}"> ${a}</label>`
+            ).join("");
+
+            document.getElementById("quizFeedback").className = "feedback";
+            document.getElementById("quizFeedback").textContent = "";
+            document.getElementById("checkButton").disabled = quizCorrect;
+            document.getElementById("checkButton").textContent = quizCorrect ? "Resposta correta ✓" : "Corrigir resposta";
+
+            updateTimer();
+            updateFinish();
+            showScreen("lessonScreen");
+            startTimer();
+        }
+
+        function startTimer() {
+            stopTimer();
+            timerInterval = setInterval(() => {
+                if (document.hidden) return;
+                if (seconds < 300) {
+                    seconds++;
+                    saved[currentIndex] = saved[currentIndex] || {};
+                    saved[currentIndex].seconds = seconds;
+                    save();
+                    updateTimer();
+                    updateFinish();
+                } else {
+                    stopTimer();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimer() {
+            let remaining = Math.max(0, 300 - seconds);
+            let min = Math.floor(remaining / 60);
+            let sec = remaining % 60;
+            document.getElementById("timer").textContent = String(min).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+            document.getElementById("timerProgress").style.width = (seconds / 300 * 100) + "%";
+            document.getElementById("timerMessage").textContent = remaining === 0 ? "Tempo mínimo concluído!" : "Continue estudando. O tempo restante será salvo.";
+        }
+
+        function updateFinish() {
+            const ready = seconds >= 300 && quizCorrect;
+            document.getElementById("finishButton").disabled = !ready;
+            document.getElementById("finishMessage").textContent = ready ?
+                "Tudo certo! Você já pode concluir esta aula." :
+                `Falta ${Math.max(0, 300 - seconds)} segundo(s) de estudo e/ou acertar o quiz.`;
+        }
+
+        function checkAnswer() {
+            if (quizCorrect) return;
+            const selected = document.querySelector('input[name="answer"]:checked');
+            const feedback = document.getElementById("quizFeedback");
+            if (!selected) {
+                feedback.className = "feedback bad";
+                feedback.textContent = "Escolha uma alternativa antes de corrigir.";
+                return;
+            }
+            const l = findLesson(currentIndex).lesson;
+            if (Number(selected.value) === l.correct) {
+                quizCorrect = true;
+                saved[currentIndex] = saved[currentIndex] || {};
+                saved[currentIndex].quiz = true;
+                save();
+                feedback.className = "feedback good";
+                feedback.textContent = "Resposta correta! " + l.explanation;
+                document.getElementById("checkButton").disabled = true;
+                document.getElementById("checkButton").textContent = "Resposta correta ✓";
+            } else {
+                feedback.className = "feedback bad";
+                feedback.textContent = "Ainda não! Revise o conteúdo e tente novamente.";
+            }
+            updateFinish();
+        }
+
+        function finishLesson() {
+            if (seconds < 300 || !quizCorrect) return;
+            saved[currentIndex] = { seconds: 300, quiz: true, done: true };
+            save();
+            stopTimer();
+            if (currentIndex === 23) {
+                render();
+                showScreen("catalogScreen");
+                alert("Parabéns! Você concluiu todas as aulas. Seu certificado está liberado!");
+            } else {
+                const next = currentIndex + 1;
+                render();
+                alert("Aula concluída! A próxima aula foi desbloqueada.");
+                openLesson(next);
+            }
+        }
+
+        function render() {
+            lessonList();
+            updateProgress();
+        }
+
+        function openCertificate() {
+            if (!completed(23)) return;
+            showScreen("certificateScreen");
+        }
+
+        function generateCertificate() {
+            const name = document.getElementById("studentName").value.trim();
+            if (name.length < 3) {
+                alert("Digite seu nome completo.");
+                return;
+            }
+            document.getElementById("certificateName").textContent = name;
+            document.getElementById("certificateDate").textContent = new Date().toLocaleDateString("pt-BR");
+            document.getElementById("certificateCode").textContent = "AC-PSI-" + Date.now().toString().slice(-8);
+            document.getElementById("certificatePrint").style.display = "block";
+            document.getElementById("printButton").style.display = "inline-block";
+        }
+
+        render();
+    </script>
+</body>
+
+</html>

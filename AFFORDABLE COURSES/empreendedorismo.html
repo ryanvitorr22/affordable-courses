@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empreendedorismo | Affordable Courses</title>
+    <style>
+        :root {
+            --bg: #101914;
+            --panel: #1b2921;
+            --panel2: #293b2e;
+            --gold: #e8bd58;
+            --green: #73c995;
+            --text: #f5f5ed;
+            --muted: #bbc9bd
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(145deg, #101914, #26382b);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            line-height: 1.65
+        }
+
+        header {
+            padding: 30px 18px;
+            text-align: center;
+            background: linear-gradient(120deg, #d7a83d, #8b702c);
+            color: #172018
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 43px);
+            margin: 0
+        }
+
+        header p {
+            font-weight: bold;
+            margin: 5px
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .hero,
+        .panel,
+        .lesson,
+        .module {
+            background: var(--panel);
+            border: 1px solid #435b48;
+            border-radius: 17px;
+            padding: 20px;
+            margin: 16px 0
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #263d2e, #38523a)
+        }
+
+        h2,
+        h3 {
+            color: var(--gold)
+        }
+
+        .hero h2 {
+            color: var(--green)
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .progress-bg {
+            height: 13px;
+            background: #344638;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0
+        }
+
+        #progress {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--green), var(--gold));
+            transition: .3s
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px
+        }
+
+        button {
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            background: var(--gold);
+            color: #172018;
+            font-weight: bold;
+            cursor: pointer
+        }
+
+        button:hover {
+            filter: brightness(1.12);
+            transform: translateY(-1px)
+        }
+
+        .module button {
+            width: 100%;
+            text-align: left;
+            margin: 5px 0;
+            background: var(--panel2);
+            color: white;
+            border: 1px solid #526b56
+        }
+
+        .module button:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .module button.active {
+            border: 2px solid var(--gold)
+        }
+
+        .lesson h2 {
+            color: var(--green)
+        }
+
+        .lesson-content p {
+            margin: 12px 0
+        }
+
+        .diagram {
+            background: #293e30;
+            border: 1px solid #607a5d;
+            padding: 16px;
+            border-radius: 13px;
+            text-align: center;
+            margin: 18px 0
+        }
+
+        .diagram strong {
+            color: var(--gold)
+        }
+
+        .timer {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--gold)
+        }
+
+        .question {
+            background: #29392e;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 15px 0
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            background: #405644;
+            color: white
+        }
+
+        .option.selected {
+            outline: 2px solid var(--gold)
+        }
+
+        #feedback {
+            font-weight: bold;
+            margin: 12px 0
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .certificate {
+            background: #fff;
+            color: #203326;
+            padding: 30px;
+            border: 8px double #c69b38;
+            border-radius: 10px;
+            text-align: center
+        }
+
+        .certificate h2 {
+            color: #8b702c
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black
+            }
+
+            .no-print,
+            header,
+            .hero,
+            .panel,
+            .module,
+            .lesson {
+                display: none !important
+            }
+
+            #certificate {
+                display: block !important;
+                position: absolute;
+                inset: 0;
+                padding: 30px
+            }
+
+            .certificate {
+                margin: 20px auto;
+                max-width: 900px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>💼 Empreendedorismo</h1>
+        <p>Affordable Courses • Transforme ideias em oportunidades</p>
+    </header>
+    <main class="container">
+        <section class="hero">
+            <h2>Bem-vindo ao curso de Empreendedorismo!</h2>
+            <p>Descubra como identificar oportunidades, planejar negócios, entender clientes, organizar recursos e
+                desenvolver projetos sustentáveis.</p>
+            <p><strong>24 aulas • 6 módulos • Certificado de conclusão</strong></p>
+        </section>
+
+        <section class="panel no-print">
+            <h2>Seu progresso</h2>
+            <div class="progress-bg">
+                <div id="progress"></div>
+            </div>
+            <p id="progressText">0 de 24 aulas concluídas</p>
+            <p class="muted">Cada aula exige pelo menos 5 minutos de estudo. É necessário acertar a pergunta para
+                concluir e liberar a próxima aula.</p>
+        </section>
+
+        <div class="grid no-print" id="modules"></div>
+
+        <section class="lesson hidden" id="lesson">
+            <h2 id="lessonTitle"></h2>
+            <p class="muted" id="lessonMeta"></p>
+            <div class="lesson-content" id="lessonContent"></div>
+            <div class="diagram" id="diagram"></div>
+            <div class="panel">
+                <h3>⏳ Tempo de estudo</h3>
+                <p>O contador precisa chegar a zero. Ele pausa quando você sai da página.</p>
+                <div class="timer" id="timer">05:00</div>
+                <div class="progress-bg">
+                    <div id="timerProgress" style="height:100%;width:0;background:var(--green)"></div>
+                </div>
+            </div>
+            <div class="question">
+                <h3>🧠 Teste seus conhecimentos</h3>
+                <p id="questionText"></p>
+                <div id="options"></div>
+                <p id="feedback"></p>
+                <button id="completeBtn" disabled onclick="completeLesson()">Concluir aula e liberar próxima</button>
+                <p class="muted" id="completeHint">Aguarde o tempo mínimo e responda corretamente.</p>
+            </div>
+        </section>
+
+        <section class="panel hidden no-print" id="certificateArea">
+            <h2>🏆 Você concluiu o curso!</h2>
+            <p>Parabéns por completar as 24 aulas de Empreendedorismo.</p>
+            <input id="studentName" placeholder="Digite seu nome completo"
+                style="padding:12px;width:100%;max-width:400px;border-radius:8px;border:0;margin:8px 0">
+            <button onclick="makeCertificate()">Gerar certificado</button>
+        </section>
+
+        <section id="certificate" class="hidden">
+            <div class="certificate">
+                <p style="letter-spacing:4px">AFFORDABLE COURSES</p>
+                <h2>Certificado de Conclusão</h2>
+                <p>Certificamos que</p>
+                <h1 id="certName"></h1>
+                <p>concluiu o curso introdutório de</p>
+                <h2>EMPREENDEDORISMO</h2>
+                <p>Com estudos sobre mentalidade empreendedora, oportunidades, planejamento, clientes, finanças,
+                    marketing, gestão e inovação.</p>
+                <p id="certDate"></p>
+                <p id="certCode"></p>
+                <p style="margin-top:45px">Affordable Courses</p>
+            </div>
+            <div class="no-print" style="text-align:center;margin:20px">
+                <button onclick="window.print()">Imprimir / Salvar PDF</button>
+            </div>
+        </section>
+    </main>
+    <footer style="text-align:center;padding:25px;color:var(--muted)">Affordable Courses © 2026 • Conhecimento abre
+        caminhos.</footer>
+
+    <script>
+        const REQUIRED = 300;
+        const KEY = "ac_empreendedorismo_v1";
+        const modulesData = [
+            {
+                title: "Fundamentos do Empreendedorismo", lessons: [
+                    ["O que é empreendedorismo", "Empreendedorismo é o processo de identificar oportunidades e transformar ideias em iniciativas que criam valor. Isso pode acontecer em empresas, projetos sociais, atividades culturais ou soluções tecnológicas.\nEmpreender não significa apenas abrir uma empresa. Também envolve observar problemas, propor melhorias, organizar recursos e aprender com os resultados.\nUma atitude empreendedora combina iniciativa, planejamento, criatividade e responsabilidade. Uma ideia pode ser interessante, mas precisa ser analisada antes de virar um projeto.", "O que caracteriza o empreendedorismo?", ["Transformar oportunidades em iniciativas que criam valor", "Abrir empresas sem planejamento", "Evitar mudanças e novas ideias"], 0],
+                    ["Perfil empreendedor", "O perfil empreendedor reúne comportamentos que podem ser desenvolvidos. Iniciativa, curiosidade, persistência, organização e capacidade de aprender ajudam na construção de projetos.\nIsso não significa que empreendedores nunca erram ou nunca sentem insegurança. Projetos apresentam incertezas e exigem ajustes. O importante é analisar os resultados e melhorar as decisões.\nHabilidades como comunicação, colaboração e resolução de problemas também são relevantes. Não existe um único tipo de pessoa capaz de empreender.", "Qual habilidade ajuda no desenvolvimento de um projeto?", ["Organização e capacidade de aprender", "Ignorar resultados", "Recusar qualquer mudança"], 0],
+                    ["Ideias e oportunidades", "Uma ideia é uma possibilidade. Uma oportunidade é uma ideia que pode atender a uma necessidade real e possui condições de ser desenvolvida.\nObserve dificuldades do cotidiano, mudanças de comportamento e necessidades de grupos. Converse com pessoas que enfrentam o problema e procure entender como resolvem a situação atualmente.\nNem toda ideia precisa virar negócio. Avaliar demanda, recursos, concorrência e viabilidade ajuda a escolher onde investir tempo e esforço.", "O que diferencia uma oportunidade de uma ideia?", ["Possibilidade real de atender uma necessidade", "Ser apenas uma ideia original", "Não precisar de público"], 0],
+                    ["Criatividade e inovação", "Criatividade é a capacidade de produzir ideias e conexões novas. Inovação acontece quando uma ideia é aplicada e gera valor em determinado contexto.\nUma inovação não precisa ser uma invenção mundial. Pode ser uma melhoria em um atendimento, um processo mais simples ou uma forma diferente de entregar um serviço.\nTestar ideias em pequena escala permite descobrir o que funciona antes de comprometer muitos recursos. A observação e a colaboração ajudam a encontrar soluções.", "Inovação envolve:", ["Aplicar ideias para gerar valor", "Apenas imaginar soluções", "Copiar sem adaptar"], 0]
+                ]
+            },
+            {
+                title: "Planejamento e Modelo de Negócio", lessons: [
+                    ["Conhecendo o problema", "Um projeto consistente começa pela compreensão do problema que pretende resolver. Antes de criar um produto, investigue quem enfrenta a dificuldade, quando ela aparece e quais soluções já existem.\nConversar com possíveis clientes ajuda a identificar necessidades reais. Perguntas abertas permitem descobrir experiências e prioridades que talvez não fossem percebidas inicialmente.\nEvite criar uma solução baseada somente em suposições. Quanto melhor você entende o problema, maiores as chances de construir algo relevante.", "O que deve ser entendido antes de criar uma solução?", ["O problema e as necessidades do público", "Apenas o nome da empresa", "Somente a cor da marca"], 0],
+                    ["Público-alvo", "Público-alvo é o grupo de pessoas que uma iniciativa pretende atender. Conhecer esse grupo ajuda a adaptar produtos, serviços, linguagem e canais de comunicação.\nÉ possível estudar características como necessidades, hábitos, localização e preferências. Essas informações devem ser coletadas com respeito à privacidade e utilizadas de forma responsável.\nTentar vender para todo mundo pode dificultar a definição da proposta. Um público bem compreendido ajuda a tomar decisões mais coerentes.", "Por que definir o público-alvo?", ["Para compreender quem pode se beneficiar da solução", "Para impedir qualquer pessoa de conhecer a marca", "Para evitar pesquisar clientes"], 0],
+                    ["Proposta de valor", "A proposta de valor explica por que uma solução pode ser útil para determinado público. Ela destaca o problema atendido, o benefício oferecido e o que torna a oferta relevante.\nUma proposta clara evita promessas vagas. Em vez de dizer apenas 'somos os melhores', explique o benefício concreto que a pessoa pode esperar.\nA proposta precisa corresponder ao que o negócio realmente consegue entregar. Transparência ajuda a construir confiança e relações duradouras.", "A proposta de valor comunica:", ["O benefício que a solução oferece", "Somente o endereço da empresa", "Uma promessa sem relação com o produto"], 0],
+                    ["Modelo de negócio", "O modelo de negócio descreve como uma iniciativa cria, entrega e captura valor. Ele organiza informações sobre clientes, oferta, canais, atividades, parceiros, custos e receitas.\nUma ferramenta conhecida é o Business Model Canvas, que divide o modelo em blocos visuais para facilitar a análise. Ele ajuda a perceber como as partes do negócio se relacionam.\nO modelo pode mudar conforme surgem informações. Planejar não é adivinhar o futuro, mas construir hipóteses e revisá-las.", "Para que serve um modelo de negócio?", ["Organizar como o negócio funciona e gera valor", "Garantir lucro automaticamente", "Substituir toda pesquisa"], 0]
+                ]
+            },
+            {
+                title: "Pesquisa e Validação", lessons: [
+                    ["Pesquisa de mercado", "Pesquisa de mercado reúne informações sobre clientes, concorrentes e condições do setor. Ela ajuda a compreender o ambiente em que uma ideia pretende funcionar.\nÉ possível utilizar entrevistas, questionários, observação e dados públicos. Cada método responde a perguntas diferentes e possui limitações.\nUma pesquisa útil não procura apenas confirmar uma opinião. Também considera evidências que possam indicar que a ideia precisa mudar.", "Uma pesquisa de mercado ajuda a:", ["Entender clientes e concorrentes", "Garantir sucesso sem esforço", "Evitar conhecer o setor"], 0],
+                    ["Concorrência", "Concorrentes são organizações ou soluções que atendem necessidades semelhantes. Analisar a concorrência permite identificar padrões, vantagens, limitações e espaços ainda pouco atendidos.\nCompare aspectos como atendimento, preço, qualidade, disponibilidade e experiência do cliente. Use informações públicas e respeite regras e privacidade.\nO objetivo não é copiar outras empresas. É compreender o mercado e construir uma proposta própria, com benefícios claros e realistas.", "Analisar concorrentes serve para:", ["Entender o mercado e identificar oportunidades", "Copiar todos os produtos", "Ignorar os clientes"], 0],
+                    ["Validação de ideias", "Validar uma ideia significa buscar evidências de que ela resolve um problema relevante para um público. Uma forma é apresentar um protótipo simples e observar como as pessoas reagem.\nUm protótipo pode ser um desenho, uma demonstração ou uma versão inicial com poucas funções. O objetivo é aprender antes de investir em uma estrutura completa.\nComentários e resultados devem ser analisados com atenção. Se a solução não funcionar como esperado, ajuste a proposta ou reveja a hipótese.", "O que é validar uma ideia?", ["Testar hipóteses com evidências e pessoas reais", "Afirmar que a ideia é perfeita", "Evitar qualquer teste"], 0],
+                    ["MVP: produto mínimo viável", "MVP é uma versão inicial de um produto ou serviço que permite testar hipóteses importantes com o mínimo de recursos necessário.\nEle não precisa ser um produto malfeito. Precisa oferecer o suficiente para que o público experimente a proposta central e forneça informações úteis.\nDepois do teste, a equipe analisa resultados e decide se deve melhorar, ampliar ou mudar o projeto. O MVP reduz desperdícios e acelera o aprendizado.", "Qual é a finalidade de um MVP?", ["Testar a proposta com recursos controlados", "Entregar todas as funções possíveis", "Evitar receber opiniões"], 0]
+                ]
+            },
+            {
+                title: "Finanças e Organização", lessons: [
+                    ["Custos e despesas", "Custos são gastos relacionados à produção ou entrega de um produto ou serviço. Despesas costumam estar ligadas à administração, vendas e funcionamento geral.\nClassificar gastos ajuda a compreender quanto custa manter uma operação. Exemplos incluem materiais, transporte, ferramentas, aluguel e comunicação.\nA classificação pode variar conforme a atividade. O importante é registrar as movimentações de forma organizada e utilizar critérios consistentes.", "Por que separar custos e despesas?", ["Para entender melhor os gastos do negócio", "Para esconder gastos", "Para evitar controle financeiro"], 0],
+                    ["Receita e lucro", "Receita é o valor obtido pelas vendas ou prestação de serviços. Lucro é o resultado positivo depois de descontar os gastos considerados no cálculo.\nTer muitas vendas não garante lucro. Se os custos e despesas forem maiores que a receita, o negócio pode apresentar prejuízo.\nAcompanhar entradas e saídas permite entender a situação financeira e tomar decisões mais conscientes. É importante diferenciar faturamento, lucro e dinheiro disponível no caixa.", "Lucro é:", ["O resultado positivo após descontar os gastos", "O total de vendas sem descontos", "O valor investido inicialmente"], 0],
+                    ["Fluxo de caixa", "Fluxo de caixa registra entradas e saídas de dinheiro ao longo do tempo. Ele ajuda a prever necessidades de recursos e identificar períodos em que os pagamentos podem superar os recebimentos.\nUma planilha simples pode registrar data, descrição, categoria, entrada, saída e saldo. Atualizar os dados regularmente melhora a qualidade das informações.\nO controle de caixa é diferente do cálculo de lucro. Uma venda pode ser registrada antes de o pagamento ser recebido, por exemplo.", "O fluxo de caixa acompanha:", ["Entradas e saídas de dinheiro", "Somente seguidores nas redes sociais", "Apenas o estoque"], 0],
+                    ["Preço e planejamento financeiro", "Definir preços exige considerar custos, despesas, valor percebido pelo cliente, concorrência e objetivos do negócio. Um preço muito baixo pode não cobrir os gastos; um preço elevado precisa ser sustentado pela proposta de valor.\nO planejamento financeiro organiza estimativas, investimentos, receitas e despesas. Ele deve considerar cenários diferentes, porque resultados reais podem variar.\nAntes de assumir compromissos, avalie os riscos e mantenha registros. Para decisões complexas, pode ser útil buscar orientação contábil ou financeira qualificada.", "O que deve ser considerado ao definir um preço?", ["Custos, mercado e valor entregue", "Somente o preço do concorrente", "Apenas o gosto pessoal"], 0]
+                ]
+            },
+            {
+                title: "Marketing e Vendas", lessons: [
+                    ["Marca e identidade", "Marca é o conjunto de elementos e percepções associados a uma organização, produto ou serviço. Nome, símbolo, cores, linguagem e experiência contribuem para a identidade.\nUma marca consistente comunica seus valores de forma reconhecível. Isso não depende apenas de um logotipo bonito, mas também da qualidade do atendimento e da coerência das ações.\nAntes de escolher elementos visuais, defina o público, a proposta e a personalidade que deseja transmitir.", "Uma marca é formada por:", ["Identidade e experiências associadas a ela", "Apenas um desenho", "Somente uma cor"], 0],
+                    ["Marketing digital", "Marketing digital utiliza canais online para comunicar ofertas, construir relacionamentos e alcançar públicos. Pode incluir redes sociais, sites, e-mail, conteúdo e anúncios.\nUma estratégia começa com objetivo e público definidos. Depois, escolhe canais, prepara conteúdo e acompanha resultados.\nPublicar frequentemente sem planejamento não garante resultados. É importante oferecer informações úteis, respeitar o público e evitar promessas enganosas.", "O que deve orientar uma estratégia digital?", ["Objetivo, público e análise de resultados", "Postagens aleatórias", "Promessas exageradas"], 0],
+                    ["Atendimento ao cliente", "Atendimento ao cliente envolve orientar, esclarecer dúvidas e resolver problemas antes, durante e depois de uma compra.\nUm bom atendimento escuta a necessidade, apresenta informações corretas e respeita o tempo do cliente. Quando não sabe uma resposta, é melhor verificar do que inventar.\nReclamações podem revelar pontos que precisam melhorar. Registrar problemas recorrentes ajuda a aperfeiçoar processos e prevenir novas dificuldades.", "Uma boa prática de atendimento é:", ["Ouvir e oferecer informações corretas", "Ignorar dúvidas", "Prometer o que não pode cumprir"], 0],
+                    ["Vendas e relacionamento", "Vender envolve compreender necessidades e apresentar uma solução adequada. Uma conversa de vendas responsável explica características, limites, preço e condições com transparência.\nRelacionamento não termina no pagamento. Pós-venda, suporte e acompanhamento ajudam a identificar problemas e construir confiança.\nPressionar alguém ou esconder informações pode prejudicar a relação. O objetivo é ajudar o cliente a tomar uma decisão informada.", "Uma venda responsável deve:", ["Apresentar informações claras e verdadeiras", "Esconder condições importantes", "Pressionar o cliente a qualquer custo"], 0]
+                ]
+            },
+            {
+                title: "Gestão, Crescimento e Futuro", lessons: [
+                    ["Organização e metas", "Metas transformam objetivos gerais em resultados que podem ser acompanhados. Uma meta útil é específica, mensurável, possível, relevante e definida no tempo.\nEm vez de dizer 'quero melhorar o negócio', estabeleça uma meta como 'reduzir o tempo médio de atendimento nos próximos dois meses'.\nDivida metas maiores em tarefas menores, defina responsáveis e acompanhe o progresso. Revise o plano quando as condições mudarem.", "Uma meta bem definida deve ser:", ["Específica e acompanhável", "Vaga e sem prazo", "Impossível de medir"], 0],
+                    ["Gestão de equipe", "Uma equipe precisa de objetivos claros, responsabilidades e comunicação. Distribuir tarefas considerando habilidades e disponibilidade ajuda a organizar o trabalho.\nLiderar não significa apenas dar ordens. Também envolve ouvir, orientar, resolver obstáculos e reconhecer contribuições.\nReuniões objetivas e registros de decisões reduzem confusões. Um ambiente respeitoso facilita a colaboração e permite que problemas sejam comunicados antes de crescerem.", "Uma boa gestão de equipe envolve:", ["Comunicação, organização e respeito", "Falta de clareza nas tarefas", "Ignorar dificuldades"], 0],
+                    ["Riscos e sustentabilidade", "Todo projeto enfrenta riscos: mudanças no mercado, custos inesperados, dificuldades operacionais ou alterações nas necessidades dos clientes.\nIdentificar riscos permite avaliar sua probabilidade e impacto, além de planejar respostas. Isso não elimina a incerteza, mas melhora a preparação.\nSustentabilidade considera impactos econômicos, sociais e ambientais. Um negócio responsável busca viabilidade financeira sem ignorar as consequências de suas decisões para pessoas e ambiente.", "Sustentabilidade considera:", ["Impactos econômicos, sociais e ambientais", "Somente o lucro imediato", "Apenas a aparência da marca"], 0],
+                    ["Plano de ação e próximos passos", "Um plano de ação transforma uma ideia em tarefas concretas. Ele pode registrar o que será feito, quem será responsável, quando deve acontecer e quais recursos serão necessários.\nComece com um objetivo pequeno e um teste possível. Registre aprendizados, compare resultados com as expectativas e ajuste o caminho.\nEmpreender é um processo de aprendizagem contínua. Um projeto bem conduzido combina planejamento, execução, análise e melhoria, sem prometer resultados garantidos.", "O que transforma uma ideia em ação?", ["Definir tarefas, responsáveis e prazos", "Esperar que tudo aconteça sozinho", "Ignorar os recursos necessários"], 0]
+                ]
+            }
+        ];
+
+        let state = JSON.parse(localStorage.getItem(KEY) || '{"done":[],"elapsed":{}}');
+        let current = 0, selected = null, passed = false, elapsed = 0, interval = null;
+        const $ = id => document.getElementById(id);
+        function save() { localStorage.setItem(KEY, JSON.stringify(state)) }
+        function flat() { return modulesData.flatMap((m, mi) => m.lessons.map((l, li) => ({ m: mi, l: li, data: l, index: mi * 4 + li }))) }
+        function unlocked(i) { return i === 0 || state.done.includes(i - 1) }
+        function renderModules() {
+            $("modules").innerHTML = modulesData.map((m, mi) => `<div class="module"><h3>${mi + 1}. ${m.title}</h3>${m.lessons.map((l, li) => { let i = mi * 4 + li; return `<button class="${i === current ? 'active' : ''}" ${!unlocked(i) ? 'disabled' : ''} onclick="openLesson(${i})">${state.done.includes(i) ? '✓' : unlocked(i) ? '▶' : '🔒'} Aula ${li + 1}: ${l[0]}</button>` }).join('')}</div>`).join('');
+            let n = state.done.length; $("progress").style.width = (n / 24 * 100) + '%'; $("progressText").textContent = n + ' de 24 aulas concluídas';
+            $("certificateArea").classList.toggle('hidden', n !== 24);
+        }
+        function openLesson(i) {
+            if (!unlocked(i)) return;
+            current = i; selected = null; passed = false; const item = flat()[i], d = item.data;
+            elapsed = state.elapsed[i] || 0;
+            $("lesson").classList.remove('hidden'); $("certificate").classList.add('hidden');
+            $("lessonTitle").textContent = d[0]; $("lessonMeta").textContent = `Módulo ${item.m + 1} • Aula ${item.l + 1} de 4`;
+            $("lessonContent").innerHTML = d[1].split('\n').map(p => `<p>${p}</p>`).join('');
+            $("diagram").innerHTML = `<strong>💡 Desafio prático:</strong><br>Imagine que você vai criar um pequeno negócio. Como aplicaria o conceito desta aula? Anote uma ideia e explique seu raciocínio.`;
+            $("questionText").textContent = d[2];
+            $("options").innerHTML = d[3].map((o, j) => `<button class="option" onclick="choose(${j})">${String.fromCharCode(65 + j)}. ${o}</button>`).join('');
+            $("feedback").textContent = ''; $("completeBtn").disabled = true;
+            $("completeHint").textContent = 'Aguarde o tempo mínimo e responda corretamente.';
+            updateTimer(); renderModules();
+            if (interval) clearInterval(interval); interval = setInterval(tick, 1000);
+            $("lesson").scrollIntoView({ behavior: 'smooth' });
+        }
+        function choose(j) {
+            selected = j; let d = flat()[current].data;
+            document.querySelectorAll('.option').forEach((b, k) => b.classList.toggle('selected', j === k));
+            if (j === d[4]) { passed = true; $("feedback").textContent = '✓ Resposta correta! Aguarde o tempo mínimo, se ainda não terminou.'; $("feedback").style.color = 'var(--green)' }
+            else { passed = false; $("feedback").textContent = 'Ainda não! Revise o conteúdo e tente novamente.'; $("feedback").style.color = '#ff9999' }
+            updateButton();
+        }
+        function tick() {
+            if (document.hidden) return;
+            if (elapsed < REQUIRED) { elapsed++; state.elapsed[current] = elapsed; save(); updateTimer() }
+            updateButton();
+        }
+        function updateTimer() {
+            let r = Math.max(0, REQUIRED - elapsed), m = Math.floor(r / 60), s = r % 60;
+            $("timer").textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            $("timerProgress").style.width = (elapsed / REQUIRED * 100) + '%';
+        }
+        function updateButton() {
+            $("completeBtn").disabled = !(elapsed >= REQUIRED && passed && !state.done.includes(current));
+            $("completeHint").textContent = state.done.includes(current) ? 'Aula já concluída.' : elapsed < REQUIRED ? 'O tempo de estudo ainda não terminou.' : !passed ? 'Responda corretamente à pergunta para continuar.' : 'Tudo certo! Você pode concluir esta aula.';
+        }
+        function completeLesson() {
+            if (elapsed < REQUIRED || !passed || state.done.includes(current)) return;
+            state.done.push(current); state.done.sort((a, b) => a - b); save();
+            clearInterval(interval); interval = null; renderModules();
+            if (state.done.length === 24) { $("lesson").classList.add('hidden'); $("certificateArea").classList.remove('hidden'); $("certificateArea").scrollIntoView({ behavior: 'smooth' }) }
+            else { $("feedback").textContent = 'Aula concluída! Próxima aula liberada.'; $("completeBtn").disabled = true; $("completeHint").textContent = 'Selecione a próxima aula liberada no menu.' }
+        }
+        function makeCertificate() {
+            let name = $("studentName").value.trim();
+            if (!name) { alert('Digite seu nome para gerar o certificado.'); return }
+            $("certName").textContent = name;
+            $("certDate").textContent = 'Concluído em ' + new Date().toLocaleDateString('pt-BR');
+            $("certCode").textContent = 'Código de conclusão: AC-EMP-' + Date.now().toString(36).toUpperCase();
+            $("certificate").classList.remove('hidden'); $("certificate").scrollIntoView({ behavior: 'smooth' });
+        }
+        renderModules();
+        let first = flat().find(x => !state.done.includes(x.index));
+        if (first) openLesson(first.index);
+        else if (state.done.length === 24) $("certificateArea").classList.remove('hidden');
+    </script>
+</body>
+
+</html>

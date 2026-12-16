@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Cibersegurança | Affordable Courses</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #172033
+        }
+
+        header {
+            background: linear-gradient(120deg, #101c3d, #087c83);
+            color: white;
+            padding: 28px 7%
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px
+        }
+
+        header p {
+            color: #d8f5f4
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px
+        }
+
+        .hero,
+        .sidebar,
+        .lesson {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #15264a12
+        }
+
+        .hero {
+            margin-bottom: 22px
+        }
+
+        .hero h2,
+        .lesson h2 {
+            color: #087c83;
+            margin-bottom: 12px
+        }
+
+        .progress-bg {
+            height: 12px;
+            background: #e4eaf2;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 14px
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: #08a6a0;
+            transition: .3s
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+            align-items: start
+        }
+
+        .sidebar h3 {
+            color: #087c83;
+            margin-bottom: 15px
+        }
+
+        .module {
+            margin-bottom: 18px
+        }
+
+        .module-title {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #243b5b
+        }
+
+        .lesson-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px;
+            margin: 5px 0;
+            border: 0;
+            border-radius: 8px;
+            background: #f1f5fa;
+            color: #25344b;
+            cursor: pointer;
+            font-size: 13px
+        }
+
+        .lesson-link:hover:not(:disabled) {
+            background: #d9f3f1
+        }
+
+        .lesson-link.active {
+            background: #d9f3f1;
+            color: #087c83;
+            font-weight: bold
+        }
+
+        .lesson-link:disabled {
+            opacity: .4;
+            cursor: not-allowed
+        }
+
+        .lesson p {
+            line-height: 1.75;
+            margin: 12px 0;
+            color: #3c485b
+        }
+
+        .lesson h3 {
+            margin: 22px 0 10px;
+            color: #087c83
+        }
+
+        .lesson ul {
+            padding-left: 22px;
+            line-height: 1.8;
+            color: #3c485b
+        }
+
+        .visual {
+            background: linear-gradient(135deg, #e0f8f5, #e9f0ff);
+            border-radius: 13px;
+            padding: 22px;
+            text-align: center;
+            margin: 18px 0
+        }
+
+        .visual .symbol {
+            font-size: 42px;
+            margin-bottom: 8px
+        }
+
+        .visual strong {
+            display: block;
+            color: #087c83;
+            font-size: 18px
+        }
+
+        .visual span {
+            display: block;
+            color: #4b5e78;
+            margin-top: 7px
+        }
+
+        .info {
+            background: #effaf9;
+            border-left: 4px solid #08a6a0;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 17px 0;
+            line-height: 1.6
+        }
+
+        .timer {
+            display: inline-block;
+            background: #e7f8f6;
+            color: #087c83;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-weight: bold;
+            margin-top: 15px
+        }
+
+        .quiz {
+            background: #f6f8fc;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 25px
+        }
+
+        .quiz h3 {
+            margin-top: 0
+        }
+
+        .option {
+            display: block;
+            background: white;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            padding: 12px;
+            margin: 9px 0;
+            cursor: pointer
+        }
+
+        .option:hover {
+            border-color: #08a6a0
+        }
+
+        .option input {
+            margin-right: 8px
+        }
+
+        button.action {
+            background: #087c83;
+            color: white;
+            border: 0;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px
+        }
+
+        button.action:disabled {
+            background: #aab7c5;
+            cursor: not-allowed
+        }
+
+        .feedback {
+            font-weight: bold;
+            margin-top: 12px;
+            line-height: 1.5
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+            border-top: 1px solid #e7ebf0;
+            padding-top: 18px
+        }
+
+        .certificate {
+            display: none;
+            background: white;
+            border: 5px double #087c83;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            margin-top: 20px
+        }
+
+        .certificate h2 {
+            font-size: 30px;
+            color: #087c83
+        }
+
+        .certificate p {
+            margin: 15px 0;
+            line-height: 1.7
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            border: 1px solid #ccd6e2;
+            border-radius: 8px;
+            margin: 12px 0
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #718096;
+            font-size: 13px
+        }
+
+        @media(max-width:760px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                order: 2
+            }
+
+            header {
+                padding: 24px 18px
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden
+            }
+
+            .certificate,
+            .certificate * {
+                visibility: visible
+            }
+
+            .certificate {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: 5px double #087c83
+            }
+
+            .certificate button,
+            .certificate input {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🛡️ Affordable Courses</h1>
+        <p>Curso completo de Cibersegurança</p>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Bem-vindo ao curso de Cibersegurança!</h2>
+            <p>Aprenda os fundamentos da segurança digital, proteção de dados, privacidade, prevenção de ameaças e boas
+                práticas para navegar com mais segurança.</p>
+            <div class="progress-bg">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p id="progressText" style="margin-top:9px;font-size:14px">0 de 24 aulas concluídas</p>
+        </section>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <h3>📚 Conteúdo do curso</h3>
+                <div id="lessonMenu"></div>
+            </aside>
+            <main class="lesson" id="lessonArea">
+                <div id="lessonContent"></div>
+            </main>
+        </div>
+
+        <section class="certificate" id="certificate">
+            <h2>🏆 CERTIFICADO DE CONCLUSÃO</h2>
+            <p>A Affordable Courses certifica que</p>
+            <input class="name-input" id="studentName" placeholder="Digite seu nome completo">
+            <p>concluiu com êxito o curso de</p>
+            <h2>Cibersegurança</h2>
+            <p>Com estudos sobre proteção digital, privacidade, redes, ameaças, prevenção e boas práticas de segurança.
+            </p>
+            <p id="certificateDate"></p>
+            <p><strong>Affordable Courses</strong></p>
+            <p id="certificateCode"></p>
+            <button class="action" onclick="window.print()">📄 Salvar certificado em PDF</button>
+        </section>
+    </div>
+
+    <footer>Affordable Courses © 2026 — Conhecimento que transforma.</footer>
+
+    <script>
+        const STORAGE_KEY = "ac_ciberseguranca_progress_v1";
+
+        const modules = [
+            {
+                title: "MÓDULO 1 — Fundamentos da Cibersegurança", lessons: [
+                    ["O que é cibersegurança?", `
+<p>Cibersegurança é o conjunto de práticas, tecnologias e processos utilizados para proteger computadores, celulares, redes, sistemas e informações contra acessos indevidos, danos e interrupções.</p>
+<p>Grande parte da nossa vida passa por ambientes digitais: conversas, estudos, compras, arquivos e serviços. Proteger esses ambientes ajuda a preservar a privacidade e a continuidade das atividades.</p>
+<h3>Os três pilares da segurança</h3>
+<ul><li><b>Confidencialidade:</b> somente pessoas autorizadas acessam a informação.</li><li><b>Integridade:</b> os dados permanecem corretos e não são alterados indevidamente.</li><li><b>Disponibilidade:</b> sistemas e informações ficam acessíveis quando necessários.</li></ul>
+<div class="visual"><div class="symbol">🔐 🧩 🌐</div><strong>Confidencialidade · Integridade · Disponibilidade</strong><span>Os três pilares orientam muitas decisões de segurança.</span></div>
+<p>Segurança digital não é responsabilidade apenas de especialistas. Cada pessoa pode contribuir com hábitos seguros.</p>`,
+                        "Quais são os três pilares clássicos da segurança da informação?", ["Velocidade, memória e bateria", "Confidencialidade, integridade e disponibilidade", "Design, cores e tamanho", "Senha, teclado e monitor"], 1, "Esses três princípios são conhecidos como a tríade CIA e orientam a proteção das informações."],
+                    ["A importância da segurança digital", `
+<p>Contas digitais armazenam informações importantes. Uma conta de e-mail, por exemplo, pode ser usada para recuperar acesso a vários outros serviços.</p>
+<p>Quando uma conta é comprometida, o problema pode ir além daquela plataforma: mensagens, documentos, contatos e outros acessos podem ficar expostos.</p>
+<h3>O que a segurança ajuda a proteger?</h3>
+<ul><li>Dados pessoais e arquivos.</li><li>Contas de estudo e trabalho.</li><li>Informações financeiras.</li><li>Comunicações privadas.</li><li>Serviços e sistemas de empresas.</li></ul>
+<div class="info">A prevenção costuma ser mais simples do que lidar com as consequências de um incidente. Pequenas medidas diárias fazem diferença.</div>
+<p>Segurança digital é um processo contínuo: ameaças mudam, sistemas recebem atualizações e os hábitos precisam acompanhar essas mudanças.</p>`,
+                        "Por que a segurança digital é importante?", ["Porque elimina a necessidade de internet", "Porque ajuda a proteger informações, contas e serviços", "Porque impede qualquer atualização", "Porque torna todas as contas públicas"], 1, "A segurança digital reduz riscos e ajuda a proteger dados, contas e serviços importantes."],
+                    ["Ativos, ameaças e vulnerabilidades", `
+<p>Na segurança da informação, um ativo é algo que merece proteção, como um arquivo, computador, conta ou banco de dados.</p>
+<p>Uma ameaça é uma situação ou agente capaz de causar algum dano. Uma vulnerabilidade é uma fraqueza que pode ser explorada ou provocar problemas.</p>
+<h3>Exemplo cotidiano</h3>
+<ul><li><b>Ativo:</b> conta de e-mail.</li><li><b>Ameaça:</b> tentativa de acesso não autorizado.</li><li><b>Vulnerabilidade:</b> senha fraca ou reutilizada.</li><li><b>Proteção:</b> senha única e autenticação em duas etapas.</li></ul>
+<div class="visual"><div class="symbol">💻 → ⚠️ → 🛡️</div><strong>Identificar riscos permite prevenir problemas</strong><span>Conhecer o que proteger é o primeiro passo.</span></div>`,
+                        "O que é uma vulnerabilidade?", ["Uma fraqueza que pode causar exposição ou risco", "Um tipo de monitor", "Uma cópia de segurança", "Uma atualização obrigatória"], 0, "Vulnerabilidade é uma fraqueza em um sistema, processo ou configuração."],
+                    ["Ética e responsabilidade digital", `
+<p>Conhecer tecnologia também significa compreender limites e responsabilidades. Sistemas, redes e contas pertencem a pessoas e organizações que têm direito à privacidade.</p>
+<h3>Princípios de atuação responsável</h3>
+<ul><li>Obter autorização antes de qualquer teste.</li><li>Respeitar dados e informações de terceiros.</li><li>Não acessar contas alheias.</li><li>Comunicar problemas de segurança pelos canais apropriados.</li><li>Utilizar conhecimentos para prevenir e corrigir falhas.</li></ul>
+<p>Profissionais de segurança trabalham com regras, escopo definido e autorização. Um teste legítimo precisa ter limites claros.</p>
+<div class="info">Aprender cibersegurança significa fortalecer a proteção, não invadir sistemas ou prejudicar pessoas.</div>`,
+                        "Qual é uma atitude ética em cibersegurança?", ["Testar contas de desconhecidos", "Acessar sistemas sem permissão", "Realizar testes somente com autorização", "Compartilhar dados privados"], 2, "Testes de segurança devem acontecer com autorização e dentro de um escopo definido."]
+                ]
+            },
+            {
+                title: "MÓDULO 2 — Senhas e Proteção de Contas", lessons: [
+                    ["Como criar senhas fortes", `
+<p>Uma senha é uma forma de comprovar que uma pessoa tem autorização para acessar uma conta. Senhas fracas ou repetidas facilitam problemas de segurança.</p>
+<h3>Boas práticas</h3>
+<ul><li>Prefira senhas longas e difíceis de adivinhar.</li><li>Use uma senha diferente para cada serviço.</li><li>Evite nomes, datas de nascimento e sequências óbvias.</li><li>Não compartilhe senhas por mensagens.</li><li>Utilize um gerenciador de senhas confiável, quando possível.</li></ul>
+<div class="visual"><div class="symbol">🔑</div><strong>Senha longa e exclusiva</strong><span>Uma senha diferente para cada conta reduz o impacto de vazamentos.</span></div>
+<p>O importante não é apenas misturar caracteres: tamanho, exclusividade e armazenamento seguro também contam.</p>`,
+                        "Qual é uma boa prática para senhas?", ["Reutilizar a mesma senha em tudo", "Usar uma senha longa e exclusiva por serviço", "Compartilhar a senha com amigos", "Usar apenas a própria data de nascimento"], 1, "Senhas longas e exclusivas reduzem os riscos associados a adivinhações e vazamentos."],
+                    ["Autenticação em duas etapas", `
+<p>A autenticação em duas etapas acrescenta uma verificação além da senha. Assim, o acesso depende de mais de uma evidência de identidade.</p>
+<h3>Exemplos de fatores</h3>
+<ul><li>Algo que você sabe: uma senha.</li><li>Algo que você possui: um dispositivo ou chave de segurança.</li><li>Algo que você é: uma característica biométrica.</li></ul>
+<p>Um serviço pode solicitar uma senha e depois uma confirmação em um aplicativo autenticador ou chave de segurança.</p>
+<div class="info">Nunca compartilhe códigos temporários de confirmação. Uma pessoa que pede esse código pode estar tentando assumir sua conta.</div>`,
+                        "Qual é a finalidade da autenticação em duas etapas?", ["Adicionar uma camada extra de verificação", "Deixar a senha pública", "Eliminar todas as contas", "Desativar a proteção"], 0, "Ela exige uma verificação adicional, dificultando o acesso indevido mesmo quando uma senha é descoberta."],
+                    ["Gerenciadores de senhas", `
+<p>Um gerenciador de senhas é uma ferramenta que armazena credenciais de maneira protegida e ajuda a criar senhas diferentes para cada serviço.</p>
+<h3>Vantagens</h3>
+<ul><li>Reduz a necessidade de memorizar dezenas de senhas.</li><li>Ajuda a evitar reutilização.</li><li>Pode sugerir senhas fortes.</li><li>Facilita identificar credenciais fracas ou repetidas.</li></ul>
+<p>É importante escolher uma solução confiável, manter a senha principal protegida e ativar recursos adicionais de segurança.</p>
+<div class="info">A senha principal do gerenciador é especialmente importante. Nunca a compartilhe e mantenha métodos seguros de recuperação.</div>`,
+                        "Para que serve um gerenciador de senhas?", ["Publicar senhas na internet", "Armazenar e organizar credenciais com proteção", "Desativar o acesso às contas", "Criar perfis falsos"], 1, "Gerenciadores ajudam a armazenar credenciais e a manter senhas exclusivas."],
+                    ["Protegendo contas e dispositivos", `
+<p>Proteger uma conta envolve mais do que escolher uma senha. Também é importante observar sessões conectadas, dispositivos autorizados e opções de recuperação.</p>
+<h3>Checklist de proteção</h3>
+<ul><li>Ative autenticação em duas etapas.</li><li>Mantenha telefone e e-mail de recuperação atualizados.</li><li>Revise dispositivos conectados.</li><li>Encerre sessões que não reconhece.</li><li>Ative bloqueio de tela no celular.</li><li>Mantenha o sistema atualizado.</li></ul>
+<p>Se uma plataforma oferecer alertas de acesso, habilite-os para receber avisos sobre atividades importantes.</p>`,
+                        "Qual atitude ajuda a proteger uma conta?", ["Ignorar alertas de acesso", "Manter recuperação atualizada e revisar sessões", "Desativar o bloqueio de tela", "Usar a mesma senha em todos os sites"], 1, "Revisar sessões e manter os métodos de recuperação atualizados ajuda a identificar e resolver acessos suspeitos."]
+                ]
+            },
+            {
+                title: "MÓDULO 3 — Ameaças e Golpes Digitais", lessons: [
+                    ["Conhecendo ameaças digitais", `
+<p>Ameaças digitais são situações que podem comprometer dados, contas ou dispositivos. Elas incluem golpes, programas maliciosos, fraudes e tentativas de acesso indevido.</p>
+<h3>Exemplos comuns</h3>
+<ul><li>Mensagens falsas que tentam obter senhas.</li><li>Arquivos maliciosos disfarçados de documentos.</li><li>Aplicativos falsos.</li><li>Fraudes em compras e pagamentos.</li><li>Roubo de credenciais por páginas fraudulentas.</li></ul>
+<p>Nem toda mensagem estranha é necessariamente perigosa, mas pedidos urgentes de dados, dinheiro ou códigos merecem atenção.</p>
+<div class="visual"><div class="symbol">⚠️</div><strong>Desconfie, verifique e só depois aja</strong><span>Pressa é frequentemente usada para induzir decisões.</span></div>`,
+                        "Qual é um exemplo de ameaça digital?", ["Uma atualização oficial", "Uma tentativa de obter senhas por fraude", "Um documento criado pelo próprio usuário", "Uma cópia de segurança"], 1, "Golpes que tentam obter senhas são ameaças digitais e podem comprometer contas."],
+                    ["Phishing: identificando mensagens falsas", `
+<p>Phishing é uma forma de fraude em que alguém tenta enganar a vítima para obter informações, induzir pagamentos ou fazer com que ela realize alguma ação arriscada.</p>
+<h3>Sinais de alerta</h3>
+<ul><li>Mensagens que criam urgência exagerada.</li><li>Links inesperados ou domínios estranhos.</li><li>Pedidos de senhas ou códigos.</li><li>Promessas de prêmios improváveis.</li><li>Erros, inconsistências ou remetentes suspeitos.</li></ul>
+<p>Uma mensagem pode imitar a aparência de uma empresa conhecida. Por isso, não confie apenas no logotipo ou no nome exibido.</p>
+<div class="info">Se houver dúvida, não clique no link. Acesse o aplicativo ou site oficial por um caminho que você já conhece.</div>`,
+                        "O que fazer ao receber uma mensagem suspeita pedindo sua senha?", ["Responder imediatamente", "Enviar o código solicitado", "Não clicar e verificar pelo canal oficial", "Encaminhar para todos os contatos"], 2, "Evitar o link e verificar diretamente no canal oficial reduz o risco de cair em phishing."],
+                    ["Malware e programas maliciosos", `
+<p>Malware é o nome geral dado a programas criados para realizar atividades prejudiciais ou não autorizadas em dispositivos.</p>
+<h3>Algumas categorias</h3>
+<ul><li><b>Vírus:</b> código malicioso que pode se anexar a arquivos.</li><li><b>Ransomware:</b> ameaça que bloqueia ou criptografa dados e exige pagamento.</li><li><b>Spyware:</b> software que coleta informações sem consentimento adequado.</li><li><b>Cavalo de Troia:</b> programa que se apresenta como legítimo, mas esconde funções maliciosas.</li></ul>
+<p>A prevenção inclui baixar aplicativos de fontes confiáveis, manter sistemas atualizados e evitar anexos inesperados.</p>`,
+                        "O que é malware?", ["Qualquer programa de edição", "Software criado para atividades maliciosas", "Um tipo de cabo", "Uma ferramenta de desenho"], 1, "Malware é o termo geral para programas que realizam atividades maliciosas ou não autorizadas."],
+                    ["Golpes, engenharia social e manipulação", `
+<p>Engenharia social é o uso de manipulação psicológica para convencer alguém a revelar informações ou realizar ações que favorecem um golpista.</p>
+<h3>Táticas de manipulação</h3>
+<ul><li>Fingir ser funcionário de uma empresa.</li><li>Inventar uma emergência.</li><li>Prometer vantagens extraordinárias.</li><li>Pressionar para agir sem verificar.</li><li>Solicitar códigos de confirmação.</li></ul>
+<p>O golpe pode acontecer por telefone, mensagem, e-mail ou redes sociais. O objetivo é explorar a confiança e a distração.</p>
+<div class="info">Crie o hábito de confirmar pedidos importantes por outro canal, especialmente quando envolvem dinheiro ou acesso a contas.</div>`,
+                        "Qual é uma característica comum da engenharia social?", ["Manipular pessoas para obter informações ou ações", "Melhorar a velocidade da internet", "Organizar arquivos automaticamente", "Atualizar o sistema"], 0, "A engenharia social explora confiança, medo, urgência ou curiosidade para manipular decisões."]
+                ]
+            },
+            {
+                title: "MÓDULO 4 — Redes e Navegação Segura", lessons: [
+                    ["Como funciona uma rede", `
+<p>Uma rede de computadores conecta dispositivos para permitir comunicação e compartilhamento de recursos. A internet é uma grande rede de redes.</p>
+<h3>Componentes comuns</h3>
+<ul><li><b>Roteador:</b> encaminha tráfego entre redes.</li><li><b>Modem:</b> permite a conexão com o serviço do provedor, conforme a tecnologia utilizada.</li><li><b>Dispositivos:</b> celulares, computadores e outros equipamentos.</li><li><b>Servidor:</b> fornece serviços ou recursos a outros dispositivos.</li></ul>
+<p>Entender o básico de redes ajuda a compreender como informações circulam e onde podem surgir riscos.</p>`,
+                        "Qual é uma função comum de um roteador?", ["Encaminhar tráfego entre redes", "Imprimir documentos", "Criar senhas pessoais", "Substituir o sistema operacional"], 0, "O roteador encaminha pacotes de dados entre redes e ajuda a conectar dispositivos."],
+                    ["Wi-Fi público e cuidados", `
+<p>Redes Wi-Fi públicas podem ser convenientes, mas nem sempre oferecem as mesmas garantias de segurança de uma rede doméstica bem configurada.</p>
+<h3>Cuidados importantes</h3>
+<ul><li>Confirme o nome correto da rede com o estabelecimento.</li><li>Evite realizar operações sensíveis em redes desconhecidas.</li><li>Prefira sites e aplicativos oficiais com conexões protegidas.</li><li>Desative o compartilhamento de arquivos quando não precisar.</li><li>Esqueça redes públicas depois de utilizá-las, se apropriado.</li></ul>
+<p>Uma rede com nome parecido com o de um local conhecido pode não ser legítima. Sempre confirme antes de conectar.</p>`,
+                        "Qual cuidado é recomendado ao usar Wi-Fi público?", ["Confiar em qualquer rede com nome conhecido", "Confirmar a rede e evitar operações sensíveis", "Compartilhar arquivos com desconhecidos", "Desativar todas as atualizações"], 1, "Confirmar a rede e ter cautela com atividades sensíveis reduz riscos em conexões públicas."],
+                    ["Navegação segura e HTTPS", `
+<p>Ao navegar, é importante observar se o site utiliza uma conexão protegida. HTTPS indica que a comunicação entre o navegador e o site utiliza criptografia durante o transporte.</p>
+<p>Isso ajuda a proteger os dados contra leitura ou alteração durante a transmissão, mas não garante que o site seja honesto ou confiável.</p>
+<h3>Hábitos recomendados</h3>
+<ul><li>Confira cuidadosamente o endereço do site.</li><li>Prefira páginas oficiais.</li><li>Desconfie de ofertas exageradas.</li><li>Evite baixar arquivos de fontes desconhecidas.</li><li>Não ignore avisos de segurança do navegador.</li></ul>
+<div class="info">O cadeado ou HTTPS não significa que todo conteúdo do site é seguro. Um site fraudulento também pode usar HTTPS.</div>`,
+                        "O que HTTPS indica?", ["Que o site é sempre confiável", "Que a conexão utiliza criptografia no transporte", "Que o site não possui anúncios", "Que o usuário está anônimo"], 1, "HTTPS protege a comunicação durante o transporte, mas não garante a honestidade do site."],
+                    ["Privacidade nas redes sociais", `
+<p>Redes sociais permitem compartilhar experiências, mas publicações podem revelar informações que facilitam golpes ou invasões de privacidade.</p>
+<h3>Boas práticas</h3>
+<ul><li>Revise quem pode ver suas publicações.</li><li>Evite divulgar documentos e dados pessoais.</li><li>Tenha cuidado com localização em tempo real.</li><li>Analise permissões de aplicativos conectados.</li><li>Desconfie de perfis que pedem informações ou códigos.</li></ul>
+<p>Uma informação aparentemente simples pode ser combinada com outras para construir um perfil detalhado de alguém.</p>`,
+                        "Qual atitude ajuda a preservar a privacidade nas redes sociais?", ["Publicar documentos pessoais", "Compartilhar localização em tempo real com todos", "Revisar as configurações de privacidade", "Aceitar todos os pedidos de amizade"], 2, "Revisar configurações de privacidade ajuda a controlar quem pode acessar suas informações."]
+                ]
+            },
+            {
+                title: "MÓDULO 5 — Proteção de Dados e Dispositivos", lessons: [
+                    ["Atualizações e segurança", `
+<p>Atualizações de sistemas e aplicativos podem corrigir falhas, melhorar estabilidade e adicionar recursos. Algumas correções são importantes para a segurança.</p>
+<h3>Boas práticas</h3>
+<ul><li>Mantenha sistema e aplicativos atualizados.</li><li>Ative atualizações automáticas quando apropriado.</li><li>Baixe atualizações pelos canais oficiais.</li><li>Reinicie o dispositivo quando necessário para concluir correções.</li></ul>
+<p>Adiar atualizações importantes por muito tempo pode deixar o dispositivo exposto a falhas já conhecidas.</p>`,
+                        "Por que atualizações são importantes para a segurança?", ["Porque podem corrigir vulnerabilidades", "Porque eliminam a necessidade de senhas", "Porque tornam o dispositivo invisível", "Porque impedem o uso de aplicativos"], 0, "Atualizações frequentemente corrigem falhas que poderiam ser exploradas."],
+                    ["Antivírus e proteção do dispositivo", `
+<p>Ferramentas de segurança podem ajudar a identificar arquivos suspeitos, bloquear ameaças conhecidas e alertar sobre comportamentos incomuns.</p>
+<h3>Cuidados ao escolher ferramentas</h3>
+<ul><li>Use soluções confiáveis e de origem conhecida.</li><li>Evite aplicativos que prometem proteção milagrosa.</li><li>Mantenha a ferramenta atualizada.</li><li>Não instale vários programas desconhecidos de proteção.</li><li>Observe alertas e orientações oficiais.</li></ul>
+<p>Nenhuma ferramenta substitui hábitos seguros. A proteção funciona melhor em conjunto com atualizações, cuidado com downloads e atenção a mensagens suspeitas.</p>`,
+                        "Qual afirmação sobre antivírus é correta?", ["Substitui todos os cuidados do usuário", "Ajuda a identificar ameaças, mas não garante proteção total", "Torna qualquer download seguro", "Dispensa atualizações"], 1, "Ferramentas de segurança ajudam, mas não eliminam todos os riscos."],
+                    ["Backups e recuperação de arquivos", `
+<p>Backup é uma cópia de segurança de arquivos e informações importantes. Ele ajuda a recuperar dados em caso de perda, falha de equipamento ou incidente.</p>
+<h3>Boas práticas</h3>
+<ul><li>Faça cópias regularmente.</li><li>Armazene cópias em locais separados.</li><li>Proteja backups com controles de acesso.</li><li>Verifique se os arquivos podem ser restaurados.</li><li>Mantenha cópias importantes desconectadas quando apropriado.</li></ul>
+<div class="visual"><div class="symbol">💾 ☁️</div><strong>Uma cópia pode fazer diferença</strong><span>Backup é útil somente quando pode ser recuperado.</span></div>`,
+                        "Qual é a finalidade de um backup?", ["Apagar arquivos automaticamente", "Criar cópias para permitir recuperação", "Compartilhar senhas", "Aumentar o brilho da tela"], 1, "Backups permitem recuperar informações após perdas ou incidentes."],
+                    ["Proteção de dados pessoais", `
+<p>Dados pessoais são informações relacionadas a uma pessoa identificada ou identificável. Podem incluir nome, contato, documentos, localização e outros elementos.</p>
+<p>No Brasil, a Lei Geral de Proteção de Dados (LGPD) estabelece regras para o tratamento de dados pessoais por organizações e outras entidades abrangidas pela lei.</p>
+<h3>Cuidados no cotidiano</h3>
+<ul><li>Compartilhe somente o necessário.</li><li>Leia permissões de aplicativos.</li><li>Desconfie de solicitações sem finalidade clara.</li><li>Proteja documentos e arquivos.</li><li>Consulte canais oficiais quando tiver dúvidas sobre uso de dados.</li></ul>
+<div class="info">Privacidade não significa esconder algo errado: significa ter controle e proteção sobre informações pessoais.</div>`,
+                        "O que são dados pessoais?", ["Informações relacionadas a uma pessoa identificada ou identificável", "Somente números de computador", "Apenas arquivos públicos", "Qualquer imagem sem contexto"], 0, "Dados pessoais são informações que identificam ou podem identificar uma pessoa."]
+                ]
+            },
+            {
+                title: "MÓDULO 6 — Prevenção e Carreira", lessons: [
+                    ["Identificando e respondendo a incidentes", `
+<p>Um incidente de segurança é um evento que compromete ou ameaça a confidencialidade, integridade ou disponibilidade de informações e sistemas.</p>
+<h3>Exemplos de sinais</h3>
+<ul><li>Alertas de acesso que você não reconhece.</li><li>Alterações inesperadas em uma conta.</li><li>Mensagens enviadas sem seu conhecimento.</li><li>Aplicativos desconhecidos instalados.</li><li>Arquivos que deixam de estar acessíveis.</li></ul>
+<p>Se suspeitar de um incidente, use um dispositivo confiável para proteger contas, altere credenciais comprometidas e procure os canais oficiais de suporte.</p>
+<div class="info">Não tente investigar por conta própria acessando sistemas de terceiros. Preserve informações relevantes e procure suporte autorizado.</div>`,
+                        "Qual é uma atitude adequada diante de um possível acesso indevido?", ["Ignorar todos os alertas", "Proteger a conta e procurar o suporte oficial", "Compartilhar a senha para pedir ajuda", "Acessar contas de outras pessoas"], 1, "Proteger a conta e buscar suporte pelos canais oficiais é uma resposta responsável."],
+                    ["Planos de prevenção e continuidade", `
+<p>Organizações precisam planejar como prevenir incidentes e manter atividades importantes funcionando mesmo diante de problemas.</p>
+<h3>Elementos de um plano</h3>
+<ul><li>Identificar sistemas e informações essenciais.</li><li>Definir responsáveis por cada atividade.</li><li>Manter backups e procedimentos de recuperação.</li><li>Estabelecer canais de comunicação.</li><li>Treinar equipes e revisar o plano.</li></ul>
+<p>Um plano não deve existir apenas no papel: precisa ser conhecido, testado e atualizado.</p>`,
+                        "Por que testar um plano de continuidade?", ["Para verificar se os procedimentos funcionam", "Para apagar os registros", "Para evitar qualquer treinamento", "Para eliminar os responsáveis"], 0, "Testes ajudam a descobrir falhas e melhorar a capacidade de recuperação."],
+                    ["Profissões em cibersegurança", `
+<p>A área de cibersegurança reúne diferentes profissões. Algumas atuam na prevenção, outras na análise, no monitoramento, na governança ou na resposta a incidentes.</p>
+<h3>Algumas possibilidades</h3>
+<ul><li><b>Analista de segurança:</b> acompanha riscos e controles.</li><li><b>Analista de SOC:</b> monitora alertas e eventos de segurança.</li><li><b>Especialista em redes:</b> trabalha com conectividade e proteção de redes.</li><li><b>Auditor:</b> avalia controles e conformidade.</li><li><b>Especialista em resposta a incidentes:</b> ajuda a coordenar a reação a problemas.</li></ul>
+<h3>Competências úteis</h3>
+<p>Raciocínio lógico, comunicação, atenção aos detalhes, ética, redes, sistemas operacionais e aprendizado contínuo.</p>
+<div class="info">A entrada na área acontece por caminhos diferentes. Estudo, prática autorizada e experiência gradual ajudam a construir conhecimento.</div>`,
+                        "Qual competência é importante para trabalhar com cibersegurança?", ["Ignorar procedimentos", "Ética, raciocínio lógico e aprendizado contínuo", "Compartilhar dados privados", "Evitar estudar tecnologia"], 1, "A área exige responsabilidade, capacidade de análise e atualização constante."],
+                    ["Projeto final: plano de segurança digital", `
+<p>Chegou o momento de reunir o que você aprendeu. Imagine que uma pequena organização deseja melhorar sua segurança digital.</p>
+<h3>Monte um plano básico</h3>
+<ul><li><b>1. Identifique:</b> quais contas, dispositivos e arquivos precisam de proteção?</li><li><b>2. Avalie:</b> quais riscos e vulnerabilidades merecem atenção?</li><li><b>3. Proteja:</b> use senhas exclusivas, autenticação em duas etapas e atualizações.</li><li><b>4. Prepare:</b> mantenha backups e contatos de suporte.</li><li><b>5. Oriente:</b> ensine as pessoas a reconhecer mensagens suspeitas.</li><li><b>6. Revise:</b> confira periodicamente se as medidas continuam funcionando.</li></ul>
+<div class="visual"><div class="symbol">🛡️ 🎓 🌐</div><strong>Segurança é prevenção contínua</strong><span>Pequenos hábitos podem reduzir riscos importantes.</span></div>
+<p>Uma boa estratégia não depende de uma única ferramenta. Ela combina tecnologia, processos e pessoas.</p>`,
+                        "Qual é a melhor abordagem para um plano básico de segurança?", ["Depender somente de um antivírus", "Combinar prevenção, proteção, treinamento e revisão", "Ignorar backups", "Compartilhar todas as senhas"], 1, "Uma estratégia eficiente combina medidas técnicas, processos e conscientização."]
+                ]
+            }
+        ];
+
+        let state = { completed: [], started: {} };
+        let current = 0, answerCorrect = false, timerInterval = null;
+
+        function loadState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                if (saved && Array.isArray(saved.completed) && saved.started) state = saved;
+            } catch (e) { state = { completed: [], started: {} } }
+        }
+        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)) }
+        function flatLessons() { return modules.flatMap(m => m.lessons) }
+        const lessons = flatLessons();
+        function isCompleted(i) { return state.completed.includes(i) }
+        function isUnlocked(i) { return i === 0 || isCompleted(i - 1) }
+        function firstIncomplete() { const i = lessons.findIndex((l, n) => !isCompleted(n)); return i === -1 ? 23 : i }
+
+        function updateProgress() {
+            const n = state.completed.length;
+            document.getElementById("progressBar").style.width = (n / 24 * 100) + "%";
+            document.getElementById("progressText").textContent = n + " de 24 aulas concluídas (" + Math.round(n / 24 * 100) + "%)";
+        }
+
+        function buildMenu() {
+            const menu = document.getElementById("lessonMenu");
+            menu.innerHTML = "";
+            modules.forEach((m, mi) => {
+                const section = document.createElement("div");
+                section.className = "module";
+                const title = document.createElement("div");
+                title.className = "module-title";
+                title.textContent = m.title;
+                section.appendChild(title);
+                m.lessons.forEach((lesson, li) => {
+                    const index = mi * 4 + li;
+                    const b = document.createElement("button");
+                    b.className = "lesson-link";
+                    b.textContent = (isCompleted(index) ? "✓ " : "") + (li + 1) + ". " + lesson[0];
+                    b.disabled = !isUnlocked(index);
+                    if (index === current) b.classList.add("active");
+                    b.addEventListener("click", () => openLesson(index));
+                    section.appendChild(b);
+                });
+                menu.appendChild(section);
+            });
+        }
+
+        function openLesson(index) {
+            if (!isUnlocked(index)) return;
+            current = index;
+            answerCorrect = false;
+            if (!state.started[current]) state.started[current] = Date.now();
+            saveState();
+            buildMenu();
+            renderLesson();
+            startTimer();
+        }
+        function remaining() {
+            if (isCompleted(current)) return 0;
+            return Math.max(0, 300 - Math.floor((Date.now() - (state.started[current] || Date.now())) / 1000));
+        }
+        function formatTime(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0") }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimer();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+        function updateTimer() {
+            const el = document.getElementById("timerDisplay");
+            const btn = document.getElementById("finishButton");
+            if (!el) return;
+            const s = remaining();
+            el.textContent = s === 0 ? "⏱️ Tempo concluído!" : "⏱️ Tempo restante: " + formatTime(s);
+            if (btn) btn.disabled = !(s === 0 && answerCorrect);
+        }
+
+        function renderLesson() {
+            const l = lessons[current];
+            document.getElementById("lessonContent").innerHTML = `
+<p style="font-size:13px;color:#718096;margin-bottom:8px">Módulo ${Math.floor(current / 4) + 1} de 6 · Aula ${(current % 4) + 1} de 4</p>
+<h2>${l[0]}</h2>
+${l[1]}
+<div class="timer" id="timerDisplay"></div>
+<section class="quiz">
+<h3>🧠 Teste seus conhecimentos</h3>
+<p><strong>${l[2]}</strong></p>
+<div id="optionsArea">${l[3].map((o, i) => `<label class="option"><input type="radio" name="answer" value="${i}"> ${o}</label>`).join("")}</div>
+<button class="action" id="checkButton" onclick="checkAnswer()">Verificar resposta</button>
+<div class="feedback" id="feedback"></div>
+</section>
+<div class="navigation">
+<button class="action" onclick="previousLesson()" ${current === 0 ? "disabled" : ""}>← Aula anterior</button>
+<button class="action" id="finishButton" onclick="finishLesson()" disabled>Concluir aula e liberar próxima →</button>
+</div>
+<p style="font-size:12px;color:#718096;margin-top:15px">Para avançar, é necessário concluir os 5 minutos e acertar a atividade.</p>`;
+            updateTimer();
+        }
+
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            const feedback = document.getElementById("feedback");
+            if (!selected) { feedback.style.color = "#b45309"; feedback.textContent = "Escolha uma alternativa antes de verificar."; return }
+            const l = lessons[current];
+            if (Number(selected.value) === l[4]) {
+                answerCorrect = true;
+                feedback.style.color = "#13834b";
+                feedback.textContent = "✓ Resposta correta! " + l[5];
+                document.querySelectorAll('input[name="answer"]').forEach(x => x.disabled = true);
+                document.getElementById("checkButton").disabled = true;
+            } else {
+                answerCorrect = false;
+                feedback.style.color = "#c0392b";
+                feedback.textContent = "Resposta incorreta. Revise o conteúdo e tente novamente.";
+            }
+            updateTimer();
+        }
+
+        function finishLesson() {
+            if (remaining() > 0 || !answerCorrect) return;
+            if (!isCompleted(current)) state.completed.push(current);
+            saveState();
+            updateProgress();
+            buildMenu();
+            if (state.completed.length === 24) { clearInterval(timerInterval); showCertificate(); return }
+            openLesson(current + 1);
+        }
+        function previousLesson() { if (current > 0) openLesson(current - 1) }
+
+        function showCertificate() {
+            document.getElementById("certificate").style.display = "block";
+            document.getElementById("certificateDate").textContent = "Data de conclusão: " + new Date().toLocaleDateString("pt-BR");
+            document.getElementById("certificateCode").textContent = "Código de conclusão: AC-CIB-" + Date.now().toString().slice(-8);
+            document.getElementById("lessonArea").innerHTML = `
+<div style="text-align:center;padding:30px 10px">
+<div style="font-size:60px">🏆</div>
+<h2>Parabéns pela sua conquista!</h2>
+<p>Você concluiu todas as 24 aulas do curso de Cibersegurança.</p>
+<p>Seu certificado está disponível logo abaixo.</p>
+</div>`;
+            document.getElementById("certificate").scrollIntoView({ behavior: "smooth" });
+        }
+
+        loadState();
+        updateProgress();
+        buildMenu();
+        if (state.completed.length === 24) showCertificate();
+        else openLesson(firstIncomplete());
+    </script>
+</body>
+
+</html>
